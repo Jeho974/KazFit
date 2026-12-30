@@ -19,7 +19,7 @@ struct ProgrammesView: View {
             Section {
                 NavigationLink { CalendrierView() } label: { Label("Calendrier", systemImage: "calendar") }
                 NavigationLink { AssistantProgramme() } label: { Label("Créer avec l’assistant", systemImage: "wand.and.stars") }
-                Button { creer = Self.vide } label: { Label("Créer un programme vide", systemImage: "square.and.pencil") }.accessibilityIdentifier("creerProgramme")
+                Button { creer = Self.vide } label: { Label { Text("Créer un programme vide").foregroundStyle(Teinte.encre) } icon: { Image(systemName: "square.and.pencil") } }.accessibilityIdentifier("creerProgramme")
             }
             .listRowBackground(Teinte.surface)
             let miens = magasin.programmes.filter { $0.id != magasin.reglages.programmeActif }

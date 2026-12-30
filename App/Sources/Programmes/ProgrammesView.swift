@@ -195,7 +195,7 @@ struct JourView: View {
                     ForEach(g.prescriptions) { p in
                         NavigationLink(value: p.exerciceID) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(magasin.catalogue.nom(p.exerciceID)).font(.headline)
+                                Text(magasin.nom(p.exerciceID)).font(.headline)
                                 Text("\(p.series) × \(p.cible.texte), repos \(Texte.duree(Double(p.repos)))").font(.subheadline).foregroundStyle(Teinte.encreDouce)
                                 if !p.note.isEmpty { Text(p.note).font(.footnote) }
                             }

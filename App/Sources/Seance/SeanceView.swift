@@ -109,7 +109,7 @@ private struct Bandeau: View {
                         Button { pilote.choisir(exercice: i) } label: {
                             HStack(spacing: 6) {
                                 if e.douleur == true { Image(systemName: "xmark") } else if e.termine { Image(systemName: "checkmark") } else { Text("\(faites)/\(e.series.count)").monospacedDigit() }
-                                Text(magasin.catalogue.nom(e.exerciceID)).lineLimit(1)
+                                Text(magasin.nom(e.exerciceID)).lineLimit(1)
                                 if e.groupe != nil { Image(systemName: "link").font(.caption2).accessibilityLabel("Enchaîné") }
                             }
                             .font(.subheadline.weight(.semibold))
@@ -118,7 +118,7 @@ private struct Bandeau: View {
                             .background(choisi ? Teinte.encre : Teinte.creux, in: .capsule)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("\(magasin.catalogue.nom(e.exerciceID)), \(faites) séries sur \(e.series.count)")
+                        .accessibilityLabel("\(magasin.nom(e.exerciceID)), \(faites) séries sur \(e.series.count)")
                         .accessibilityAddTraits(choisi ? .isSelected : [])
                         .id(i)
                     }
@@ -148,7 +148,7 @@ private struct ExerciceEnCours: View {
         let precedentes = avant?.exercice.series.filter(\.deTravail) ?? []
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(magasin.catalogue.nom(e.exerciceID)).font(.titreEcran).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                Text(magasin.nom(e.exerciceID)).font(.titreEcran).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                 Text([e.cible.map { "Objectif : \($0.texte)" }, x?.unilateral == true ? "par côté" : nil, "repos \(Texte.duree(Double(e.repos)))"].compactMap { $0 }.joined(separator: ", "))
                     .font(.subheadline).foregroundStyle(Teinte.encreDouce)
             }

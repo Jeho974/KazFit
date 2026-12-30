@@ -102,7 +102,7 @@ struct OrdreView: View {
         NavigationStack {
             List {
                 ForEach(pilote.seance?.exercices ?? []) { e in
-                    HStack { Text(magasin.catalogue.nom(e.exerciceID)); Spacer(); Text("\(e.series.filter(\.faite).count)/\(e.series.count)").monospacedDigit().foregroundStyle(Teinte.encreDouce) }
+                    HStack { Text(magasin.nom(e.exerciceID)); Spacer(); Text("\(e.series.filter(\.faite).count)/\(e.series.count)").monospacedDigit().foregroundStyle(Teinte.encreDouce) }
                 }
                 .onMove { a, b in deplacer { $0.move(fromOffsets: a, toOffset: b) } }
                 .onDelete { d in deplacer { $0.remove(atOffsets: d) } }

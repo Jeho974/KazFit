@@ -177,7 +177,7 @@ import Observation
     /// Ce qui vient, en une phrase : « Squat à la barre, 80 kg, 8 répétitions ».
     var suite: String? {
         guard let e = exercice, let s = serie, let x = magasin.catalogue.parID[e.exerciceID], !s.faite else { return nil }
-        var t = x.nom
+        var t = magasin.nom(x.id)
         if let c = s.charge, c > 0, x.mesure == .charge { t += ", \(Texte.nombre(c)) kilos" }
         if x.mesure == .duree, let d = s.duree { t += ", \(d) secondes" } else if let r = s.reps { t += ", \(r) répétitions" }
         return t

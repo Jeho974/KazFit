@@ -226,6 +226,8 @@ import SwiftData
     var lieu: Lieu? { lieux.first { $0.id == reglages.lieuActif } ?? lieux.first }
     /// Matériel du lieu actif. Sans lieu enregistré, tout est considéré disponible.
     var disponible: Set<String> { lieu?.materiel ?? Set(catalogue.equipements.map(\.id)) }
+    /// Nom d'un exercice, adapté au matériel du lieu de la séance.
+    func nom(_ id: String, lieu l: Lieu? = nil) -> String { catalogue.nom(id, avec: (l ?? lieu)?.materiel ?? disponible) }
     var inventaire: Inventaire { lieu?.inventaire ?? .salle }
     func lieu(_ id: UUID?) -> Lieu? { lieux.first { $0.id == id } }
     func chargeur(_ e: Exercice, lieu l: Lieu? = nil) -> Chargeur {

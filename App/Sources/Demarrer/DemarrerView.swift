@@ -121,7 +121,7 @@ struct GenerateurView: View {
                         ForEach(b.prescriptions) { p in
                             NavigationLink(value: p.exerciceID) {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(magasin.catalogue.nom(p.exerciceID)).font(.headline)
+                                    Text(magasin.nom(p.exerciceID)).font(.headline)
                                     Text("\(p.series) × \(p.cible.texte)\(b.prescriptions.count > 1 ? ", \(b.nom.lowercased())" : "")").font(.subheadline).foregroundStyle(Teinte.encreDouce)
                                 }
                             }

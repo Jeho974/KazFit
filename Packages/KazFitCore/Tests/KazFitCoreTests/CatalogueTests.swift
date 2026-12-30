@@ -39,6 +39,13 @@ struct CatalogueTests {
         f.lieuActif = true
         #expect(catalogue.filtrer(f, disponible: ["halteres"]).allSatisfy { $0.faisable(avec: ["halteres"]) })
     }
+    @Test func nomSelonLeMateriel() {
+        #expect(catalogue.nom("hip_thrust_haltere", avec: ["bidon"]) == "Hip thrust avec bidon d’eau")
+        #expect(catalogue.nom("fente_halteres", avec: ["kettlebells"]) == "Fentes avec kettlebells")
+        #expect(catalogue.nom("fente_halteres", avec: ["halteres", "bidon"]) == "Fentes aux haltères")
+        #expect(catalogue.nom("fente_halteres", avec: []) == "Fentes aux haltères")
+        #expect(catalogue.nom("pompes", avec: []) == catalogue.nom("pompes"))
+    }
     @Test func remplacementsRealisables() {
         for x in catalogue.exercices where x.schema != .cardio && x.schema != .mobilite {
             for dispo in [Set<String>(), maisonHalteres, salle] {

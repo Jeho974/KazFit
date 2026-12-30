@@ -110,6 +110,13 @@ public struct Catalogue: Sendable {
     }
 
     public func nom(_ id: String) -> String { parID[id]?.nom ?? "Exercice supprimé" }
+    /// Nom adapté au lieu : « Hip thrust avec bidon d’eau » là où il n'y a pas d'haltère.
+    public func nom(_ id: String, avec dispo: Set<String>) -> String {
+        guard let e = parID[id], dispo.isDisjoint(with: ["halteres", "halteres_reglables"]),
+              let fin = [" à l’haltère", " aux haltères"].first(where: { e.nom.hasSuffix($0) }),
+              let m = e.materiel.first(where: { $0.contains("halteres") })?.first(where: { dispo.contains($0) }), let q = equipementParID[m]?.nom else { return nom(id) }
+        return e.nom.dropLast(fin.count) + " avec " + q.lowercased()
+    }
 
     /// Recherche tolérante aux accents et aux fautes, triée par pertinence.
     public func rechercher(_ texte: String) -> [Exercice] {

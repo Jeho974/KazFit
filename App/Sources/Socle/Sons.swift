@@ -42,12 +42,16 @@ nonisolated private final class SortieAudio: NSObject, @unchecked Sendable {
     /// Change à chaque nouveau son : une libération prévue avant devient sans effet.
     private var tour = 0
     private var voixFrancaise: AVSpeechSynthesisVoice?
-    private lazy var voix: AVSpeechSynthesizer = {
+    private var synthese: AVSpeechSynthesizer?
+    /// Créée au premier usage, sur `file`.
+    private var voix: AVSpeechSynthesizer {
+        if let synthese { return synthese }
         let v = AVSpeechSynthesizer()
         v.delegate = self
         v.usesApplicationAudioSession = true
+        synthese = v
         return v
-    }()
+    }
 
     override init() {
         super.init()
@@ -78,7 +82,7 @@ nonisolated private final class SortieAudio: NSObject, @unchecked Sendable {
 
     func dire(_ texte: String, interrompre: Bool) {
         file.async { [self] in
-            if interrompre { voix.stopSpeaking(at: .immediate) }
+            if interrompre { _ = synthese?.stopSpeaking(at: .immediate) }
             let u = AVSpeechUtterance(string: texte)
             u.voice = voixFrancaise ?? AVSpeechSynthesisVoice(language: "fr-FR")
             u.rate = 0.5
@@ -86,7 +90,7 @@ nonisolated private final class SortieAudio: NSObject, @unchecked Sendable {
             voix.speak(u)
         }
     }
-    func taire() { file.async { [self] in _ = voix.stopSpeaking(at: .immediate) } }
+    func taire() { file.async { [self] in _ = synthese?.stopSpeaking(at: .immediate) } }
 
     func tenir(_ actif: Bool) {
         file.async { [self] in
@@ -123,7 +127,7 @@ nonisolated private final class SortieAudio: NSObject, @unchecked Sendable {
         tour += 1
         let prevu = tour
         file.asyncAfter(deadline: .now() + d) { [self] in
-            guard prevu == tour, !voix.isSpeaking else { return }
+            guard prevu == tour, synthese?.isSpeaking != true else { return }
             if tenu { melanger() } else { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
         }
     }

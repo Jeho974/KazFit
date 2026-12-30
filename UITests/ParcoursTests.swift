@@ -114,7 +114,11 @@ final class ParcoursTests: XCTestCase {
         XCTAssertTrue(champ.waitForNonExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH[c] 'Rowing'")).firstMatch.waitForExistence(timeout: 10))
         app.navigationBars["Jour 1"].buttons.element(boundBy: 0).tap()
-        toucher("enregistrerProgramme")
+        // Par son titre visible : iOS n'expose pas toujours l'identifiant d'un bouton de barre après un retour.
+        let enregistrer = app.navigationBars["Nouveau"].buttons["Enregistrer"]
+        XCTAssertTrue(enregistrer.waitForExistence(timeout: 30))
+        XCTAssertTrue(enregistrer.isEnabled)
+        enregistrer.tap()
         XCTAssertTrue(app.staticTexts["Mon essai"].waitForExistence(timeout: 10))
     }
 

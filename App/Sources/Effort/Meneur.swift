@@ -80,8 +80,8 @@ import Observation
         etat = e
         relire()
         // Les valeurs sont lues avant : modifier `etat` tout en le lisant fait planter l'app.
-        let t = temps(), d = distance
-        if let p = e.plan { etat?.avancement.avancer(p, temps: t, distance: d) }
+        let ecoule = temps(), parcouru = distance
+        if let p = e.plan { etat?.avancement.avancer(p, temps: ecoule, distance: parcouru) }
         garder()
         lancer(debutPas: s.debut)
     }

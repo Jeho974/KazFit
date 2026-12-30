@@ -22,12 +22,12 @@ public enum Texte {
         var mieux = 0.0
         for m in liste {
             if m == mot { return 1 }
-            if m.hasPrefix(mot) { mieux = max(mieux, 0.9) } else if mot.count >= 4, m.contains(mot) { mieux = max(mieux, 0.6) }
+            if m.hasPrefix(mot) { mieux = max(mieux, m == mot + "s" ? 1 : 0.9) } else if mot.count >= 4, m.contains(mot) { mieux = max(mieux, 0.6) }
             if mieux < 0.55, mot.count >= 4 {
                 let tolerance = mot.count >= 8 ? 2 : 1
                 // Compare aussi au début du mot, pour trouver pendant la frappe.
                 let cible = m.count > mot.count + tolerance ? String(m.prefix(mot.count)) : m
-                if abs(cible.count - mot.count) <= tolerance, distance(mot, cible, max: tolerance) <= tolerance { mieux = max(mieux, 0.5) }
+                if abs(cible.count - mot.count) <= tolerance, distance(mot, cible, max: tolerance) <= tolerance { mieux = max(mieux, cible.count == mot.count ? 0.53 : 0.5) }
             }
         }
         return mieux

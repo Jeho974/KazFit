@@ -68,7 +68,7 @@ jobs:
         env: { IPA: "${{ matrix.ipa }}", SCHEMA: "${{ matrix.schema }}" }
         run: |
           mkdir -p dist build/ipa/Payload
-          cp -R build/DD/Build/Products/Release-iphoneos/KazFit.app build/ipa/Payload/
+          cp -R build/DD/Build/Products/Release-iphoneos/${{ matrix.schema }}.app build/ipa/Payload/KazFit.app
           (cd build/ipa && zip -qry "../../dist/$IPA" Payload)
           Tools/ci/controle_ipa.sh "dist/$IPA" "$SCHEMA"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

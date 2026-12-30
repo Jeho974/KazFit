@@ -82,7 +82,7 @@ public struct Catalogue: Sendable {
     public let equipements: [Equipement]
     public let parID: [String: Exercice]
     public let equipementParID: [String: Equipement]
-    private let index: [(id: String, nom: [String], tout: [String])]
+    private let index: [(id: String, nom: [String], tout: [String], titre: [String])]
 
     public init(exercices: [Exercice], equipements: [Equipement]) {
         self.exercices = exercices
@@ -93,7 +93,7 @@ public struct Catalogue: Sendable {
         index = exercices.map { e in
             let nom = Texte.mots(([e.nom] + e.alias).joined(separator: " "))
             let reste = Texte.mots(([e.nomEN] + e.muscles.map(\.nom) + e.materiel.joined().compactMap { eq[$0]?.nom } + [e.schema.nom]).joined(separator: " "))
-            return (e.id, nom, reste)
+            return (e.id, nom, reste, Texte.mots(e.nom))
         }
     }
 
@@ -123,8 +123,10 @@ public struct Catalogue: Sendable {
                 let n = max(Texte.pertinence(m, dans: entree.nom), Texte.pertinence(m, dans: entree.tout) * 0.5)
                 if n == 0 { ok = false; break }
                 total += n
+                // Un exercice dont le nom commence par le mot cherché passe devant.
+                if let t = entree.titre.first, Texte.pertinence(m, dans: [t]) > 0 { total += 0.1 }
             }
-            if ok { notes.append((exercices[i], total / Double(mots.count) - Double(entree.nom.count) * 0.004)) }
+            if ok { notes.append((exercices[i], total / Double(mots.count) - Double(entree.titre.count) * 0.01 + (exercices[i].schema.principal ? 0.02 : 0))) }
         }
         return notes.sorted { $0.1 == $1.1 ? $0.0.nom < $1.0.nom : $0.1 > $1.1 }.map(\.0)
     }

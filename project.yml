@@ -92,6 +92,9 @@ targets:
     settings:
       base:
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) LITE"
+        # Nom de produit distinct : deux cibles ne peuvent pas produire le même KazFit.app.
+        PRODUCT_NAME: KazFitLite
+        PRODUCT_MODULE_NAME: KazFit
     info:
       path: App/Info-Lite.plist
       properties:

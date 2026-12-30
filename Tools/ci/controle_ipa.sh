@@ -6,7 +6,8 @@ A="$T/Payload/KazFit.app"; P="$A/Info.plist"
 ko() { echo "ÉCHEC : $1"; exit 1; }
 lire() { /usr/libexec/PlistBuddy -c "Print :$1" "$P" 2>/dev/null; }
 [ -d "$A" ] || ko "Payload/KazFit.app absent"
-[ "$(lipo -archs "$A/KazFit")" = arm64 ] || ko "binaire non arm64"
+B="$A/$(lire CFBundleExecutable)"
+[ "$(lipo -archs "$B")" = arm64 ] || ko "binaire non arm64"
 [ "$(lire CFBundleIdentifier)" = fr.jeho974.kazfit ] || ko "bundle ID"
 [ -n "$(lire CFBundleShortVersionString)" ] || ko "version"
 [ "$(lire CFBundleVersion)" -ge 1 ] || ko "numéro de build"
@@ -20,7 +21,7 @@ done
 [ -f "$A/PrivacyInfo.xcprivacy" ] || ko "manifeste de confidentialité"
 if [ "$2" = KazFitLite ]; then
   [ ! -d "$A/PlugIns" ] || ko "extension présente dans la version Lite"
-  ! otool -L "$A/KazFit" | grep -q HealthKit || ko "HealthKit lié dans la version Lite"
+  ! otool -L "$B" | grep -q HealthKit || ko "HealthKit lié dans la version Lite"
 else
   [ -f "$A/PlugIns/KazFitWidget.appex/Info.plist" ] || ko "extension absente"
   [ -n "$(lire NSHealthShareUsageDescription)" ] || ko "texte Apple Santé"

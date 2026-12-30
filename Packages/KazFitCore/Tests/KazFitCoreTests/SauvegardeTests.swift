@@ -71,6 +71,11 @@ struct SauvegardeTests {
         #expect(l.count == 2)
         #expect(l[1].contains("\"Poussée; \"\"lourde\"\"\"") && l[1].contains(";62,5;8;"))
         #expect(l[0].split(separator: ";").count == 13)
+        // Un tableur ne lirait pas « 10 250,5 » comme un nombre.
+        var c = Seance(genre: .exterieur, titre: "Course", fin: Date())
+        c.cardio = ResumeCardio(activite: .course)
+        c.cardio?.distance = 10_250.5
+        #expect(Sauvegarde.csv([c], catalogue, fuseau: .gmt).contains(";10250,5;"))
     }
     @Test func milleSeances() throws {
         let h = (0..<1000).map { i in

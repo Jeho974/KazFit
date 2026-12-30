@@ -255,7 +255,7 @@ public struct Sauvegarde: Codable, Sendable {
         f.timeZone = fuseau
         f.dateFormat = "yyyy-MM-dd HH:mm"
         func q(_ s: String) -> String { s.contains(where: { ";\"\n".contains($0) }) ? "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" : s }
-        func n(_ v: Double?) -> String { v.map { Texte.nombre($0) } ?? "" }
+        func n(_ v: Double?) -> String { v.map { Texte.nombre($0).replacingOccurrences(of: "\u{202F}", with: "") } ?? "" }
         var r = "Date;Séance;Genre;Durée (min);Exercice;Série;Type;Charge (kg);Répétitions;Durée (s);Distance (m);RPE;Note\n"
         for s in seances.sorted(by: { $0.debut < $1.debut }) {
             let tete = [f.string(from: s.debut), q(s.titre), s.genre.nom, n(s.duree / 60)]

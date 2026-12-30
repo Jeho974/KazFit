@@ -12,8 +12,9 @@ struct StylePrincipal: ButtonStyle {
             .font(.system(.headline, weight: .bold))
             .multilineTextAlignment(.center)
             .foregroundStyle(actif ? texte : Teinte.encreDouce)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: 56)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 12)
             .background(actif ? teinte : Teinte.creux, in: .rect(cornerRadius: 16))
             .opacity(c.isPressed ? 0.8 : 1)
             .contentShape(.rect)
@@ -26,6 +27,7 @@ struct StyleSecondaire: ButtonStyle {
             .font(.system(.body, weight: .semibold))
             .multilineTextAlignment(.center)
             .foregroundStyle(Teinte.encre)
+            .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 50)
             .padding(.horizontal, 12)
             .background(Teinte.creux, in: .rect(cornerRadius: 14))
@@ -42,6 +44,25 @@ extension ButtonStyle where Self == StyleSecondaire {
     static var secondaire: StyleSecondaire { StyleSecondaire() }
 }
 
+// MARK: Tailles adaptables
+
+private struct ChiffreAdaptable: ViewModifier {
+    @ScaledMetric private var taille: CGFloat
+    init(_ t: CGFloat) { _taille = ScaledMetric(wrappedValue: t, relativeTo: .title) }
+    func body(content: Content) -> some View { content.font(.chiffre(taille)) }
+}
+private struct ColonneIcone: ViewModifier {
+    @ScaledMetric private var largeur: CGFloat
+    init(_ l: CGFloat) { _largeur = ScaledMetric(wrappedValue: l) }
+    func body(content: Content) -> some View { content.frame(width: largeur) }
+}
+extension View {
+    /// Grand chiffre qui suit la taille de texte choisie dans iOS.
+    func chiffreAdaptable(_ taille: CGFloat) -> some View { modifier(ChiffreAdaptable(taille)) }
+    /// Colonne d'icônes alignée, qui s'élargit avec le texte.
+    func colonneIcone(_ largeur: CGFloat = 30) -> some View { modifier(ColonneIcone(largeur)) }
+}
+
 // MARK: Fond et blocs
 
 extension View {
@@ -55,7 +76,8 @@ extension View {
     func actionEnBas<A: View>(@ViewBuilder _ a: () -> A) -> some View {
         let contenu = a()
         return safeAreaInset(edge: .bottom, spacing: 0) {
-            contenu.padding(.horizontal, 16).padding(.vertical, 10).frame(maxWidth: .infinity).background(Teinte.fond)
+            // Une pile : sans elle, deux boutons se superposeraient.
+            VStack(spacing: 6) { contenu }.padding(.horizontal, 16).padding(.vertical, 10).frame(maxWidth: .infinity).background(Teinte.fond)
         }
     }
 }
@@ -134,7 +156,7 @@ struct Valeur: View {
                 Text(valeur).font(.chiffre(taille)).foregroundStyle(Teinte.encre)
                 if let unite { Text(unite).font(.system(.subheadline, weight: .semibold)).foregroundStyle(Teinte.encreDouce) }
             }
-            .lineLimit(1).minimumScaleFactor(0.5)
+            .lineLimit(1).minimumScaleFactor(0.5).fixedSize(horizontal: false, vertical: true)
             Text(libelle).font(.footnote).foregroundStyle(Teinte.encreDouce)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -236,7 +258,7 @@ struct Compteur: View {
         HStack(spacing: 10) {
             bouton("minus", "Diminuer", moins)
             VStack(spacing: 0) {
-                Text(valeur).font(.chiffre(34)).lineLimit(1).minimumScaleFactor(0.5).contentTransition(.numericText())
+                Text(valeur).chiffreAdaptable(34).lineLimit(1).minimumScaleFactor(0.5).contentTransition(.numericText()).fixedSize(horizontal: false, vertical: true)
                 Text(titre).font(.footnote).foregroundStyle(Teinte.encreDouce)
             }
             .frame(maxWidth: .infinity)

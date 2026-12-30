@@ -96,7 +96,7 @@ struct PremierLancement: View {
     private func option(_ t: String, _ d: String, icone: String? = nil, choisi: Bool, _ a: @escaping () -> Void) -> some View {
         Button(action: a) {
             HStack(spacing: 14) {
-                if let icone { Image(systemName: icone).font(.title3).frame(width: 30).foregroundStyle(Teinte.encreDouce) }
+                if let icone { Image(systemName: icone).font(.title3).colonneIcone(32).foregroundStyle(Teinte.encreDouce) }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(t).font(.headline).foregroundStyle(Teinte.encre)
                     Text(d).font(.subheadline).foregroundStyle(Teinte.encreDouce).multilineTextAlignment(.leading)

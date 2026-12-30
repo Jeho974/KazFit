@@ -67,7 +67,7 @@ struct MusclesView: View {
                             HStack(spacing: 10) {
                                 Text(m.nom).font(.subheadline).frame(width: 130, alignment: .leading)
                                 GeometryReader { g in RoundedRectangle(cornerRadius: 4).fill(Teinte.flamboyant).frame(width: Swift.max(4, g.size.width * n / max)) }.frame(height: 12)
-                                Text(Texte.nombre(n, 1)).font(.headline.monospacedDigit()).frame(width: 44, alignment: .trailing)
+                                Text(Texte.nombre(n, 1)).font(.headline.monospacedDigit()).lineLimit(1).fixedSize().frame(minWidth: 44, alignment: .trailing)
                             }
                             .accessibilityElement(children: .combine)
                         }
@@ -128,6 +128,7 @@ struct ProgressionsView: View {
 struct ProgressionExercice: View {
     enum Mesure: String { case unRM = "1RM estimé", charge = "Charge", volume = "Volume", reps = "Répétitions", duree = "Durée" }
     @Environment(Magasin.self) private var magasin
+    @Environment(\.dynamicTypeSize) private var taille
     let id: String
     @State private var mesure: Mesure?
     @State private var choix: Date?
@@ -149,7 +150,7 @@ struct ProgressionExercice: View {
                     .chartXSelection(value: $choix)
                     .chartYScale(domain: .automatic(includesZero: m == .volume))
                     .chartXScale(range: .plotDimension(padding: 8))
-                    .chartXAxis { AxisMarks(values: Reperes.jours(p.map(\.0))) { AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(fr)) } }
+                    .chartXAxis { AxisMarks(values: Reperes.jours(p.map(\.0), large: taille.isAccessibilitySize)) { AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(fr)) } }
                     .chartYAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisGridLine().foregroundStyle(Teinte.trait); AxisValueLabel() } }
                     .frame(height: 240)
                     if p.count > 1, let a = p.first?.1, a > 0 { Text("\(texte(a, m)) au départ, soit \(v.1 >= a ? "+" : "−")\(Texte.nombre(abs(v.1 - a) / a * 100, 0)) %.").foregroundStyle(Teinte.encreDouce) }
@@ -169,6 +170,7 @@ struct ProgressionExercice: View {
 }
 
 struct CourseView: View {
+    @Environment(\.dynamicTypeSize) private var texte
     @Environment(Magasin.self) private var magasin
     @State private var records: [(nom: String, metres: Double, temps: Double, date: Date, id: UUID)]?
     var body: some View {
@@ -179,7 +181,7 @@ struct CourseView: View {
                 if let records {
                     ForEach(records, id: \.metres) { r in
                         NavigationLink { DetailSeance(id: r.id) } label: {
-                            LabeledContent { VStack(alignment: .trailing) { Text(Texte.duree(r.temps)).font(.headline.monospacedDigit()).foregroundStyle(Teinte.encre); Text("\(Texte.allure(r.temps / r.metres * 1000)) /km").font(.footnote) } } label: { Text(r.nom); Text(r.date.formatted(.dateTime.day().month(.wide).year().locale(fr))) }
+                            LabeledContent { VStack(alignment: texte.isAccessibilitySize ? .leading : .trailing) { Text(Texte.duree(r.temps)).font(.headline.monospacedDigit()).foregroundStyle(Teinte.encre); Text("\(Texte.allure(r.temps / r.metres * 1000)) /km").font(.footnote) } } label: { Text(r.nom); Text(r.date.formatted(.dateTime.day().month(.wide).year().locale(fr))) }
                         }
                     }
                     if records.isEmpty { Text("Courez au moins un kilomètre pour établir un premier temps.").foregroundStyle(Teinte.encreDouce) }
@@ -212,7 +214,7 @@ struct ChargeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 GraphiqueSemaines(semaines: s, mesures: [.charge])
-                RangeeValeurs { Valeur("\(Int(v))", "Cette semaine"); Valeur("\(Int(m))", "Moyenne des 4 dernières") }
+                RangeeValeurs { Valeur(Texte.nombre(v, 0), "Cette semaine"); Valeur(Texte.nombre(m, 0), "Moyenne des 4 dernières") }
                 if m > 0, v > m * 1.5 { Remarque(texte: "Cette semaine dépasse nettement votre habitude. Une hausse progressive est mieux tolérée : gardez du repos.", genre: .alerte) }
                 else if let c = Progression.dechargeConseillee(magasin.seances, calendrier: magasin.calendrier) { Remarque(texte: c) }
                 Text("Charge = durée en minutes × ressenti sur 10 (méthode de Foster). Sans ressenti noté, KazFit compte 5. C’est un repère pour comparer vos semaines entre elles, pas une mesure médicale.").font(.footnote).foregroundStyle(Teinte.encreDouce)

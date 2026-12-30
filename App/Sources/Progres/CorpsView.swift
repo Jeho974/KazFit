@@ -8,6 +8,7 @@ private let fr = Locale(identifier: "fr_FR")
 
 /// Poids, mensurations et photos. Entièrement facultatif, masqué tant que l'option est éteinte.
 struct CorpsView: View {
+    @Environment(\.dynamicTypeSize) private var taille
     @Environment(Magasin.self) private var magasin
     @State private var genre = MesureCorps.Genre.poids
     @State private var ajouter = false
@@ -25,7 +26,7 @@ struct CorpsView: View {
                         }
                         .chartYScale(domain: .automatic(includesZero: false))
                         .chartXScale(range: .plotDimension(padding: 8))
-                        .chartXAxis { AxisMarks(values: Reperes.jours(l.map(\.date))) { AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(fr)) } }
+                        .chartXAxis { AxisMarks(values: Reperes.jours(l.map(\.date), large: taille.isAccessibilitySize)) { AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(fr)) } }
                         .frame(height: 180)
                     }
                 } else { Text("Aucune mesure pour l’instant.").foregroundStyle(Teinte.encreDouce) }

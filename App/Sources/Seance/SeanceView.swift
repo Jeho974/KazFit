@@ -228,7 +228,7 @@ private struct ExerciceEnCours: View {
             Button { pilote.choisir(p) } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(s.resume(mesure)).font(.chiffre(22)).foregroundStyle(Teinte.encre)
+                        Text(s.resume(mesure)).chiffreAdaptable(22).foregroundStyle(Teinte.encre)
                         if let avant { Text("Avant : \(avant.resume(mesure))").font(.footnote).foregroundStyle(Teinte.encreDouce) }
                         else if s.type != .normale { Text(s.type.nom).font(.footnote).foregroundStyle(Teinte.encreDouce) }
                     }

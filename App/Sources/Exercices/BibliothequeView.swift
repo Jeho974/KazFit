@@ -17,7 +17,7 @@ struct BibliothequeView: View {
                         if let lieu = magasin.lieu { Pastille("Faisable : \(lieu.nom)", icone: lieu.icone, choisie: filtre.lieuActif) { filtre.lieuActif.toggle() } }
                         Pastille("Sans matériel", icone: "figure.stand", choisie: filtre.sansMateriel) { filtre.sansMateriel.toggle() }
                     }
-                    .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                    .listRowInsets(EdgeInsets(top: 4, leading: 20, bottom: 4, trailing: 20))
                     .listRowBackground(Color.clear).listRowSeparator(.hidden)
                 }
             }

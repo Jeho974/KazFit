@@ -18,6 +18,7 @@ extension Lieu {
 }
 
 struct LieuxView: View {
+    @Environment(\.dynamicTypeSize) private var texte
     @Environment(Magasin.self) private var magasin
     @State private var nouveau: Lieu?
 
@@ -50,15 +51,19 @@ struct LieuxView: View {
         .toolbar { if !magasin.lieux.isEmpty { EditButton() } }
     }
 
+    @ViewBuilder private func actif(_ l: Lieu) -> some View {
+        if magasin.lieu?.id == l.id { Label("Actif", systemImage: "checkmark.circle.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Teinte.lagon).lineLimit(1).fixedSize() }
+    }
     private func ligne(_ l: Lieu) -> some View {
         HStack(spacing: 14) {
-            Image(systemName: l.icone).frame(width: 28).foregroundStyle(Teinte.lagon)
+            Image(systemName: l.icone).colonneIcone().foregroundStyle(Teinte.lagon)
             VStack(alignment: .leading, spacing: 2) {
                 Text(l.nom).font(.headline)
                 Text("\(l.materiel.count) équipement\(l.materiel.count > 1 ? "s" : "")").font(.subheadline).foregroundStyle(Teinte.encreDouce)
+                if texte.isAccessibilitySize { actif(l) }
             }
             Spacer()
-            if magasin.lieu?.id == l.id { Label("Actif", systemImage: "checkmark.circle.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Teinte.lagon) }
+            if !texte.isAccessibilitySize { actif(l) }
         }
         .accessibilityElement(children: .combine)
     }
@@ -129,7 +134,7 @@ struct LieuEditeur: View {
             ForEach(l) { e in
                 Button { basculer(e.id) } label: {
                     HStack(spacing: 14) {
-                        Image(systemName: e.icone).frame(width: 28).foregroundStyle(Teinte.encreDouce)
+                        Image(systemName: e.icone).colonneIcone().foregroundStyle(Teinte.encreDouce)
                         Text(e.nom).foregroundStyle(Teinte.encre)
                         Spacer()
                         Image(systemName: lieu.materiel.contains(e.id) ? "checkmark.square.fill" : "square")

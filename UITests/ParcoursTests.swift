@@ -36,6 +36,8 @@ final class ParcoursTests: XCTestCase {
         lancer("vierge")
         for _ in 0..<5 { toucher("continuer") }
         XCTAssertTrue(app.staticTexts["Votre programme est prêt"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["plusTard"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["plusTard"].frame.intersects(app.buttons["continuer"].frame), "Les deux boutons ne doivent pas se superposer")
         toucher("continuer")
         XCTAssertTrue(app.buttons["commencer"].waitForExistence(timeout: 10))
         // Tout est gardé après une relance.

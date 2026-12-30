@@ -129,7 +129,7 @@ struct ChoixRessenti: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
-                Text("\(valeur)").font(.chiffre(40))
+                Text("\(valeur)").chiffreAdaptable(40)
                 Text(Self.mots[valeur - 1]).font(.headline)
             }
             Slider(value: Binding { Double(valeur) } set: { valeur = Int($0.rounded()) }, in: 1...10, step: 1) { Text("Ressenti") } minimumValueLabel: { Text("1") } maximumValueLabel: { Text("10") }

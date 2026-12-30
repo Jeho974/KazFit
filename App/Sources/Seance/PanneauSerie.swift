@@ -199,7 +199,7 @@ private struct BandeRepos: View {
     }
     private func bouton(_ t: String, _ a: @escaping () -> Void) -> some View {
         Button(action: a) {
-            Text(t).font(.system(.subheadline, weight: .bold)).monospacedDigit().foregroundStyle(Teinte.surLagon)
+            Text(t).font(.system(.subheadline, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(Teinte.surLagon)
                 .padding(.horizontal, 12).frame(minWidth: 50, minHeight: 46).overlay { RoundedRectangle(cornerRadius: 12).stroke(Teinte.surLagon.opacity(0.6), lineWidth: 1.5) }.contentShape(.rect)
         }
         .buttonStyle(.plain)

@@ -62,6 +62,7 @@ struct SortieView: View {
                     Button("Terminer", systemImage: "flag.checkered") { fin = true }.buttonStyle(.secondaire).accessibilityIdentifier("terminerEffort")
                     Button("Reprendre", systemImage: "play.fill") { meneur.relancer() }.buttonStyle(.principal)
                 }
+                .lineLimit(1).minimumScaleFactor(0.6)
             } else {
                 HStack(spacing: 10) {
                     Button("Tour", systemImage: "flag") { meneur.tour() }.buttonStyle(.secondaire)
@@ -175,7 +176,7 @@ struct ToursView: View {
                 let n = tours.count > 1 && tours.first != nil && total == tours.count && inverse ? total - i : i + 1
                 HStack(spacing: 10) {
                     Text("\(n)").font(.headline.monospacedDigit()).frame(width: 30, alignment: .leading)
-                    Text(t.allure.map { velo ? "\(Texte.nombre(3600 / $0, 1)) km/h" : "\(Texte.allure($0)) /km" } ?? "–").font(.chiffre(20)).frame(width: 104, alignment: .leading)
+                    Text(t.allure.map { velo ? "\(Texte.nombre(3600 / $0, 1)) km/h" : "\(Texte.allure($0)) /km" } ?? "–").chiffreAdaptable(20).lineLimit(1).minimumScaleFactor(0.7).frame(minWidth: 104, alignment: .leading)
                     GeometryReader { g in
                         Capsule().fill(Teinte.lagon).frame(width: max(6, g.size.width * min(1, mieux / max(1, t.allure ?? .infinity))), height: 8).frame(maxHeight: .infinity)
                     }

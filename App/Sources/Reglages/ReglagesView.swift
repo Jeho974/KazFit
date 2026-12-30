@@ -259,7 +259,7 @@ struct SecuriteView: View {
         .fondKaz().navigationTitle("Sécurité et santé").navigationBarTitleDisplayMode(.inline)
     }
     @ViewBuilder private func appel(_ n: String, _ t: String) -> some View {
-        if let u = URL(string: "tel:\(n)") { Link(destination: u) { LabeledContent { Text(n).font(.chiffre(24)) } label: { Label(t, systemImage: "phone.fill") } } }
+        if let u = URL(string: "tel:\(n)") { Link(destination: u) { LabeledContent { Text(n).chiffreAdaptable(24) } label: { Label(t, systemImage: "phone.fill") } } }
     }
 }
 

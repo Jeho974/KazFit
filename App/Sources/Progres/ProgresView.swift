@@ -110,7 +110,7 @@ struct LigneSeance: View {
     }
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: seance.cardio?.activite?.icone ?? seance.genre.icone).font(.title3).foregroundStyle(Teinte.lagon).frame(width: 32)
+            Image(systemName: seance.cardio?.activite?.icone ?? seance.genre.icone).font(.title3).foregroundStyle(Teinte.lagon).colonneIcone(34)
             VStack(alignment: .leading, spacing: 2) {
                 Text(seance.titre).font(.headline).foregroundStyle(Teinte.encre)
                 Text(seance.debut.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(fr))).font(.subheadline).foregroundStyle(Teinte.encreDouce)

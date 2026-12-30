@@ -27,6 +27,10 @@ final class CapturesTests: XCTestCase {
         let id = app.buttons[t].firstMatch
         let b = id.waitForExistence(timeout: 2) ? id : app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t)).firstMatch
         for _ in 0..<9 where !(b.exists && b.isHittable) { if haut { app.swipeDown() } else { app.swipeUp() } }
+        // Sous un bouton fixé en bas, une ligne paraît touchable sans l'être : on la remonte.
+        if !haut, b.exists, b.frame.midY > app.frame.height * 0.78 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)))
+        }
         guard b.exists, b.isHittable else { XCTFail("Introuvable : \(t)"); return false }
         b.tap()
         return true
@@ -53,7 +57,7 @@ final class CapturesTests: XCTestCase {
         aller("Calendrier"); photo("13-calendrier"); retour()
         aller("Créer avec l’assistant"); aller("Proposer un programme"); photo("14-assistant", 1.5); retour()
         aller("Premiers pas en salle"); photo("15-programme"); aller("Détail"); photo("16-jour"); retour(); retour()
-        aller("creerProgramme"); photo("17-editeur"); aller("Jour 1"); photo("18-editeur-jour"); retour(); app.buttons["Annuler"].firstMatch.tap()
+        aller("creerProgramme"); photo("17-editeur"); aller("Jour 1"); photo("18-editeur-jour", 1.5); retour(); app.buttons["Annuler"].firstMatch.tap()
         onglet("Démarrer"); photo("20-demarrer")
         aller("generateur"); photo("21-generateur", 1.5); app.swipeUp(); photo("22-generateur-bas"); retour()
         aller("Course"); photo("23-sortie"); retour()
@@ -66,7 +70,7 @@ final class CapturesTests: XCTestCase {
         for (n, t) in ["Historique", "Calendrier d’activité", "Volume par muscle", "Records", "Progression par exercice", "Course et extérieur", "Charge d’entraînement", "Suivi du corps"].enumerated() {
             if aller(t) { photo("4\(n + 1)-progres-\(n + 1)", n == 5 ? 3 : 1); retour() }
         }
-        aller("Progression par exercice"); aller("Squat"); photo("49-courbe")
+        aller("Progression par exercice", haut: true); aller("Squat"); photo("49-courbe")
     }
 
     @MainActor func test03Reglages() {

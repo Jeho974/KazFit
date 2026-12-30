@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Minuteur plein écran, lisible à trois mètres. La couleur double toujours un mot écrit en grand.
 struct MinuteurView: View {
+    @Environment(\.colorScheme) private var apparence
     @Environment(Magasin.self) private var magasin
     @Environment(Meneur.self) private var meneur
     @Environment(\.dismiss) private var fermer
@@ -47,7 +48,10 @@ struct MinuteurView: View {
         .background(fond.ignoresSafeArea())
         .navigationTitle(meneur.seance?.titre ?? "").navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
+        // Sur fond coloré, le titre et l'heure prennent la même encre que le chiffre.
+        .toolbarColorScheme(meneur.enPause ? nil : (apparence == .dark ? .light : .dark), for: .navigationBar)
         .toolbar {
+            ToolbarItem(placement: .principal) { Text(meneur.seance?.titre ?? "").font(.headline).foregroundStyle(texte).lineLimit(1) }
             ToolbarItem(placement: .topBarLeading) { Button("Réduire", systemImage: "chevron.down") { fermer() } }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("Actions", systemImage: "ellipsis") {
@@ -128,6 +132,7 @@ struct MinuteurView: View {
                     Button("Terminer", systemImage: "flag.checkered") { fin = true }.buttonStyle(meneur.planFini ? StylePrincipal() : StylePrincipal(teinte: Teinte.creux, texte: Teinte.encre)).accessibilityIdentifier("terminerEffort")
                     if !meneur.planFini { Button("Reprendre", systemImage: "play.fill") { meneur.relancer() }.buttonStyle(.principal) }
                 }
+                .lineLimit(1).minimumScaleFactor(0.6)
             } else {
                 HStack(spacing: 14) {
                     if meneur.etat?.plan != nil { rond("backward.end.fill", "Étape précédente") { meneur.revenir() } }

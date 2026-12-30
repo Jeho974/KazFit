@@ -24,7 +24,7 @@ while True:
             vus.add(j["id"])
             log = gh(f"{D}/jobs/{j['id']}/logs", brut=True).decode("utf-8", "replace")
             print(f"== {j['name']} : {j['conclusion']}", flush=True)
-            if img and "Captures" in j["name"]:
+            if img and "Essais" in j["name"]:
                 for m in re.finditer(r"@@IMG (\S+) (\S+)", log):
                     f = os.path.join(img, m[1].rsplit(".", 1)[0] + ".jpg"); os.makedirs(os.path.dirname(f), exist_ok=True)
                     open(f, "wb").write(base64.b64decode(m[2]))

@@ -1,0 +1,12 @@
+# Vérifie si les Mac Apple silicon standards répondent. Sans effet sur le reste.
+name: Sonde arm64
+on:
+  push:
+    paths: [".github/workflows/sonde.yml"]
+permissions: {}
+jobs:
+  sonde:
+    runs-on: macos-26
+    timeout-minutes: 3
+    steps:
+      - run: uname -m; ls -d /Applications/Xcode_26*.app

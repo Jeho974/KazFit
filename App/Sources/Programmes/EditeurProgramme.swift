@@ -54,7 +54,7 @@ struct EditeurProgramme: View {
                 Section { Button("Ajouter une semaine", systemImage: "plus") { programme.semaines.append(Semaine(jours: [JourProgramme(nom: "Jour 1")])) } }.listRowBackground(Teinte.surface)
             }
             .fondKaz()
-            .navigationTitle(magasin.programme(programme.id) == nil ? "Nouveau programme" : "Modifier").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(magasin.programme(programme.id) == nil ? "Nouveau" : "Modifier").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Annuler") { if programme == initial { fermer() } else { abandon = true } } }
                 ToolbarItem(placement: .confirmationAction) { Button("Enregistrer", action: enregistrer).disabled(!valide).accessibilityIdentifier("enregistrerProgramme") }

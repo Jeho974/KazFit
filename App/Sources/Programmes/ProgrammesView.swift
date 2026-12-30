@@ -124,7 +124,7 @@ struct ProgrammeView: View {
                             ForEach(p.semaines.indices, id: \.self) { i in Pastille(p.semaines[i].decharge ? "S\(i + 1), décharge" : "S\(i + 1)", choisie: i == s) { semaine = i } }
                         }
                     }
-                    .scrollIndicators(.hidden)
+                    .scrollIndicators(.hidden).contentMargins(.horizontal, 16, for: .scrollContent).padding(.horizontal, -16)
                 }
                 if p.semaines.indices.contains(s) {
                     ForEach(Array(p.semaines[s].jours.enumerated()), id: \.element.id) { k, j in
@@ -174,15 +174,25 @@ struct ProgrammeView: View {
 struct JourView: View {
     @Environment(Magasin.self) private var magasin
     let jour: JourProgramme
+    private struct Groupe: Identifiable { var id: UUID; var nom: String; var prescriptions: [Prescription] }
+    /// Les exercices seuls qui se suivent partagent une section ; un superset garde la sienne.
+    private var groupes: [Groupe] {
+        var r: [Groupe] = []
+        for b in jour.blocs {
+            if b.prescriptions.count == 1, r.last?.nom == "Exercices" { r[r.count - 1].prescriptions += b.prescriptions }
+            else { r.append(Groupe(id: b.id, nom: b.prescriptions.count == 1 ? "Exercices" : b.nom, prescriptions: b.prescriptions)) }
+        }
+        return r
+    }
     var body: some View {
         List {
             if let r = jour.routine.flatMap({ id in magasin.routines.first { $0.id == id } }) {
                 Section(r.nom) { ForEach(Array(r.etapes.enumerated()), id: \.offset) { _, e in LabeledContent(magasin.catalogue.nom(e.exerciceID), value: Texte.dureeLongue(Double(e.duree)) + (e.deuxCotes ? " par côté" : "")) } }.listRowBackground(Teinte.surface)
             }
             if let p = jour.plan { Section("Étapes") { EtapesPlan(plan: p) }.listRowBackground(Teinte.surface) }
-            ForEach(jour.blocs) { b in
-                Section(b.nom) {
-                    ForEach(b.prescriptions) { p in
+            ForEach(groupes) { g in
+                Section(g.nom) {
+                    ForEach(g.prescriptions) { p in
                         NavigationLink(value: p.exerciceID) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(magasin.catalogue.nom(p.exerciceID)).font(.headline)

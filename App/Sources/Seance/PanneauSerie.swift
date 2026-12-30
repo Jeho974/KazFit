@@ -182,7 +182,7 @@ private struct BandeRepos: View {
                 .accessibilityElement(children: .combine)
                 Spacer()
                 bouton("−15") { pilote.ajusterRepos(-15) }.accessibilityLabel("Retirer 15 secondes")
-                bouton("+15") { pilote.ajusterRepos(15) }.accessibilityLabel("Ajouter 15 secondes")
+                bouton("+15") { pilote.ajusterRepos(15) }.accessibilityLabel("Ajouter 15 secondes").accessibilityIdentifier("ajouter15")
                 bouton("Passer") { pilote.arreterRepos() }.accessibilityIdentifier("passerRepos")
             }
             .padding(.horizontal, 14).padding(.vertical, 8)

@@ -23,7 +23,7 @@ func emplacementNeuf() -> Emplacement {
             try c.mainContext.save()
         }
         let m = try await Magasin.ouvrir(e)
-        #expect(m.seances == [s])
+        #expect(try Sauvegarde.encodeur().encode(m.seances) == Sauvegarde.encodeur().encode([s]))
         m.enregistrer(Seance(titre: "Nouvelle", fin: .now))
         #expect(m.erreurEcriture == nil)
         #expect(try await Magasin.ouvrir(e).seances.count == 2)
@@ -54,9 +54,9 @@ func emplacementNeuf() -> Emplacement {
         let b = try await Magasin.ouvrir(emplacementNeuf())
         b.remplacer(par: try await Sauvegardes.lire(u).contenu)
         #expect(b.erreurEcriture == nil)
-        #expect(a.seances == b.seances && !b.seances.isEmpty)
-        #expect(a.programmes == b.programmes && a.planning == b.planning && a.lieux == b.lieux && a.mesures == b.mesures && a.fiches == b.fiches && a.reglages == b.reglages)
-        #expect(a.photos() == b.photos() && b.photos().count == 1)
+        #expect(!b.seances.isEmpty && b.photos().count == 1)
+        // Les fichiers gardent les dates à la milliseconde : on compare donc ce qui est écrit.
+        #expect(try Sauvegarde.encodeur().encode(a.contenu(photos: true)) == Sauvegarde.encodeur().encode(b.contenu(photos: true)))
         let sortie = try #require(b.seances.first { $0.genre == .exterieur })
         #expect(b.trace(sortie.id) == a.trace(sortie.id) && (b.trace(sortie.id)?.count ?? 0) > 100)
         // Rouvrir depuis le disque donne la même chose.

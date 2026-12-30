@@ -73,6 +73,8 @@ final class ParcoursTests: XCTestCase {
         refuser()
         toucher("validerSerie")
         XCTAssertTrue(app.buttons["passerRepos"].waitForExistence(timeout: 5))
+        // Repos allongé : relancer l'app prend plus d'une minute sur les Mac de la CI.
+        for _ in 0..<12 { app.buttons["ajouter15"].tap() }
         // Fermeture forcée en plein repos.
         app.terminate()
         lancer("demo", garder: true)
@@ -117,11 +119,9 @@ final class ParcoursTests: XCTestCase {
         toucher("Sauvegarde et exports")
         toucher("fichierSauvegarde")
         XCTAssertTrue(app.staticTexts["Aperçu"].waitForExistence(timeout: 10))
-        app.buttons["Remplacer"].firstMatch.tap()
+        app.segmentedControls.buttons["Remplacer"].tap()
         toucher("appliquerRestauration")
-        let confirmer = app.buttons.matching(identifier: "Remplacer").allElementsBoundByIndex.last
-        XCTAssertNotNil(confirmer)
-        confirmer?.tap()
+        toucher("confirmerRemplacement")
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Données remplacées'")).firstMatch.waitForExistence(timeout: 15))
     }
 

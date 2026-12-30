@@ -42,88 +42,55 @@ jobs:
           sudo xcode-select -s /Applications/Xcode_26.6.app
           Tools/ci/types.sh
 
-  app:
-    name: Compilation et tests
+  # Une seule compilation, partagée par les jobs de test.
+  compilation:
+    name: Compilation des tests
     needs: types
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - run: |
+          xcodebuild build-for-testing -project KazFit.xcodeproj -scheme KazFit -destination "generic/platform=iOS Simulator" ARCHS=x86_64 \
+            -derivedDataPath build/DD CODE_SIGN_IDENTITY=- > build.log 2>&1 \
+            || { grep -E "error:|fatal" build.log | sort -u | head -80; tail -5 build.log; exit 1; }
+          grep -E "warning:.*" build.log | grep -E "App/|DesignSystem/|Extensions/|Packages/" | sort -u | head -40 || true
+          tar -czf produits.tgz -C build/DD/Build/Products .
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with: { name: produits, path: produits.tgz, retention-days: 2, compression-level: 0 }
+
+  essais:
+    name: "Essais : ${{ matrix.serie }}"
+    needs: compilation
     runs-on: macos-26-intel
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        serie: [unitaires, parcours, clair, sombre, grand]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - id: setup
         uses: ./.github/actions/setup
         with: { device: "iPhone 17 Pro Max" }
-      - name: Compiler
-        id: build
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: produits }
+      - env: { U: "${{ steps.setup.outputs.udid }}" }
         run: |
-          mkdir -p build/logs
-          xcodebuild build-for-testing -project KazFit.xcodeproj -scheme KazFit -destination "id=${{ steps.setup.outputs.udid }}" \
-            -derivedDataPath build/DD CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 \
-            || { grep -E "error:|fatal" build/logs/build.log | sort -u | head -80; tail -5 build/logs/build.log; exit 1; }
-          grep -E "warning:.*" build/logs/build.log | grep -E "App/|DesignSystem/|Extensions/|Packages/" | sort -u | head -40 || true
-      - name: Tests unitaires
-        run: |
-          set -o pipefail
-          xcodebuild test-without-building -project KazFit.xcodeproj -scheme KazFit -destination "id=${{ steps.setup.outputs.udid }}" \
-            -derivedDataPath build/DD -only-testing:KazFitTests -resultBundlePath build/unit.xcresult 2>&1 \
-            | tee build/logs/unit.log | grep --line-buffered -E "Test [Cc]ase.*(passed|failed)|✔|✘|error:|Executed|Fatal|\*\*"
-      - name: Parcours d’interface
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        timeout-minutes: 35
-        run: |
-          set -o pipefail
-          xcodebuild test-without-building -project KazFit.xcodeproj -scheme KazFit -destination "id=${{ steps.setup.outputs.udid }}" \
-            -derivedDataPath build/DD -only-testing:KazFitUITests/ParcoursTests -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -resultBundlePath build/ui.xcresult 2>&1 \
-            | tee build/logs/ui.log | grep --line-buffered -E "Test [Cc]ase.*(passed|failed)|error:|Executed|Fatal|\*\*"
+          mkdir -p build/produits && tar -xzf produits.tgz -C build/produits
+          Tools/ci/essais.sh "${{ matrix.serie }}" "$U"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: tests-${{ github.run_number }}
+          name: "essais-${{ matrix.serie }}"
           path: |
             build/logs
-            build/*.xcresult
-          retention-days: 7
-
-  captures:
-    name: Captures
-    needs: types
-    runs-on: macos-26-intel
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { persist-credentials: false }
-      - id: setup
-        uses: ./.github/actions/setup
-        with: { device: "iPhone 17 Pro Max" }
-      - name: Compiler
-        env: { U: "${{ steps.setup.outputs.udid }}" }
-        run: |
-          mkdir -p build/logs
-          xcodebuild build-for-testing -project KazFit.xcodeproj -scheme KazFit -destination "id=$U" -derivedDataPath build/DD CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 \
-            || { grep -E "error:" build/logs/build.log | sort -u | head -80; tail -5 build/logs/build.log; exit 1; }
-      - name: Photographier
-        env: { U: "${{ steps.setup.outputs.udid }}" }
-        run: |
-          xcrun simctl bootstatus "$U" -b > /dev/null
-          xcrun simctl status_bar "$U" override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          for serie in clair:light: sombre:dark: grand:light:UICTContentSizeCategoryAccessibilityL; do
-            IFS=: read -r NOM LOOK TAILLE <<< "$serie"
-            xcrun simctl ui "$U" appearance "$LOOK"
-            TEST_RUNNER_TAILLE="$TAILLE" xcodebuild test-without-building -project KazFit.xcodeproj -scheme KazFit -destination "id=$U" -derivedDataPath build/DD \
-              -only-testing:KazFitUITests/CapturesTests -parallel-testing-enabled NO -resultBundlePath "build/$NOM.xcresult" > "build/logs/$NOM.log" 2>&1 \
-              || { echo "ÉCHEC des captures $NOM"; grep -E "error:" "build/logs/$NOM.log" | sort -u | head -30; ECHEC=1; }
-            python3 Tools/ci/captures.py "build/$NOM.xcresult" "build/captures/$NOM"
-          done
-          exit ${ECHEC:-0}
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: always()
-        with:
-          name: captures
-          path: |
             build/captures
-            build/logs
-          retention-days: 30
+            build/*.xcresult
+          retention-days: 14
 
   # Mêmes IPA que la Release, téléchargeables en artefact pour essai.
   ipa:

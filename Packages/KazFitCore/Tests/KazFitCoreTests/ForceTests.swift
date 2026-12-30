@@ -6,6 +6,7 @@ struct ForceTests {
     @Test func normalisation() {
         #expect(Texte.normaliser("Développé  couché (Œuvre)") == "developpe couche oeuvre")
         #expect(Texte.nombre(12.50) == "12,5")
+        #expect(Texte.nombre(999) == "999" && Texte.nombre(6507, 0) == "6\u{202F}507" && Texte.nombre(-1_234_567.5) == "-1\u{202F}234\u{202F}567,5" && Texte.nombre(-123) == "-123")
         #expect(Texte.duree(3725) == "1:02:05")
         #expect(Texte.allure(330) == "5:30")
         #expect(Texte.allure(.infinity) == "–:––")

@@ -38,7 +38,7 @@ final class CapturesTests: XCTestCase {
         lancer("vierge")
         _ = app.buttons["continuer"].waitForExistence(timeout: 20)
         photo("01-bienvenue")
-        for i in 2...6 { app.buttons["continuer"].tap(); photo("0\(i)-lancement") }
+        for i in 2...6 { app.buttons["continuer"].tap(); photo("0\(i)-lancement", 1.5) }
         app.buttons["continuer"].tap()
         photo("07-aujourdhui-debut", 1.5)
         onglet("Progrès"); photo("08-progres-vide")
@@ -76,7 +76,7 @@ final class CapturesTests: XCTestCase {
             if aller(t) { photo("5\(n + 1)-reglages-\(n + 1)"); retour() }
         }
         aller("Lieux et matériel", haut: true)
-        app.cells.element(boundBy: 0).tap(); photo("60-lieu"); aller("Haltères, barres"); photo("61-inventaire")
+        app.cells.element(boundBy: 0).tap(); photo("60-lieu"); aller("Haltères, disques"); photo("61-inventaire")
     }
 
     @MainActor func test04Seance() {

@@ -62,7 +62,14 @@ public enum Texte {
             while s.hasSuffix("0") { s.removeLast() }
             if s.hasSuffix(".") { s.removeLast() }
         }
-        return s == "-0" ? "0" : s.replacingOccurrences(of: ".", with: ",")
+        guard s != "-0" else { return "0" }
+        // Milliers séparés par une espace fine insécable.
+        var entier = String(s.prefix { $0 != "." })
+        let reste = s.dropFirst(entier.count).replacingOccurrences(of: ".", with: ",")
+        let bord = entier.hasPrefix("-") ? 1 : 0
+        var i = entier.count - 3
+        while i > bord { entier.insert("\u{202F}", at: entier.index(entier.startIndex, offsetBy: i)); i -= 3 }
+        return entier + reste
     }
     public static func kg(_ v: Double) -> String { nombre(v) + " kg" }
     public static func km(_ metres: Double) -> String { String(format: "%.2f", metres / 1000).replacingOccurrences(of: ".", with: ",") }
@@ -76,6 +83,7 @@ public enum Texte {
     /// « 1 h 05 », « 42 min », « 30 s ».
     public static func dureeLongue(_ secondes: Double) -> String {
         let s = Int(secondes.rounded())
+        if s == 0 { return "0 min" }
         if s < 60 { return "\(s) s" }
         let m = Int((Double(s) / 60).rounded())
         return m < 60 ? "\(m) min" : (m % 60 == 0 ? "\(m / 60) h" : String(format: "%d h %02d", m / 60, m % 60))

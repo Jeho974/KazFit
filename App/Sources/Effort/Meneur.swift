@@ -79,7 +79,9 @@ import Observation
         if derive != 0 { e.chrono.decaler(derive) }
         etat = e
         relire()
-        if let p = e.plan { etat?.avancement.avancer(p, temps: temps(), distance: distance) }
+        // Les valeurs sont lues avant : modifier `etat` tout en le lisant fait planter l'app.
+        let t = temps(), d = distance
+        if let p = e.plan { etat?.avancement.avancer(p, temps: t, distance: d) }
         garder()
         lancer(debutPas: s.debut)
     }
@@ -210,7 +212,8 @@ import Observation
         garder(); programmerFin(); direct()
     }
     func revenir() {
-        etat?.avancement.revenir(temps: temps(), distance: distance)
+        let t = temps(), d = distance
+        etat?.avancement.revenir(temps: t, distance: d)
         bipFait = ""
         garder(); programmerFin(); direct()
     }
@@ -219,7 +222,11 @@ import Observation
         Sons.commun.vibrer()
         garder()
     }
-    func corrigerTour(_ n: Int) { etat?.rounds = max(0, (etat?.rounds ?? 0) + n); garder() }
+    func corrigerTour(_ n: Int) {
+        let r = max(0, (etat?.rounds ?? 0) + n)
+        etat?.rounds = r
+        garder()
+    }
 
     private func garder() {
         let p = magasin.emplacement.preferences

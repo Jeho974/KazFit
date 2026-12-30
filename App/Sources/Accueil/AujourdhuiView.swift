@@ -128,7 +128,7 @@ struct ApercuJour: View {
         VStack(alignment: .leading, spacing: 8) {
             Label("\(jour.genre.nom), environ \(Texte.dureeLongue(Duree.estimer(jour, magasin.catalogue)))", systemImage: jour.genre.icone).font(.subheadline.weight(.semibold))
             if !ids.isEmpty {
-                Text(ids.prefix(complet ? 99 : 5).map { magasin.catalogue.nom($0) }.joined(separator: ", ") + (ids.count > 5 && !complet ? " et \(ids.count - 5) autres" : ""))
+                Text(ids.prefix(complet ? 99 : 5).map { magasin.catalogue.nom($0) }.joined(separator: ", ") + (ids.count > 5 && !complet ? " et \(ids.count - 5) autre\(ids.count > 6 ? "s" : "")" : ""))
                     .font(.subheadline).foregroundStyle(Teinte.encreDouce).fixedSize(horizontal: false, vertical: true)
                 let absents = ids.filter { !(magasin.catalogue.parID[$0]?.faisable(avec: magasin.disponible) ?? true) }.count
                 if absents > 0, let l = magasin.lieu { Remarque(texte: "\(absents) exercice\(absents > 1 ? "s" : "") \(absents > 1 ? "seront remplacés" : "sera remplacé") : le matériel manque dans « \(l.nom) ».") }

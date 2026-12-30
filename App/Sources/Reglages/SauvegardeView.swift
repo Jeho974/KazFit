@@ -145,7 +145,7 @@ struct RestaurationView: View {
                     .accessibilityIdentifier("appliquerRestauration")
             }
             .confirmationDialog("Remplacer toutes vos données ?", isPresented: $confirmer, titleVisibility: .visible) {
-                Button("Remplacer", role: .destructive) { Task { await appliquer() } }
+                Button("Remplacer", role: .destructive) { Task { await appliquer() } }.accessibilityIdentifier("confirmerRemplacement")
             }
             .onAppear { apercu = Sauvegarde.fusionner(magasin.contenu(photos: true), sauvegarde.contenu).apercu }
         }

@@ -44,6 +44,11 @@ import UIKit
         b.reprendre()
         #expect(b.etat?.avancement.index == 1)
         #expect(abs(b.temps() - 25) < 3)
+        b.revenir()
+        #expect(b.etat?.avancement.index == 1)
+        b.corrigerTour(2)
+        b.corrigerTour(-1)
+        #expect(b.etat?.rounds == 1)
         b.pauser()
         let t = b.temps()
         try await Task.sleep(for: .milliseconds(400))
@@ -67,6 +72,12 @@ import UIKit
         #expect(m.planning.first { $0.id == x.id }?.statut == .prevue)
     }
 
+    @Test func seancesARefaire() {
+        let l = ["A", "A", "B", "C"].map { Seance(titre: $0, fin: .now, exercices: [ExerciceSeance(exerciceID: "pompes", series: [Serie(reps: 8)])]) }
+        #expect(DemarrerView.differentes(l).map(\.titre) == ["A", "B"])
+        #expect(DemarrerView.differentes([l[0]]).count == 1 && DemarrerView.differentes([]).isEmpty)
+    }
+
     @Test func gpxAllerRetour() async throws {
         let m = try await Magasin.ouvrir(emplacementNeuf())
         let pts = (0..<1200).map { Localisation.pointSimule($0, Date(timeIntervalSince1970: 1_700_000_000 + Double($0))) }
@@ -85,7 +96,7 @@ import UIKit
         var noms = Set(c.equipements.map(\.icone) + GenreSeance.allCases.map(\.icone) + Activite.allCases.map(\.icone) + GenreMinuteur.allCases.map(\.icone) + Routine.Genre.allCases.map(\.icone))
         noms.formUnion(Lieu.modeles(c).map(\.icone))
         noms.formUnion(symbolesDuCode)
-        for n in noms { #expect(UIImage(systemName: n) != nil, "Symbole absent : \(n)") }
+        #expect(noms.filter { UIImage(systemName: $0) == nil } == [])
     }
 
     @Test func voixFrancaiseLisible() {

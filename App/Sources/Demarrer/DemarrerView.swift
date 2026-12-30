@@ -57,8 +57,12 @@ struct DemarrerView: View {
     }
     /// Deux dernières séances de musculation différentes.
     private var recentes: [Seance] {
-        var vus = Set<String>()
-        return Array(magasin.seances.lazy.filter { $0.genre == .musculation && !$0.exercices.isEmpty && vus.insert($0.titre).inserted }.prefix(2))
+        Self.differentes(magasin.seances)
+    }
+    static func differentes(_ l: [Seance]) -> [Seance] {
+        var r: [Seance] = []
+        for s in l where r.count < 2 && s.genre == .musculation && !s.exercices.isEmpty && !r.contains(where: { $0.titre == s.titre }) { r.append(s) }
+        return r
     }
     private func libre() { routeur.demarrer(magasin) { pilote.demarrer(Seance(titre: "Séance libre", lieuID: magasin.lieu?.id)) } }
     private func refaire(_ s: Seance) { Self.refaire(s, magasin, pilote, routeur) }

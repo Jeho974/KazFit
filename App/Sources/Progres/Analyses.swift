@@ -153,7 +153,7 @@ struct ProgressionExercice: View {
                     .chartXAxis { AxisMarks(values: Reperes.jours(p.map(\.0), large: taille.isAccessibilitySize)) { AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(fr)) } }
                     .chartYAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisGridLine().foregroundStyle(Teinte.trait); AxisValueLabel() } }
                     .frame(height: 240)
-                    if p.count > 1, let a = p.first?.1, a > 0 { Text("\(texte(a, m)) au départ, soit \(v.1 >= a ? "+" : "−")\(Texte.nombre(abs(v.1 - a) / a * 100, 0)) %.").foregroundStyle(Teinte.encreDouce) }
+                    if p.count > 1, let a = p.first?.1, a > 0 { Text("\(texte(a, m)) au départ, soit \(v.1 >= a ? "+" : "−")\(Texte.nombre(abs(v.1 - a) / a * 100, 0))\u{00A0}%.").foregroundStyle(Teinte.encreDouce) }
                 } else { EtatVide("Pas encore de données", icone: "chart.xyaxis.line", "Validez des séries de cet exercice.") }
             }
             .padding(16)

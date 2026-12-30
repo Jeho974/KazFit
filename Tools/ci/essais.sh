@@ -9,25 +9,30 @@ PLAN=$(find build/produits -name "*.xctestrun" | head -1)
 OPTIONS=(-xctestrun "$PLAN" -destination "id=$U" -parallel-testing-enabled NO -resultBundlePath "build/$SERIE.xcresult")
 xcrun simctl bootstatus "$U" -b > /dev/null
 FILTRE='Test [Cc]ase.*(passed|failed)|✔|✘|↳|error:|Fatal|1 000 séances|\*\*'
-# Vrai si toutes les erreurs viennent du simulateur, qui n'a pas pu fermer l'app.
-# Seuls les tests touchés sont alors relancés, une fois. Un échec de l'app n'est jamais relancé.
+# Vrai si toutes les erreurs viennent du simulateur et si KazFit n'a pas planté.
+# Seuls les tests touchés sont alors relancés, une fois, et c'est écrit dans le journal.
+# Perte de contact et requête expirée ne comptent comme pannes que pour les séries de captures.
 panne() {
-  local e; e=$(grep -E "error: -\[" "build/logs/$SERIE.log")
-  [ "$SERIE" = parcours ] && [ "$1" = 1 ] && [ -n "$e" ] || return 1
-  grep -qE "✘|Fatal|Crash|crashed" "build/logs/$SERIE.log" && return 1
-  echo "$e" | grep -qvE "Failed to terminate fr\.jeho974\.kazfit" && return 1
+  local e motif="Failed to terminate fr\.jeho974\.kazfit"
+  case "$SERIE" in unitaires) return 1;; clair|sombre|grand) motif="$motif|Lost connection to the application|Timed out while evaluating UI query";; esac
+  e=$(grep -E "error: -\[" "build/logs/$SERIE.log")
+  [ "$1" = 1 ] && [ -n "$e" ] || return 1
+  echo "$e" | grep -qvE "$motif" && return 1
   REPRISE=()
   while read -r t; do REPRISE+=("-only-testing:$t"); done < <(echo "$e" | sed -E 's/.*-\[([A-Za-z0-9]+)\.([A-Za-z0-9]+) ([A-Za-z0-9_]+)\].*/\1\/\2\/\3/' | sort -u)
   echo "PANNE DU SIMULATEUR, tests relancés : ${REPRISE[*]}"
 }
 # Lance xcodebuild ; recommence une fois si le simulateur n'a démarré aucun test.
 lancer() {
-  local n
+  local n debut
   for n in 1 2; do
+    debut=$(date +%s)
     rm -rf "build/$SERIE.xcresult"
     xcodebuild test-without-building "${OPTIONS[@]}" "$@" 2>&1 | tee "build/logs/$SERIE.log" | grep --line-buffered -E "$FILTRE"
     CODE=${PIPESTATUS[0]}
     [ "$CODE" = 0 ] && return 0
+    sleep 5 # le rapport de plantage est écrit avec un léger retard
+    python3 Tools/ci/plantages.py "$debut" || return "$CODE"
     if grep -qE "Test [Cc]ase .*(passed|failed)|✔|✘" "build/logs/$SERIE.log"; then panne "$n" || return "$CODE"; set -- "${REPRISE[@]}"; continue; fi
     echo "Aucun test lancé :"; tail -25 "build/logs/$SERIE.log"
     xcrun simctl shutdown "$U"; xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b > /dev/null

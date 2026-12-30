@@ -24,8 +24,11 @@ final class CapturesTests: XCTestCase {
     }
     /// Touche un élément par identifiant ou début de titre, en défilant si besoin.
     @MainActor @discardableResult private func aller(_ t: String, haut: Bool = false) -> Bool {
-        let id = app.buttons[t].firstMatch
-        let b = id.waitForExistence(timeout: 2) ? id : app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t)).firstMatch
+        // Un seul critère pour l'identifiant et le titre : une machine lente ne fait plus chercher le mauvais.
+        let exact = app.buttons[t].firstMatch
+        let debut = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label BEGINSWITH %@", t, t)).firstMatch
+        _ = debut.waitForExistence(timeout: 6)
+        let b = exact.exists ? exact : debut
         for _ in 0..<9 where !(b.exists && b.isHittable) { if haut { app.swipeDown() } else { app.swipeUp() } }
         // Sous un bouton fixé en bas, une ligne paraît touchable sans l'être : on la remonte.
         if !haut, b.exists, b.frame.midY > app.frame.height * 0.78 {

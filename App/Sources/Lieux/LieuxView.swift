@@ -52,7 +52,7 @@ struct LieuxView: View {
     }
 
     @ViewBuilder private func actif(_ l: Lieu) -> some View {
-        if magasin.lieu?.id == l.id { Label("Actif", systemImage: "checkmark.circle.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Teinte.lagon).lineLimit(1).fixedSize() }
+        if magasin.lieu?.id == l.id { HStack(spacing: 6) { Image(systemName: "checkmark.circle.fill").accessibilityHidden(true); Text("Actif") }.font(.subheadline.weight(.semibold)).foregroundStyle(Teinte.lagon).lineLimit(1).fixedSize() }
     }
     private func ligne(_ l: Lieu) -> some View {
         HStack(spacing: 14) {

@@ -5,7 +5,7 @@ import UserNotifications
 /// Montre ce que la signature de l'app autorise réellement. Sert à vérifier FlareStore.
 struct DiagnosticView: View {
     @State private var message: String?
-    @State private var activite: Activity<ActiviteSeance>?
+    @State private var active = false
 
     private var infos: [String: Any] { Bundle.main.infoDictionary ?? [:] }
 
@@ -58,18 +58,23 @@ struct DiagnosticView: View {
     }
 
     private func testerActivite() async {
-        if let a = activite {
-            await a.end(nil, dismissalPolicy: .immediate)
-            activite = nil
+        if active {
+            await Self.arreter()
+            active = false
             message = "Live Activity arrêtée."
             return
         }
         do {
             let fin = Date.now.addingTimeInterval(90)
-            activite = try Activity.request(
+            _ = try Activity.request(
                 attributes: ActiviteSeance(titre: "Essai", icone: "timer"),
                 content: .init(state: .init(phase: "Repos", detail: "Essai de la Live Activity", fin: fin, calme: true), staleDate: fin))
+            active = true
             message = "Compte à rebours de 90 secondes lancé. Verrouillez l’iPhone pour le voir. Touchez à nouveau pour l’arrêter."
         } catch { message = "Live Activity indisponible avec cette signature." }
+    }
+
+    @concurrent private nonisolated static func arreter() async {
+        for a in Activity<ActiviteSeance>.activities { await a.end(nil, dismissalPolicy: .immediate) }
     }
 }

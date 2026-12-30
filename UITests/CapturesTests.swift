@@ -38,7 +38,7 @@ final class CapturesTests: XCTestCase {
         lancer("vierge")
         _ = app.buttons["continuer"].waitForExistence(timeout: 20)
         photo("01-bienvenue")
-        for i in 2...6 { app.buttons["continuer"].tap(); photo("0\(i)-lancement", 1.5) }
+        for i in 2...6 { app.buttons["continuer"].tap(); photo("0\(i)-lancement", 3) }
         app.buttons["continuer"].tap()
         photo("07-aujourdhui-debut", 1.5)
         onglet("Progrès"); photo("08-progres-vide")

@@ -110,7 +110,7 @@ struct AujourdhuiView: View {
         let fatigues = r.filter { $0.value < 0.6 }.sorted { $0.value < $1.value }.prefix(4).map(\.key.nom)
         return VStack(alignment: .leading, spacing: 12) {
             Text("Récupération musculaire").font(.titreBloc).accessibilityAddTraits(.isHeader)
-            Text(fatigues.isEmpty ? "Tous vos muscles semblent frais." : "Encore en récupération : \(fatigues.joined(separator: ", ").lowercased()).").foregroundStyle(Teinte.encreDouce)
+            Text(fatigues.isEmpty ? (r.contains { $0.value < 0.92 } ? "Presque récupéré. Les muscles colorés ont travaillé ces derniers jours." : "Tous vos muscles semblent frais.") : "Encore en récupération : \(fatigues.joined(separator: ", ").lowercased()).").foregroundStyle(Teinte.encreDouce)
             CarteMusculaire(intensites: r.mapValues { max(0, 1 - $0) }.filter { $0.value > 0.08 }, teinte: Teinte.lagon, hauteur: 230,
                             description: fatigues.isEmpty ? "Carte musculaire, aucun muscle fatigué" : "Carte musculaire, muscles fatigués : \(fatigues.joined(separator: ", "))")
             Text("Estimation d’après vos séries des sept derniers jours. Fiez-vous d’abord à vos sensations.").font(.footnote).foregroundStyle(Teinte.encreDouce)

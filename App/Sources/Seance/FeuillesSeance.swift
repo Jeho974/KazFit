@@ -202,7 +202,7 @@ struct ResumeSeance: View {
                 Valeur(Texte.dureeLongue(seance.duree), "Durée")
                 if let d = seance.cardio?.distance, d > 0 { Valeur(Texte.km(d), "Distance", unite: "km") }
                 if volume > 0 { Valeur(Texte.nombre(volume, 0), "Volume", unite: "kg") }
-                if seance.seriesFaites > 0 { Valeur("\(seance.seriesFaites)", "Séries") }
+                if seance.seriesFaites > 0 { Valeur("\(seance.seriesFaites)", seance.seriesFaites > 1 ? "Séries" : "Série") }
             }
             if let c = seance.cardio { DetailCardio(cardio: c) }
             RangeeValeurs {

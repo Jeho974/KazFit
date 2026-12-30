@@ -48,8 +48,11 @@ case "$SERIE" in
     xcrun simctl status_bar "$U" override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
     xcrun simctl ui "$U" appearance "$LOOK"
     export TEST_RUNNER_TAILLE="$TAILLE"
-    lancer -only-testing:KazFitUITests/CapturesTests
-    ECHEC=$?
-    python3 Tools/ci/captures.py "build/$SERIE.xcresult" "build/captures/$SERIE"
+    # Un test à la fois : ses captures sont dans le journal même si la suite dépasse le temps permis.
+    ECHEC=0
+    for T in $(grep -oE "func test[A-Za-z0-9]+" UITests/CapturesTests.swift | cut -c6-); do
+      lancer "-only-testing:KazFitUITests/CapturesTests/$T" || ECHEC=$?
+      python3 Tools/ci/captures.py "build/$SERIE.xcresult" "build/captures/$SERIE" || ECHEC=1
+    done
     exit $ECHEC ;;
 esac

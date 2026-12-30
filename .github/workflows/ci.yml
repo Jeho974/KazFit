@@ -66,7 +66,7 @@ jobs:
     name: "Essais : ${{ matrix.serie }}"
     needs: compilation
     runs-on: ${{ vars.MAC || 'macos-26-intel' }}
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:

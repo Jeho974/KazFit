@@ -1,10 +1,9 @@
 name: CI
 on:
   push:
-    branches: [main, "claude/**"]
-    paths-ignore: ["**.md"]
-  pull_request:
-    paths-ignore: ["**.md"]
+    # Chaque branche est contrôlée à l'envoi : une pull request montre ces mêmes résultats.
+    branches: ["**"]
+    paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
   workflow_call: # release.yml exige les mêmes contrôles
 permissions:

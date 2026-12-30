@@ -26,6 +26,8 @@ struct MinuteurView: View {
     private var fond: Color { meneur.enPause ? Teinte.fond : (calme ? Teinte.lagon : Teinte.flamboyant) }
     private var texte: Color { meneur.enPause ? Teinte.encre : (calme ? Teinte.surLagon : Teinte.surFlamboyant) }
 
+    private var encreBarre: Color { meneur.enPause ? Teinte.flamboyant : .primary }
+
     private var contenu: some View {
         TimelineView(.periodic(from: .now, by: 0.1)) { c in
             VStack(spacing: 8) {
@@ -48,17 +50,18 @@ struct MinuteurView: View {
         .background(fond.ignoresSafeArea())
         .navigationTitle(meneur.seance?.titre ?? "").navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
-        // Sur fond coloré, le titre et l'heure prennent la même encre que le chiffre.
+        // Sur fond coloré, la barre change d'apparence : ses textes se résolvent dans la sienne, pas dans celle de l'écran.
         .toolbarColorScheme(meneur.enPause ? nil : (apparence == .dark ? .light : .dark), for: .navigationBar)
         .toolbar {
-            ToolbarItem(placement: .principal) { Text(meneur.seance?.titre ?? "").font(.headline).foregroundStyle(texte).lineLimit(1) }
-            ToolbarItem(placement: .topBarLeading) { Button("Réduire", systemImage: "chevron.down") { fermer() } }
+            ToolbarItem(placement: .principal) { Text(meneur.seance?.titre ?? "").font(.headline).foregroundStyle(.primary).lineLimit(1) }
+            ToolbarItem(placement: .topBarLeading) { Button("Réduire", systemImage: "chevron.down") { fermer() }.tint(encreBarre) }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("Actions", systemImage: "ellipsis") {
                     if let id = exercice { Button("Voir l’exercice", systemImage: "info.circle") { fiche = id } }
                     if !meneur.enPause { Button("Terminer", systemImage: "flag.checkered") { meneur.pauser(); fin = true } }
                     Button("Abandonner", systemImage: "trash", role: .destructive) { abandon = true }
                 }
+                .tint(encreBarre)
             }
         }
         .sheet(isPresented: $fin) { FinEffort { bilan = $0 } }

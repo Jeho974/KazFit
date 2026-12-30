@@ -147,6 +147,7 @@ struct HistoriqueView: View {
         .fondKaz()
         .overlay { if l.isEmpty { texte.isEmpty ? AnyView(EtatVide("Aucune séance", icone: "clock", "Rien ne correspond à ce filtre.")) : AnyView(ContentUnavailableView.search(text: texte)) } }
         .searchable(text: $texte, prompt: "Séance, exercice, note")
+        .scrollDismissesKeyboard(.immediately)
         .navigationTitle("Historique").navigationBarTitleDisplayMode(.inline)
         .toolbar {
             Menu("Filtrer", systemImage: genre == nil ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill") {

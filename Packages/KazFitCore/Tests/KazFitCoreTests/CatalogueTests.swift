@@ -18,6 +18,7 @@ struct CatalogueTests {
         #expect(premier("developpe couche")?.hasPrefix("dev_couche") == true)
         #expect(premier("dévelopé couché barre") == "dev_couche_barre")
         #expect(catalogue.rechercher("sqaut").first!.nom.hasPrefix("Squat"))
+        #expect(catalogue.rechercher("squat").prefix(3).contains { $0.id == "squat_barre" })
         #expect(premier("bench press") == "dev_couche_barre")
         #expect(catalogue.rechercher("soulevé").contains { $0.id == "souleve_de_terre" })
         #expect(catalogue.rechercher("zzzzzz").isEmpty)

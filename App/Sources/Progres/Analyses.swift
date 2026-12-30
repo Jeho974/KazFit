@@ -105,6 +105,7 @@ struct RecordsView: View {
         .fondKaz()
         .overlay { if t.isEmpty { EtatVide("Pas encore de record", icone: "trophy", "Vos meilleures séries de musculation s’afficheront ici.") } }
         .searchable(text: $texte, prompt: "Exercice")
+        .scrollDismissesKeyboard(.immediately)
         .navigationTitle("Records").navigationBarTitleDisplayMode(.inline)
     }
 }

@@ -31,6 +31,7 @@ struct ChoixExercice: View {
             }
             .fondKaz()
             .searchable(text: $filtre.texte, placement: .navigationBarDrawer(displayMode: .always), prompt: "Chercher un exercice")
+            .scrollDismissesKeyboard(.immediately)
             .autocorrectionDisabled()
             .navigationTitle(titre).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Annuler") { fermer() } } }

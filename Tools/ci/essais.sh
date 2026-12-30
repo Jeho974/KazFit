@@ -30,6 +30,7 @@ lancer() {
     rm -rf "build/$SERIE.xcresult"
     xcodebuild test-without-building "${OPTIONS[@]}" "$@" 2>&1 | tee "build/logs/$SERIE.log" | grep --line-buffered -E "$FILTRE"
     CODE=${PIPESTATUS[0]}
+    python3 Tools/ci/lenteurs.py etapes "build/logs/$SERIE.log"
     [ "$CODE" = 0 ] && return 0
     sleep 5 # le rapport de plantage est écrit avec un léger retard
     python3 Tools/ci/plantages.py "$debut" || return "$CODE"
@@ -39,6 +40,10 @@ lancer() {
   done
   return "$CODE"
 }
+if [ "$SERIE" != unitaires ]; then
+  python3 Tools/ci/lenteurs.py surveiller & VEILLE=$!
+  trap 'kill "$VEILLE" 2> /dev/null' EXIT
+fi
 case "$SERIE" in
   unitaires) lancer -only-testing:KazFitTests ;;
   parcours)

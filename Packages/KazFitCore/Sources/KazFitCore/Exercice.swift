@@ -122,7 +122,7 @@ public struct Catalogue: Sendable {
     public func rechercher(_ texte: String) -> [Exercice] {
         let mots = Texte.mots(texte)
         guard !mots.isEmpty else { return exercices }
-        var notes: [(Exercice, Double)] = []
+        var notes: [(rang: Int, note: Double)] = []
         for (i, entree) in index.enumerated() {
             var total = 0.0
             var ok = true
@@ -133,9 +133,10 @@ public struct Catalogue: Sendable {
                 // Un exercice dont le nom commence par le mot cherché passe devant.
                 if let t = entree.titre.first, Texte.pertinence(m, dans: [t]) > 0 { total += 0.1 }
             }
-            if ok { notes.append((exercices[i], total / Double(mots.count) - Double(entree.titre.count) * 0.01 + (exercices[i].schema.principal ? 0.02 : 0))) }
+            if ok { notes.append((i, total / Double(mots.count) - Double(entree.titre.count) * 0.01 + (exercices[i].schema.principal ? 0.02 : 0))) }
         }
-        return notes.sorted { $0.1 == $1.1 ? $0.0.nom < $1.0.nom : $0.1 > $1.1 }.map(\.0)
+        // À égalité, l'ordre du catalogue : les mouvements de base y précèdent leurs variantes.
+        return notes.sorted { $0.note == $1.note ? $0.rang < $1.rang : $0.note > $1.note }.map { exercices[$0.rang] }
     }
 
     public func filtrer(_ f: Filtre, disponible: Set<String>? = nil, favoris: Set<String> = []) -> [Exercice] {

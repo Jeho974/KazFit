@@ -51,7 +51,7 @@ final class CapturesTests: XCTestCase {
         onglet("Progrès"); photo("08-progres-vide")
     }
 
-    @MainActor func test02Onglets() {
+    @MainActor func test02Programmes() {
         lancer("demo")
         _ = app.buttons["commencer"].waitForExistence(timeout: 20)
         photo("10-aujourdhui", 1.5)
@@ -67,8 +67,15 @@ final class CapturesTests: XCTestCase {
         aller("Tapis motorisé"); aller("30-30"); photo("24-machine"); retour()
         aller("Tabata"); photo("25-minuteur"); retour()
         aller("Étirements"); photo("26-routines")
+    }
+
+    @MainActor func test02bExercices() {
+        lancer("demo")
+        _ = app.buttons["commencer"].waitForExistence(timeout: 20)
         onglet("Exercices"); photo("30-exercices")
-        app.searchFields.firstMatch.tap(); app.searchFields.firstMatch.typeText("squat"); photo("33-recherche"); aller("Squat à la barre"); photo("31-fiche", 1.2); app.swipeUp(); photo("32-fiche-bas")
+        app.searchFields.firstMatch.tap(); app.searchFields.firstMatch.typeText("squat"); photo("33-recherche")
+        // La touche Rechercher ferme le clavier : ouvert, il couvre la barre d'onglets.
+        app.typeText("\n"); aller("Squat à la barre"); photo("31-fiche", 1.2); app.swipeUp(); photo("32-fiche-bas")
         onglet("Progrès"); photo("40-progres")
         for (n, t) in ["Historique", "Calendrier d’activité", "Volume par muscle", "Records", "Progression par exercice", "Course et extérieur", "Charge d’entraînement", "Suivi du corps"].enumerated() {
             if aller(t) { photo("4\(n + 1)-progres-\(n + 1)", n == 5 ? 3 : 1); retour() }

@@ -123,6 +123,7 @@ struct LieuEditeur: View {
         .navigationTitle(lieu.nom.isEmpty ? "Lieu" : lieu.nom)
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $recherche, placement: .navigationBarDrawer(displayMode: .always), prompt: "Chercher un équipement")
+        .scrollDismissesKeyboard(.immediately)
         .onAppear { if magasin.lieu(lieu.id) == nil { magasin.enregistrer(lieu) } }
         .onChange(of: lieu) { _, l in if !l.nom.trimmingCharacters(in: .whitespaces).isEmpty { magasin.enregistrer(l) } }
         .sheet(isPresented: $creer) { NouvelEquipement { lieu.materiel.insert($0) } }

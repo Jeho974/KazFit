@@ -8,7 +8,8 @@ struct BibliothequeView: View {
     @State private var creer = false
 
     var body: some View {
-        let l = magasin.catalogue.filtrer(filtre, disponible: magasin.disponible, favoris: magasin.favoris)
+        let favoris = magasin.favoris
+        let l = magasin.catalogue.filtrer(filtre, disponible: magasin.disponible, favoris: favoris)
         List {
             if filtre.texte.isEmpty {
                 Section {
@@ -30,7 +31,7 @@ struct BibliothequeView: View {
                 Section {
                     // Une ligne plutôt qu'un en-tête : collé en haut, il se superposerait à la liste.
                     Text("\(l.count) exercice\(l.count > 1 ? "s" : "")").font(.subheadline.weight(.semibold)).foregroundStyle(Teinte.encreDouce).listRowBackground(Color.clear)
-                    ForEach(l) { e in NavigationLink(value: e.id) { LigneExercice(exercice: e, favori: magasin.favoris.contains(e.id)) } }
+                    ForEach(l) { e in NavigationLink(value: e.id) { LigneExercice(exercice: e, favori: favoris.contains(e.id)) } }
                 }
                 .listRowBackground(Teinte.surface)
             }
@@ -40,6 +41,7 @@ struct BibliothequeView: View {
         .navigationTitle("Exercices")
         .navigationDestination(for: String.self) { FicheExerciceView(id: $0) }
         .searchable(text: $filtre.texte, placement: .navigationBarDrawer(displayMode: .always), prompt: "Nom, muscle ou matériel")
+        .scrollDismissesKeyboard(.immediately)
         .autocorrectionDisabled()
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { Button("Créer un exercice", systemImage: "plus") { creer = true } }

@@ -17,7 +17,8 @@ import Observation
 
     @ObservationIgnored var recevoir: ((PointGPS) -> Void)?
     @ObservationIgnored private let g = CLLocationManager()
-    @ObservationIgnored private let podometre = CMPedometer()
+    /// Créé au premier départ à pied : le toucher plus tôt ferait demander l'accès aux mouvements sans raison.
+    @ObservationIgnored private var podometre: CMPedometer?
     @ObservationIgnored private var unique: CheckedContinuation<(Double, Double)?, Never>?
     @ObservationIgnored private var simulation: Task<Void, Never>?
 
@@ -60,13 +61,15 @@ import Observation
         active = false
         simulation?.cancel()
         g.stopUpdatingLocation()
-        podometre.stopUpdates()
+        podometre?.stopUpdates()
         precision = nil
         cadence = nil
     }
 
     private func compterPas(_ debut: Date) {
-        podometre.startUpdates(from: debut) { @Sendable [weak self] d, _ in
+        let p = podometre ?? CMPedometer()
+        podometre = p
+        p.startUpdates(from: debut) { @Sendable [weak self] d, _ in
             guard let d, let self else { return }
             let n = d.numberOfSteps.intValue, c = d.currentCadence?.doubleValue
             Task { @MainActor in self.pas = n; self.cadence = c.map { $0 * 60 } }

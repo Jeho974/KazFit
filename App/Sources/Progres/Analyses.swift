@@ -148,7 +148,8 @@ struct ProgressionExercice: View {
                     }
                     .chartXSelection(value: $choix)
                     .chartYScale(domain: .automatic(includesZero: m == .volume))
-                    .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(fr)) } }
+                    .chartXScale(range: .plotDimension(padding: 8))
+                    .chartXAxis { AxisMarks(values: Reperes.jours(p.map(\.0))) { AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(fr)) } }
                     .chartYAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisGridLine().foregroundStyle(Teinte.trait); AxisValueLabel() } }
                     .frame(height: 240)
                     if p.count > 1, let a = p.first?.1, a > 0 { Text("\(texte(a, m)) au départ, soit \(v.1 >= a ? "+" : "−")\(Texte.nombre(abs(v.1 - a) / a * 100, 0)) %.").foregroundStyle(Teinte.encreDouce) }

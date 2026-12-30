@@ -15,12 +15,17 @@ final class Sons: NSObject {
     private let voix = AVSpeechSynthesizer()
     private var tenu = false
     private var relache: Task<Void, Never>?
-    private lazy var voixFrancaise = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "fr-FR" }.max { $0.quality.rawValue < $1.quality.rawValue } ?? AVSpeechSynthesisVoice(language: "fr-FR")
+    private var voixFrancaise: AVSpeechSynthesisVoice?
 
     private override init() {
         super.init()
         voix.delegate = self
         voix.usesApplicationAudioSession = true
+        // Lister les voix peut prendre plusieurs secondes : jamais sur le fil de l'interface.
+        Task.detached(priority: .utility) {
+            let id = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "fr-FR" }.max { $0.quality.rawValue < $1.quality.rawValue }?.identifier
+            await MainActor.run { Sons.commun.voixFrancaise = id.flatMap { AVSpeechSynthesisVoice(identifier: $0) } }
+        }
     }
 
     func regler(sons: Bool, voix v: Bool, vibrations: Bool) { sonsActifs = sons; voixActive = v; vibrationsActives = vibrations }
@@ -53,7 +58,7 @@ final class Sons: NSObject {
         guard voixActive else { return }
         if interrompre { voix.stopSpeaking(at: .immediate) }
         let u = AVSpeechUtterance(string: texte)
-        u.voice = voixFrancaise
+        u.voice = voixFrancaise ?? AVSpeechSynthesisVoice(language: "fr-FR")
         u.rate = 0.5
         baisserLesAutres()
         voix.speak(u)

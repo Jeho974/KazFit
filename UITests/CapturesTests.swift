@@ -20,7 +20,7 @@ final class CapturesTests: XCTestCase {
     }
     @MainActor private func refuser() {
         let s = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        for t in ["Ne pas autoriser", "Refuser", "Don’t Allow"] where s.buttons[t].waitForExistence(timeout: 1) { s.buttons[t].tap(); return }
+        for t in ["Ne pas autoriser", "Refuser", "Don’t Allow", "Don't Allow"] where s.buttons[t].waitForExistence(timeout: 1) { s.buttons[t].tap(); return }
     }
     /// Touche un élément par identifiant ou début de titre, en défilant si besoin.
     @MainActor @discardableResult private func aller(_ t: String, haut: Bool = false) -> Bool {
@@ -61,7 +61,7 @@ final class CapturesTests: XCTestCase {
         aller("Tabata"); photo("25-minuteur"); retour()
         aller("Étirements"); photo("26-routines")
         onglet("Exercices"); photo("30-exercices")
-        aller("Squat"); photo("31-fiche", 1.2); app.swipeUp(); photo("32-fiche-bas")
+        app.searchFields.firstMatch.tap(); app.searchFields.firstMatch.typeText("squat"); photo("33-recherche"); aller("Squat à la barre"); photo("31-fiche", 1.2); app.swipeUp(); photo("32-fiche-bas")
         onglet("Progrès"); photo("40-progres")
         for (n, t) in ["Historique", "Calendrier d’activité", "Volume par muscle", "Records", "Progression par exercice", "Course et extérieur", "Charge d’entraînement", "Suivi du corps"].enumerated() {
             if aller(t) { photo("4\(n + 1)-progres-\(n + 1)", n == 5 ? 3 : 1); retour() }

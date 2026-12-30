@@ -38,12 +38,13 @@ import UIKit
     @Test func minuteurRepris() async throws {
         let e = emplacementNeuf(), m = try await Magasin.ouvrir(e), c = Capteurs(e.preferences)
         let a = Meneur(m, c)
-        // Départ il y a 25 secondes : 10 s de préparation puis 15 s d'effort.
-        a.demarrer(Seance(genre: .intervalles, titre: "Tabata", debut: .now.addingTimeInterval(-25)), plan: .minuteur(.tabata, .defaut(.tabata)))
+        // Départ il y a 25 secondes : 10 s de préparation, puis plusieurs minutes d'effort.
+        let debut = Date.now.addingTimeInterval(-25)
+        a.demarrer(Seance(genre: .intervalles, titre: "AMRAP", debut: debut), plan: .minuteur(.amrap, .defaut(.amrap)))
         let b = Meneur(try await Magasin.ouvrir(e), c)
         b.reprendre()
         #expect(b.etat?.avancement.index == 1)
-        #expect(abs(b.temps() - 25) < 3)
+        #expect(abs(b.temps() - Date.now.timeIntervalSince(debut)) < 1)
         b.revenir()
         #expect(b.etat?.avancement.index == 1)
         b.corrigerTour(2)

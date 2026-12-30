@@ -328,7 +328,7 @@ import SwiftData
         c.reglages = reglages
         let g = Genre.trace.rawValue
         c.traces = ((try? contexte.fetch(FetchDescriptor<Document>(predicate: #Predicate { $0.genre == g }))) ?? [])
-            .compactMap { try? Sauvegarde.decodeur().decode(TraceSauvee.self, from: $0.contenu) }
+            .compactMap { try? Sauvegarde.decodeur().decode(TraceSauvee.self, from: $0.contenu) }.sorted { $0.id.uuidString < $1.id.uuidString }
         if avecPhotos { c.photos = photos() }
         return c
     }

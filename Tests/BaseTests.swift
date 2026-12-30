@@ -56,7 +56,17 @@ func emplacementNeuf() -> Emplacement {
         #expect(b.erreurEcriture == nil)
         #expect(!b.seances.isEmpty && b.photos().count == 1)
         // Les fichiers gardent les dates à la milliseconde : on compare donc ce qui est écrit.
-        #expect(try Sauvegarde.encodeur().encode(a.contenu(photos: true)) == Sauvegarde.encodeur().encode(b.contenu(photos: true)))
+        func ecrit(_ v: some Encodable) throws -> Data { try Sauvegarde.encodeur().encode(v) }
+        let x = a.contenu(photos: true), y = b.contenu(photos: true)
+        #expect(try ecrit(x.seances) == ecrit(y.seances), "séances")
+        #expect(try ecrit(x.traces) == ecrit(y.traces), "tracés")
+        #expect(try ecrit(x.programmes) == ecrit(y.programmes), "programmes")
+        #expect(try ecrit(x.planning) == ecrit(y.planning), "calendrier")
+        #expect(try ecrit(x.lieux) == ecrit(y.lieux), "lieux")
+        #expect(try ecrit(x.fiches) == ecrit(y.fiches), "fiches")
+        #expect(try ecrit(x.mesures) == ecrit(y.mesures), "mesures")
+        #expect(try ecrit(x.photos) == ecrit(y.photos), "photos")
+        #expect(x.reglages == y.reglages, "réglages")
         let sortie = try #require(b.seances.first { $0.genre == .exterieur })
         #expect(b.trace(sortie.id) == a.trace(sortie.id) && (b.trace(sortie.id)?.count ?? 0) > 100)
         // Rouvrir depuis le disque donne la même chose.

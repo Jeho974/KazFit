@@ -17,7 +17,7 @@ struct BibliothequeView: View {
                         if let lieu = magasin.lieu { Pastille("Faisable : \(lieu.nom)", icone: lieu.icone, choisie: filtre.lieuActif) { filtre.lieuActif.toggle() } }
                         Pastille("Sans matériel", icone: "figure.stand", choisie: filtre.sansMateriel) { filtre.sansMateriel.toggle() }
                     }
-                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                    .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                     .listRowBackground(Color.clear).listRowSeparator(.hidden)
                 }
             }
@@ -28,8 +28,10 @@ struct BibliothequeView: View {
                 .listRowBackground(Color.clear).listRowSeparator(.hidden)
             } else {
                 Section {
+                    // Une ligne plutôt qu'un en-tête : collé en haut, il se superposerait à la liste.
+                    Text("\(l.count) exercice\(l.count > 1 ? "s" : "")").font(.subheadline.weight(.semibold)).foregroundStyle(Teinte.encreDouce).listRowBackground(Color.clear)
                     ForEach(l) { e in NavigationLink(value: e.id) { LigneExercice(exercice: e, favori: magasin.favoris.contains(e.id)) } }
-                } header: { Text("\(l.count) exercice\(l.count > 1 ? "s" : "")") }
+                }
                 .listRowBackground(Teinte.surface)
             }
         }

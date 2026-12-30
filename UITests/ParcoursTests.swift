@@ -5,8 +5,15 @@ final class ParcoursTests: XCTestCase {
     @MainActor private var app: XCUIApplication!
 
     override func setUp() async throws { continueAfterFailure = false }
+    @MainActor private func photo(_ nom: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = nom
+        a.lifetime = .keepAlways
+        add(a)
+    }
 
     @MainActor private func lancer(_ mode: String, garder: Bool = false) {
+        if app == nil { addTeardownBlock { @MainActor in if (self.testRun?.failureCount ?? 0) > 0 { self.photo("99-echec-\(self.name.filter(\.isLetter))") } } }
         app = XCUIApplication()
         app.launchArguments = ["-essai", mode] + (garder ? ["-garder"] : [])
         app.launch()
@@ -14,7 +21,7 @@ final class ParcoursTests: XCTestCase {
     /// Referme une demande d'autorisation du système, si elle est à l'écran.
     @MainActor private func refuser() {
         let s = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        for t in ["Ne pas autoriser", "Refuser", "Don’t Allow"] where s.buttons[t].waitForExistence(timeout: 1) { s.buttons[t].tap(); return }
+        for t in ["Ne pas autoriser", "Refuser", "Don’t Allow", "Don't Allow"] where s.buttons[t].waitForExistence(timeout: 1) { s.buttons[t].tap(); return }
     }
     @MainActor @discardableResult private func toucher(_ id: String, _ d: TimeInterval = 15, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let b = app.buttons[id].firstMatch
@@ -71,6 +78,7 @@ final class ParcoursTests: XCTestCase {
         lancer("demo")
         toucher("commencer")
         refuser()
+        if !app.buttons["validerSerie"].waitForExistence(timeout: 20) { photo("98-seance-absente") }
         toucher("validerSerie")
         XCTAssertTrue(app.buttons["passerRepos"].waitForExistence(timeout: 5))
         // Repos allongé : relancer l'app prend plus d'une minute sur les Mac de la CI.
@@ -100,8 +108,10 @@ final class ParcoursTests: XCTestCase {
         champ.tap()
         champ.typeText("rowing")
         app.buttons.containing(NSPredicate(format: "label BEGINSWITH[c] 'Rowing'")).firstMatch.tap()
+        // La feuille de choix doit être refermée avant de revenir en arrière.
+        XCTAssertTrue(champ.waitForNonExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH[c] 'Rowing'")).firstMatch.waitForExistence(timeout: 10))
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.navigationBars["Jour 1"].buttons.element(boundBy: 0).tap()
         toucher("enregistrerProgramme")
         XCTAssertTrue(app.staticTexts["Mon essai"].waitForExistence(timeout: 10))
     }

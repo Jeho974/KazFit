@@ -24,7 +24,8 @@ struct CorpsView: View {
                             PointMark(x: .value("Date", m.date), y: .value(genre.nom, m.valeur)).foregroundStyle(Teinte.lagon).symbolSize(50)
                         }
                         .chartYScale(domain: .automatic(includesZero: false))
-                        .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(fr)) } }
+                        .chartXScale(range: .plotDimension(padding: 8))
+                        .chartXAxis { AxisMarks(values: Reperes.jours(l.map(\.date))) { AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(fr)) } }
                         .frame(height: 180)
                     }
                 } else { Text("Aucune mesure pour l’instant.").foregroundStyle(Teinte.encreDouce) }

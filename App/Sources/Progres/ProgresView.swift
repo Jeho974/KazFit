@@ -73,7 +73,7 @@ struct GraphiqueSemaines: View {
         case .duree: Texte.dureeLongue(s.duree)
         case .volume: "\(Texte.nombre(s.volume, 0)) kg"
         case .distance: "\(Texte.km(s.distance)) km"
-        case .charge: "\(Int(s.charge)) points"
+        case .charge: "\(Texte.nombre(s.charge, 0)) points"
         }
     }
     var body: some View {
@@ -88,7 +88,7 @@ struct GraphiqueSemaines: View {
                         .accessibilityLabel("Semaine du \(s.debut.formatted(.dateTime.day().month(.wide).locale(fr)))").accessibilityValue(texte(s))
                 }
                 .chartXSelection(value: $choix)
-                .chartXAxis { AxisMarks(values: .stride(by: .month)) { AxisValueLabel(format: .dateTime.month(.abbreviated).locale(fr)) } }
+                .chartXAxis { AxisMarks(values: Reperes.mois(semaines.map(\.debut))) { AxisValueLabel(format: .dateTime.month(.abbreviated).locale(fr)) } }
                 .chartYAxis { AxisMarks(values: .automatic(desiredCount: 3)) { AxisGridLine().foregroundStyle(Teinte.trait); AxisValueLabel() } }
                 .frame(height: 170)
             }

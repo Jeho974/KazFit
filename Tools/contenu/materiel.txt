@@ -40,7 +40,7 @@ station_dips | Station de dips | figure.gymnastics
 chaise_romaine | Chaise romaine | chair.lounge.fill
 banc_lombaires | Banc à lombaires | figure.flexibility
 ghd | GHD | figure.flexibility
-pupitre | Pupitre Larry Scott | lectern
+pupitre | Pupitre Larry Scott | figure.strengthtraining.traditional
 box | Box de pliométrie | cube.fill
 [petit]
 elastiques | Élastiques longs | point.bottomleft.forward.to.point.topright.scurvepath

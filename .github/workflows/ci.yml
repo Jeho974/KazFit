@@ -31,9 +31,21 @@ jobs:
         with: { persist-credentials: false }
       - run: swift test --package-path Packages/KazFitCore
 
+  types:
+    name: Types
+    runs-on: macos-26-intel # runner standard x64 ; les Mac arm64 manquaient (voir DECISIONS)
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: |
+          sudo xcode-select -s /Applications/Xcode_26.6.app
+          Tools/ci/types.sh
+
   app:
     name: Compilation et tests
-    runs-on: macos-26-intel # standard et gratuit ; les Mac arm64 manquaient (voir DECISIONS)
+    needs: types
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -75,7 +87,8 @@ jobs:
 
   captures:
     name: Captures
-    runs-on: macos-26-intel # runner standard x64 : autre parc de machines, utile quand les Mac arm64 manquent
+    needs: types
+    runs-on: macos-26-intel
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -115,7 +128,8 @@ jobs:
   # Mêmes IPA que la Release, téléchargeables en artefact pour essai.
   ipa:
     name: ${{ matrix.ipa }}
-    runs-on: macos-26-intel # standard et gratuit ; les Mac arm64 manquaient (voir DECISIONS)
+    needs: types
+    runs-on: macos-26-intel
     timeout-minutes: 45
     strategy:
       matrix:

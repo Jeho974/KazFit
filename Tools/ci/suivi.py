@@ -32,7 +32,7 @@ while True:
                 for x in gh(f"repos/jeho974/kazfit/check-runs/{j['id']}/annotations") or []: print("  ", x.get("message", "")[:200])
             if j["conclusion"] == "failure":
                 l = [re.sub(r"^\S+Z ", "", x)[:330] for x in log.splitlines() if "@@IMG" not in x and re.search(r"error|failed|✘|ÉCHEC|Fatal|introuvable", x, re.I)]
-                print("\n".join(dict.fromkeys(l[:70])), flush=True)
+                print("\n".join(dict.fromkeys(l[:170])), flush=True)
     if jobs and all(j["status"] == "completed" for j in jobs):
         run = gh(f"{D}/runs/{run['id']}")
         if run.get("status") == "completed":

@@ -123,7 +123,7 @@ struct Valeur: View {
     var valeur: String
     var libelle: String
     var unite: String?
-    @ScaledMetric(relativeTo: .title) private var taille: CGFloat
+    @ScaledMetric private var taille: CGFloat
     init(_ valeur: String, _ libelle: String, unite: String? = nil, taille: CGFloat = 30) {
         self.valeur = valeur; self.libelle = libelle; self.unite = unite
         _taille = ScaledMetric(wrappedValue: taille, relativeTo: .title)

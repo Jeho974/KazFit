@@ -21,7 +21,9 @@ enum Teinte {
     static let alerte = dyn(0xA3121F, 0xFF8A8A)
 
     private static func dyn(_ clair: UInt32, _ sombre: UInt32) -> Color {
-        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: sombre) : UIColor(hex: clair) })
+        let c = UIColor(hex: clair), s = UIColor(hex: sombre)
+        // `@Sendable` : iOS calcule aussi les couleurs hors du fil principal. Liée à ce fil, la fermeture ferait planter l'app.
+        return Color(uiColor: UIColor { @Sendable t in t.userInterfaceStyle == .dark ? s : c })
     }
 }
 

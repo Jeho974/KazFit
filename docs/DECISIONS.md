@@ -15,3 +15,5 @@
 13. **Tous les points GPS bruts sont journalisés**, même rejetés. Relire le journal après une fermeture forcée redonne exactement le même suivi (testé).
 14. **Un son muet garde l'app active** pendant un minuteur, pour que les annonces partent écran verrouillé. Les notifications restent le filet de sécurité.
 15. **Phases développées ensemble.** Les écrans des phases 1 à 7 dépendent des mêmes objets ; ils ont été écrits d'un bloc pendant que GitHub manquait de Mac, puis vérifiés par la CI.
+16. **Rien d'iOS ne s'exécute dans une fermeture liée au fil principal par défaut.** Le projet isole tout le code sur le fil principal ; une fermeture confiée à iOS et appelée ailleurs ferme alors l'app. C'est arrivé avec les couleurs, calculées par iOS hors de ce fil pour le chrono de séance (relevé par un rapport de plantage en CI, corrigé, test ajouté). Ces fermetures sont marquées `@Sendable`.
+17. **Audio sur une file à part.** Activer ou libérer la session audio attend le système : jamais sur le fil de l'interface.

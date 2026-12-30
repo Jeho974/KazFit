@@ -62,7 +62,10 @@ func emplacementNeuf() -> Emplacement {
         #expect(try ecrit(x.traces) == ecrit(y.traces), "tracés")
         #expect(try ecrit(x.programmes) == ecrit(y.programmes), "programmes")
         #expect(try ecrit(x.planning) == ecrit(y.planning), "calendrier")
-        #expect(try ecrit(x.lieux) == ecrit(y.lieux), "lieux")
+        // Le matériel est un ensemble : son ordre d'écriture varie, on le compare donc à part.
+        func sansMateriel(_ l: [Lieu]) -> [Lieu] { l.map { var n = $0; n.materiel = []; return n } }
+        #expect(x.lieux.map(\.materiel) == y.lieux.map(\.materiel) && !x.lieux.allSatisfy(\.materiel.isEmpty), "matériel des lieux")
+        #expect(try ecrit(sansMateriel(x.lieux)) == ecrit(sansMateriel(y.lieux)), "lieux")
         #expect(try ecrit(x.fiches) == ecrit(y.fiches), "fiches")
         #expect(try ecrit(x.mesures) == ecrit(y.mesures), "mesures")
         #expect(try ecrit(x.photos) == ecrit(y.photos), "photos")

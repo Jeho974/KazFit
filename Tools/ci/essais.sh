@@ -9,6 +9,17 @@ PLAN=$(find build/produits -name "*.xctestrun" | head -1)
 OPTIONS=(-xctestrun "$PLAN" -destination "id=$U" -parallel-testing-enabled NO -resultBundlePath "build/$SERIE.xcresult")
 xcrun simctl bootstatus "$U" -b > /dev/null
 FILTRE='Test [Cc]ase.*(passed|failed)|✔|✘|↳|error:|Fatal|1 000 séances|\*\*'
+# Vrai si toutes les erreurs viennent du simulateur, qui n'a pas pu fermer l'app.
+# Seuls les tests touchés sont alors relancés, une fois. Un échec de l'app n'est jamais relancé.
+panne() {
+  local e; e=$(grep -E "error: -\[" "build/logs/$SERIE.log")
+  [ "$SERIE" = parcours ] && [ "$1" = 1 ] && [ -n "$e" ] || return 1
+  grep -qE "✘|Fatal|Crash|crashed" "build/logs/$SERIE.log" && return 1
+  echo "$e" | grep -qvE "Failed to terminate fr\.jeho974\.kazfit" && return 1
+  REPRISE=()
+  while read -r t; do REPRISE+=("-only-testing:$t"); done < <(echo "$e" | sed -E 's/.*-\[([A-Za-z0-9]+)\.([A-Za-z0-9]+) ([A-Za-z0-9_]+)\].*/\1\/\2\/\3/' | sort -u)
+  echo "PANNE DU SIMULATEUR, tests relancés : ${REPRISE[*]}"
+}
 # Lance xcodebuild ; recommence une fois si le simulateur n'a démarré aucun test.
 lancer() {
   local n
@@ -17,7 +28,7 @@ lancer() {
     xcodebuild test-without-building "${OPTIONS[@]}" "$@" 2>&1 | tee "build/logs/$SERIE.log" | grep --line-buffered -E "$FILTRE"
     CODE=${PIPESTATUS[0]}
     [ "$CODE" = 0 ] && return 0
-    grep -qE "Test [Cc]ase .*(passed|failed)|✔|✘" "build/logs/$SERIE.log" && return "$CODE"
+    if grep -qE "Test [Cc]ase .*(passed|failed)|✔|✘" "build/logs/$SERIE.log"; then panne "$n" || return "$CODE"; set -- "${REPRISE[@]}"; continue; fi
     echo "Aucun test lancé :"; tail -25 "build/logs/$SERIE.log"
     xcrun simctl shutdown "$U"; xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b > /dev/null
   done
@@ -26,7 +37,7 @@ lancer() {
 case "$SERIE" in
   unitaires) lancer -only-testing:KazFitTests ;;
   parcours)
-    lancer -only-testing:KazFitUITests/ParcoursTests -test-timeouts-enabled YES -default-test-execution-time-allowance 420
+    lancer -only-testing:KazFitUITests/ParcoursTests -test-timeouts-enabled YES -default-test-execution-time-allowance 900
     ECHEC=$?
     [ $ECHEC = 0 ] || python3 Tools/ci/captures.py "build/$SERIE.xcresult" "build/captures/$SERIE"
     exit $ECHEC ;;

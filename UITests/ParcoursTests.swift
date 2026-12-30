@@ -1,27 +1,22 @@
 import XCTest
 
 /// Parcours essentiels, sur des données inventées et un dossier séparé.
-@MainActor final class ParcoursTests: XCTestCase {
-    private var app: XCUIApplication!
+final class ParcoursTests: XCTestCase {
+    @MainActor private var app: XCUIApplication!
 
     override func setUp() async throws { continueAfterFailure = false }
 
-    private func lancer(_ mode: String, garder: Bool = false) {
+    @MainActor private func lancer(_ mode: String, garder: Bool = false) {
         app = XCUIApplication()
         app.launchArguments = ["-essai", mode] + (garder ? ["-garder"] : [])
         app.launch()
-        // Notifications, position : on refuse. L'app doit rester utilisable.
-        addUIInterruptionMonitor(withDescription: "Autorisations") { a in
-            for t in ["Ne pas autoriser", "Refuser", "Don’t Allow"] where a.buttons[t].exists { a.buttons[t].tap(); return true }
-            return false
-        }
     }
     /// Referme une demande d'autorisation du système, si elle est à l'écran.
-    private func refuser() {
+    @MainActor private func refuser() {
         let s = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         for t in ["Ne pas autoriser", "Refuser", "Don’t Allow"] where s.buttons[t].waitForExistence(timeout: 1) { s.buttons[t].tap(); return }
     }
-    @discardableResult private func toucher(_ id: String, _ d: TimeInterval = 15, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+    @MainActor @discardableResult private func toucher(_ id: String, _ d: TimeInterval = 15, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let b = app.buttons[id].firstMatch
         if !b.waitForExistence(timeout: d) { XCTFail("Bouton absent : \(id)\n\(app.debugDescription.prefix(6000))", file: file, line: line) }
         // Une liste ne crée ses lignes qu'en défilant.
@@ -30,7 +25,7 @@ import XCTest
         return b
     }
 
-    func testPremierLancement() {
+    @MainActor func testPremierLancement() {
         lancer("vierge")
         for _ in 0..<5 { toucher("continuer") }
         XCTAssertTrue(app.staticTexts["Votre programme est prêt"].waitForExistence(timeout: 10))
@@ -42,7 +37,7 @@ import XCTest
         XCTAssertTrue(app.buttons["commencer"].waitForExistence(timeout: 20))
     }
 
-    func testPremierLancementPasse() {
+    @MainActor func testPremierLancementPasse() {
         lancer("vierge")
         toucher("continuer")
         for _ in 0..<4 { toucher("passer") }
@@ -50,7 +45,7 @@ import XCTest
         XCTAssertTrue(app.buttons["versDemarrer"].waitForExistence(timeout: 10))
     }
 
-    func testSeanceComplete() {
+    @MainActor func testSeanceComplete() {
         lancer("demo")
         app.tabBars.buttons["Démarrer"].tap()
         toucher("generateur")
@@ -72,7 +67,7 @@ import XCTest
         XCTAssertTrue(app.staticTexts["Séances au total"].waitForExistence(timeout: 10) || app.otherElements["Séances au total"].exists)
     }
 
-    func testInterruptionEtReprise() {
+    @MainActor func testInterruptionEtReprise() {
         lancer("demo")
         toucher("commencer")
         refuser()
@@ -86,7 +81,7 @@ import XCTest
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "value == 'Validée'")).firstMatch.exists)
     }
 
-    func testCreationProgramme() {
+    @MainActor func testCreationProgramme() {
         lancer("demo")
         app.tabBars.buttons["Programmes"].tap()
         toucher("creerProgramme")
@@ -109,14 +104,14 @@ import XCTest
         XCTAssertTrue(app.staticTexts["Mon essai"].waitForExistence(timeout: 10))
     }
 
-    func testRestaurationBaseIllisible() {
+    @MainActor func testRestaurationBaseIllisible() {
         lancer("illisible")
         XCTAssertTrue(app.navigationBars["Données illisibles"].waitForExistence(timeout: 20))
         toucher("fichierSauvegarde")
         XCTAssertTrue(app.tabBars.buttons["Progrès"].waitForExistence(timeout: 20))
     }
 
-    func testRestaurationDepuisReglages() {
+    @MainActor func testRestaurationDepuisReglages() {
         lancer("demo")
         toucher("Réglages")
         toucher("Sauvegarde et exports")
@@ -130,7 +125,7 @@ import XCTest
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Données remplacées'")).firstMatch.waitForExistence(timeout: 15))
     }
 
-    func testMinuteurEtSortie() {
+    @MainActor func testMinuteurEtSortie() {
         lancer("demo")
         app.tabBars.buttons["Démarrer"].tap()
         let t = app.buttons.containing(NSPredicate(format: "label BEGINSWITH 'Tabata'")).firstMatch

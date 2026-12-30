@@ -1,29 +1,29 @@
 import XCTest
 
 /// Photographie tous les écrans importants. La taille de texte vient de TAILLE.
-@MainActor final class CapturesTests: XCTestCase {
-    private var app: XCUIApplication!
+final class CapturesTests: XCTestCase {
+    @MainActor private var app: XCUIApplication!
     override func setUp() async throws { continueAfterFailure = true }
 
-    private func lancer(_ mode: String) {
+    @MainActor private func lancer(_ mode: String) {
         app = XCUIApplication()
         app.launchArguments = ["-essai", mode]
         if let t = ProcessInfo.processInfo.environment["TAILLE"], !t.isEmpty { app.launchArguments += ["-UIPreferredContentSizeCategoryName", t] }
         app.launch()
     }
-    private func photo(_ nom: String, _ attente: TimeInterval = 0.8) {
+    @MainActor private func photo(_ nom: String, _ attente: TimeInterval = 0.8) {
         Thread.sleep(forTimeInterval: attente)
         let a = XCTAttachment(screenshot: app.screenshot())
         a.name = nom
         a.lifetime = .keepAlways
         add(a)
     }
-    private func refuser() {
+    @MainActor private func refuser() {
         let s = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         for t in ["Ne pas autoriser", "Refuser", "Don’t Allow"] where s.buttons[t].waitForExistence(timeout: 1) { s.buttons[t].tap(); return }
     }
     /// Touche un élément par identifiant ou début de titre, en défilant si besoin.
-    @discardableResult private func aller(_ t: String, haut: Bool = false) -> Bool {
+    @MainActor @discardableResult private func aller(_ t: String, haut: Bool = false) -> Bool {
         let id = app.buttons[t].firstMatch
         let b = id.waitForExistence(timeout: 2) ? id : app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t)).firstMatch
         for _ in 0..<9 where !(b.exists && b.isHittable) { if haut { app.swipeDown() } else { app.swipeUp() } }
@@ -31,10 +31,10 @@ import XCTest
         b.tap()
         return true
     }
-    private func retour() { app.navigationBars.buttons.element(boundBy: 0).tap(); Thread.sleep(forTimeInterval: 0.5) }
-    private func onglet(_ t: String) { app.tabBars.buttons[t].tap() }
+    @MainActor private func retour() { app.navigationBars.buttons.element(boundBy: 0).tap(); Thread.sleep(forTimeInterval: 0.5) }
+    @MainActor private func onglet(_ t: String) { app.tabBars.buttons[t].tap() }
 
-    func test01Accueil() {
+    @MainActor func test01Accueil() {
         lancer("vierge")
         _ = app.buttons["continuer"].waitForExistence(timeout: 20)
         photo("01-bienvenue")
@@ -44,7 +44,7 @@ import XCTest
         onglet("Progrès"); photo("08-progres-vide")
     }
 
-    func test02Onglets() {
+    @MainActor func test02Onglets() {
         lancer("demo")
         _ = app.buttons["commencer"].waitForExistence(timeout: 20)
         photo("10-aujourdhui", 1.5)
@@ -69,7 +69,7 @@ import XCTest
         aller("Progression par exercice"); aller("Squat"); photo("49-courbe")
     }
 
-    func test03Reglages() {
+    @MainActor func test03Reglages() {
         lancer("demo")
         aller("Réglages"); photo("50-reglages")
         for (n, t) in ["Profil et objectif", "Lieux et matériel", "Sauvegarde et exports", "Séance et repos", "Course et extérieur", "Zones cardiaques", "Rappels", "Suivi du corps et Santé", "Sécurité et santé"].enumerated() {
@@ -79,7 +79,7 @@ import XCTest
         app.cells.element(boundBy: 0).tap(); photo("60-lieu"); aller("Haltères, barres"); photo("61-inventaire")
     }
 
-    func test04Seance() {
+    @MainActor func test04Seance() {
         lancer("demo")
         _ = app.buttons["commencer"].waitForExistence(timeout: 20)
         app.buttons["commencer"].tap(); refuser()
@@ -91,7 +91,7 @@ import XCTest
         app.buttons["enregistrerSeance"].tap(); photo("76-bilan", 1.5)
     }
 
-    func test05Effort() {
+    @MainActor func test05Effort() {
         lancer("demo")
         onglet("Démarrer"); aller("Course"); aller("partir"); refuser()
         photo("80-course", 4)
@@ -104,7 +104,7 @@ import XCTest
         onglet("Progrès"); aller("Historique"); aller("Course", haut: false); photo("87-detail-course", 3)
     }
 
-    func test06Illisible() {
+    @MainActor func test06Illisible() {
         lancer("illisible")
         _ = app.navigationBars["Données illisibles"].waitForExistence(timeout: 20)
         photo("90-illisible")

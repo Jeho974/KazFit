@@ -199,6 +199,8 @@ public struct ResumeCardio: Codable, Hashable, Sendable {
     public var inclinaison: Double?
     public var resistance: Double?
     public var etages: Int?
+    /// Tours complets d'un AMRAP ou d'un For Time.
+    public var rounds: Int?
     public var tours: [Tour]
     /// Secondes sans signal GPS, non comptées dans la distance.
     public var signalPerdu: Double?

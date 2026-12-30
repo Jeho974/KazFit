@@ -1,13 +1,112 @@
 import XCTest
 
-final class CapturesTests: XCTestCase {
-    @MainActor func test01() {
-        let app = XCUIApplication()
+/// Photographie tous les écrans importants. La taille de texte vient de TAILLE.
+@MainActor final class CapturesTests: XCTestCase {
+    private var app: XCUIApplication!
+    override func setUp() async throws { continueAfterFailure = true }
+
+    private func lancer(_ mode: String) {
+        app = XCUIApplication()
+        app.launchArguments = ["-essai", mode]
+        if let t = ProcessInfo.processInfo.environment["TAILLE"], !t.isEmpty { app.launchArguments += ["-UIPreferredContentSizeCategoryName", t] }
         app.launch()
-        XCTAssertTrue(app.staticTexts["Version"].waitForExistence(timeout: 20))
+    }
+    private func photo(_ nom: String, _ attente: TimeInterval = 0.8) {
+        Thread.sleep(forTimeInterval: attente)
         let a = XCTAttachment(screenshot: app.screenshot())
-        a.name = "01-diagnostic"
+        a.name = nom
         a.lifetime = .keepAlways
         add(a)
+    }
+    private func refuser() {
+        let s = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for t in ["Ne pas autoriser", "Refuser", "Don’t Allow"] where s.buttons[t].waitForExistence(timeout: 1) { s.buttons[t].tap(); return }
+    }
+    /// Touche un élément par identifiant ou début de titre, en défilant si besoin.
+    @discardableResult private func aller(_ t: String, haut: Bool = false) -> Bool {
+        let id = app.buttons[t].firstMatch
+        let b = id.waitForExistence(timeout: 2) ? id : app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t)).firstMatch
+        for _ in 0..<9 where !(b.exists && b.isHittable) { if haut { app.swipeDown() } else { app.swipeUp() } }
+        guard b.exists, b.isHittable else { XCTFail("Introuvable : \(t)"); return false }
+        b.tap()
+        return true
+    }
+    private func retour() { app.navigationBars.buttons.element(boundBy: 0).tap(); Thread.sleep(forTimeInterval: 0.5) }
+    private func onglet(_ t: String) { app.tabBars.buttons[t].tap() }
+
+    func test01Accueil() {
+        lancer("vierge")
+        _ = app.buttons["continuer"].waitForExistence(timeout: 20)
+        photo("01-bienvenue")
+        for i in 2...6 { app.buttons["continuer"].tap(); photo("0\(i)-lancement") }
+        app.buttons["continuer"].tap()
+        photo("07-aujourdhui-debut", 1.5)
+        onglet("Progrès"); photo("08-progres-vide")
+    }
+
+    func test02Onglets() {
+        lancer("demo")
+        _ = app.buttons["commencer"].waitForExistence(timeout: 20)
+        photo("10-aujourdhui", 1.5)
+        app.swipeUp(); photo("11-aujourdhui-bas")
+        onglet("Programmes"); photo("12-programmes")
+        aller("Calendrier"); photo("13-calendrier"); retour()
+        aller("Créer avec l’assistant"); aller("Proposer un programme"); photo("14-assistant", 1.5); retour()
+        aller("Premiers pas en salle"); photo("15-programme"); aller("Détail"); photo("16-jour"); retour(); retour()
+        aller("creerProgramme"); photo("17-editeur"); aller("Jour 1"); photo("18-editeur-jour"); retour(); app.buttons["Annuler"].firstMatch.tap()
+        onglet("Démarrer"); photo("20-demarrer")
+        aller("generateur"); photo("21-generateur", 1.5); app.swipeUp(); photo("22-generateur-bas"); retour()
+        aller("Course"); photo("23-sortie"); retour()
+        aller("Tapis motorisé"); aller("30-30"); photo("24-machine"); retour()
+        aller("Tabata"); photo("25-minuteur"); retour()
+        aller("Étirements"); photo("26-routines")
+        onglet("Exercices"); photo("30-exercices")
+        aller("Squat"); photo("31-fiche", 1.2); app.swipeUp(); photo("32-fiche-bas")
+        onglet("Progrès"); photo("40-progres")
+        for (n, t) in ["Historique", "Calendrier d’activité", "Volume par muscle", "Records", "Progression par exercice", "Course et extérieur", "Charge d’entraînement", "Suivi du corps"].enumerated() {
+            if aller(t) { photo("4\(n + 1)-progres-\(n + 1)", n == 5 ? 3 : 1); retour() }
+        }
+        aller("Progression par exercice"); aller("Squat"); photo("49-courbe")
+    }
+
+    func test03Reglages() {
+        lancer("demo")
+        aller("Réglages"); photo("50-reglages")
+        for (n, t) in ["Profil et objectif", "Lieux et matériel", "Sauvegarde et exports", "Séance et repos", "Course et extérieur", "Zones cardiaques", "Rappels", "Suivi du corps et Santé", "Sécurité et santé"].enumerated() {
+            if aller(t) { photo("5\(n + 1)-reglages-\(n + 1)"); retour() }
+        }
+        aller("Lieux et matériel", haut: true)
+        app.cells.element(boundBy: 0).tap(); photo("60-lieu"); aller("Haltères, barres"); photo("61-inventaire")
+    }
+
+    func test04Seance() {
+        lancer("demo")
+        _ = app.buttons["commencer"].waitForExistence(timeout: 20)
+        app.buttons["commencer"].tap(); refuser()
+        photo("70-seance", 1.5)
+        app.buttons["validerSerie"].tap(); photo("71-repos")
+        app.swipeUp(); photo("72-seance-bas")
+        aller("Remplacer"); photo("73-remplacer"); app.buttons["Annuler"].firstMatch.tap()
+        app.buttons["menuSeance"].tap(); photo("74-menu"); aller("Terminer la séance"); photo("75-terminer")
+        app.buttons["enregistrerSeance"].tap(); photo("76-bilan", 1.5)
+    }
+
+    func test05Effort() {
+        lancer("demo")
+        onglet("Démarrer"); aller("Course"); aller("partir"); refuser()
+        photo("80-course", 4)
+        app.swipeUp(); photo("81-course-bas")
+        app.buttons["pause"].tap(); app.buttons["terminerEffort"].tap(); photo("82-fin-course")
+        app.buttons["enregistrerSeance"].tap(); photo("83-bilan-course", 1.5); app.buttons["fermerBilan"].tap(); retour()
+        aller("Tabata"); aller("lancerMinuteur"); photo("84-tabata-prepa"); photo("85-tabata-effort", 10)
+        app.buttons["pause"].tap(); photo("86-tabata-pause")
+        app.buttons["terminerEffort"].tap(); app.buttons["enregistrerSeance"].tap(); app.buttons["fermerBilan"].tap()
+        onglet("Progrès"); aller("Historique"); aller("Course", haut: false); photo("87-detail-course", 3)
+    }
+
+    func test06Illisible() {
+        lancer("illisible")
+        _ = app.navigationBars["Données illisibles"].waitForExistence(timeout: 20)
+        photo("90-illisible")
     }
 }

@@ -15,7 +15,7 @@ public enum Calories {
     public static func estimer(_ s: Seance, poids: Double) -> Double {
         let d = s.duree
         guard d > 0, poids > 0 else { return 0 }
-        if let c = s.cardio {
+        if let c = s.cardio, c.activite != nil || c.machineID != nil || c.watts != nil {
             if let a = c.activite {
                 if a == .velo {
                     let v = (c.distance ?? 0) / d * 3.6

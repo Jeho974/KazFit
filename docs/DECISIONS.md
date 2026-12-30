@@ -8,3 +8,10 @@
 6. **Tous les jobs Mac sur `macos-26-intel`.** Runner standard et gratuit pour un dépôt public. Le 30 décembre 2026, GitHub a annulé cinq jobs `macos-26` jamais démarrés, faute de Mac arm64 (« capacity constraints »), alors que les Mac Intel démarraient aussitôt. L'IPA produite reste arm64. Si l'annotation « The job was not acquired by Runner » apparaît, relancer : le code n'est pas en cause.
 7. **Séances stockées en documents JSON dans SwiftData.** Chaque enregistrement garde quelques colonnes de tri et un document `Codable` défini dans `KazFitCore`. La même structure sert à l'affichage, aux calculs testés sous Linux et à la sauvegarde.
 8. **Tracé GPS en cours écrit ligne par ligne** dans un fichier ajouté en continu, puis rangé dans la base à la fin. Une fermeture brutale perd au plus un point.
+9. **Schéma V1 jamais publié.** Il existe pour prouver la migration : un test crée une base V1, l'ouvre avec l'app et vérifie les données. Toute évolution suivra le même chemin.
+10. **Base illisible.** L'en-tête SQLite est contrôlé avant l'ouverture. En cas d'échec, l'ancienne base reste en place, une copie part dans Documents et l'app ouvre une base neuve sous un autre nom.
+11. **XcodeGen fixé par empreinte SHA-256**, sans Homebrew, qui le recompilait sur le runner Intel.
+12. **Nom de produit distinct pour Lite** (`KazFitLite.app`), renommé `KazFit.app` à l'emballage : deux cibles ne peuvent pas produire le même fichier.
+13. **Tous les points GPS bruts sont journalisés**, même rejetés. Relire le journal après une fermeture forcée redonne exactement le même suivi (testé).
+14. **Un son muet garde l'app active** pendant un minuteur, pour que les annonces partent écran verrouillé. Les notifications restent le filet de sécurité.
+15. **Phases développées ensemble.** Les écrans des phases 1 à 7 dépendent des mêmes objets ; ils ont été écrits d'un bloc pendant que GitHub manquait de Mac, puis vérifiés par la CI.

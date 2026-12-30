@@ -16,8 +16,10 @@ E, X = {e["id"] for e in eq}, {x["id"]: x for x in ex}
 SCHEMAS = set("pousseeH pousseeV tirageH tirageV genou fente hanche tronc isolationHaut isolationBas porte explosif cardio mobilite".split())
 MUSCLES = set("pectoraux deltAvant deltLateral deltArriere trapezes dorsaux milieuDos lombaires biceps triceps avantBras abdominaux obliques flechisseurs fessiers quadriceps ischios adducteurs abducteurs mollets tibial cou".split())
 ZONES = set("epaule coude poignet cou basDuDos hanche genou cheville".split())
+POSES = set(json.load(open(R.parents[4] / "App/Resources/dessins.json"))["poses"])
 for x in ex:
     i = x["id"]
+    if x.get("animation") and x["animation"] not in POSES: ko.append(f"{i} : animation inconnue {x['animation']}")
     for c in ("nom", "nomEN", "muscles", "etapes", "respiration", "erreurs", "securite", "schema", "mesure"):
         if not x.get(c): ko.append(f"{i} : champ vide {c}")
     if len(x["etapes"]) < 3: ko.append(f"{i} : moins de 3 étapes")

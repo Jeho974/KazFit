@@ -82,7 +82,7 @@ dev_couche_prise_serree | Développé couché prise serrée | Close-grip bench p
 ! Prise trop étroite qui tord les poignets / Coudes ouverts
 ? Sécurités réglées ou partenaire pour les charges lourdes.
 - pompes_diamant
-dev_couche_halteres | Développé couché aux haltères | Dumbbell bench press | | pec | tri,da | halteres/halteres_reglables + banc_plat/banc_inclinable | pousseeH | 1 c | | couche
+dev_couche_halteres | Développé couché aux haltères | Dumbbell bench press | | pec | tri,da | halteres/halteres_reglables + banc_plat/banc_inclinable | pousseeH | 1 c | | couche_halteres
 > Assis, calez les haltères sur les cuisses puis allongez-vous. / Descendez de chaque côté de la poitrine, coudes à 45°. / Poussez en rapprochant les haltères sans les entrechoquer.
 ! Descente trop basse / Poignets cassés / Poussée asymétrique
 - pompes, floor_press_halteres
@@ -226,7 +226,7 @@ dev_militaire | Développé militaire à la barre | Barbell overhead press | ove
 ? Restez dans le rack et réglez les sécurités sous les clavicules.
 - dev_epaules_halteres
 + push_press
-dev_epaules_halteres | Développé épaules aux haltères | Dumbbell shoulder press | | da,dl | tri | halteres/halteres_reglables | pousseeV | 1 c | epaule | militaire
+dev_epaules_halteres | Développé épaules aux haltères | Dumbbell shoulder press | | da,dl | tri | halteres/halteres_reglables | pousseeV | 1 c | epaule | militaire_halteres
 > Haltères aux épaules, paumes vers l’avant ou neutres. / Poussez au-dessus de la tête sans cambrer. / Redescendez jusqu’aux oreilles.
 ! Côtes ouvertes et dos creusé / Haltères qui partent vers l’avant
 - presse_epaules_ex
@@ -279,7 +279,7 @@ dev_elastique | Développé épaules à l’élastique | Band overhead press | |
 ! Élastique qui glisse sous les pieds / Dos cambré
 
 ## Isolation épaules
-elevations_laterales | Élévations latérales aux haltères | Dumbbell lateral raise | | dl | tra | halteres/halteres_reglables | isolationHaut | 1 c | epaule | laterales
+elevations_laterales | Élévations latérales aux haltères | Dumbbell lateral raise | | dl | tra | halteres/halteres_reglables | isolationHaut | 1 c | epaule |
 > Haltères le long du corps, coudes légèrement pliés. / Montez les bras sur les côtés jusqu’à l’horizontale. / Redescendez en trois secondes.
 ! Élan du buste / Épaules haussées / Montée au-dessus de l’horizontale
 - elevations_laterales_elastique
@@ -315,7 +315,7 @@ oiseau_elastique | Écarté arrière à l’élastique | Band pull-apart | pull 
 > Élastique devant vous à hauteur d’épaules, bras tendus. / Écartez les mains jusqu’à toucher la poitrine. / Revenez sans relâcher la tension.
 ! Épaules qui montent / Dos cambré
 + oiseau_halteres
-face_pull | Face pull à la corde | Face pull | tirage visage | dp,mid | tra,bi | poulie_simple/vis_a_vis + acc_corde | tirageH | 1 c | | tirage_visage
+face_pull | Face pull à la corde | Face pull | tirage visage | dp,mid | tra,bi | poulie_simple/vis_a_vis + acc_corde | tirageH | 1 c | |
 > Poulie au-dessus des yeux, pouces vers vous. / Tirez la corde vers le visage en écartant les mains. / Marquez un arrêt, puis revenez lentement.
 ! Buste qui recule / Coudes trop bas
 - face_pull_elastique
@@ -420,7 +420,7 @@ rowing_pendlay | Rowing Pendlay | Pendlay row | | mid,gd | bi,lom | barre_olympi
 > Barre au sol, buste presque parallèle au sol. / Tirez vivement la barre vers le bas de la poitrine. / Reposez-la au sol à chaque répétition.
 ! Dos arrondi au départ / Buste qui remonte
 - rowing_barre
-rowing_haltere | Rowing à un haltère | One-arm dumbbell row | | gd,mid | bi,dp | halteres/halteres_reglables + banc_plat/banc_inclinable/chaise | tirageH | 1 c u | | rowing
+rowing_haltere | Rowing à un haltère | One-arm dumbbell row | | gd,mid | bi,dp | halteres/halteres_reglables + banc_plat/banc_inclinable/chaise | tirageH | 1 c u | |
 > Une main et un genou en appui, dos plat. / Tirez l’haltère vers la hanche. / Redescendez en étirant le dos.
 ! Rotation du buste / Coude qui s’écarte
 - tirage_horizontal_ex
@@ -461,7 +461,7 @@ rowing_elastique | Rowing à l’élastique | Band row | tirage élastique | mid
 > Assis jambes tendues, élastique autour des pieds, ou ancré devant vous. / Tirez les mains vers les côtes. / Revenez en freinant.
 ! Dos rond / Élastique qui glisse des pieds
 ? Portez des chaussures et vérifiez l’élastique.
-rowing_inverse | Rowing inversé | Inverted row | australian pull-up, tractions australiennes | mid,gd | bi,dp,abd | smith/anneaux/sangles/barre_olympique | tirageH | 1 r | | rowing_inverse
+rowing_inverse | Rowing inversé | Inverted row | australian pull-up, tractions australiennes | mid,gd | bi,dp,abd | smith/anneaux/sangles/barre_olympique | tirageH | 1 r | |
 > Sous la barre ou les poignées, bras tendus, corps gainé. / Tirez la poitrine vers la barre. / Redescendez en gardant les hanches hautes.
 ! Bassin qui tombe / Menton qui avance
 ? Barre bien bloquée avant de vous suspendre.

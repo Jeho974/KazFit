@@ -131,6 +131,18 @@ public enum Records {
         return t
     }
 
+    /// Meilleur 1RM estimé des quatre derniers mois.
+    public static func unRM(_ id: String, _ seances: [Seance], maintenant: Date = Date()) -> Double? {
+        let limite = maintenant.addingTimeInterval(-120 * 86_400)
+        var m: Double?
+        for s in seances where s.debut > limite {
+            for e in s.exercices where e.exerciceID == id {
+                for x in e.series where x.deTravail { if let v = Force.unRM(charge: x.charge ?? 0, reps: x.reps ?? 0), v > (m ?? 0) { m = v } }
+            }
+        }
+        return m
+    }
+
     /// Records battus pendant une séance. La première fois sert de référence et n'est pas un record.
     public static func battus(par s: Seance, avant: [Seance], _ c: Catalogue) -> [Record] {
         let reference = tous(avant.filter { $0.id != s.id && $0.debut < s.debut }, c)

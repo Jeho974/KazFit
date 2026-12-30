@@ -16,11 +16,11 @@ curl_incline | Curl incliné | Incline dumbbell curl | | bi | ab | halteres/halt
 curl_concentre | Curl concentré | Concentration curl | | bi | ab | halteres/halteres_reglables + banc_plat/chaise/banc_inclinable | isolationHaut | 1 c u | |
 > Assis, coude contre l’intérieur de la cuisse. / Montez l’haltère vers l’épaule. / Redescendez complètement.
 ! Coude décollé / Buste qui aide
-curl_barre | Curl à la barre | Barbell curl | | bi | ab | barre_droite/barre_olympique | isolationHaut | 1 c | poignet | curl
+curl_barre | Curl à la barre | Barbell curl | | bi | ab | barre_droite/barre_olympique | isolationHaut | 1 c | poignet | curl_barre
 > Mains à largeur d’épaules, coudes contre le corps. / Montez la barre jusqu’à la poitrine. / Redescendez en trois secondes.
 ! Dos qui se cambre / Coudes qui avancent
 - curl_halteres
-curl_ez | Curl à la barre EZ | EZ-bar curl | | bi | ab | barre_ez | isolationHaut | 1 c | | curl
+curl_ez | Curl à la barre EZ | EZ-bar curl | | bi | ab | barre_ez | isolationHaut | 1 c | | curl_barre
 > Saisissez les parties inclinées de la barre. / Montez sans bouger les coudes. / Redescendez bras presque tendus.
 ! Élan / Poignets cassés
 curl_pupitre | Curl au pupitre | Preacher curl | curl Larry Scott | bi | ab | pupitre + barre_ez/halteres/halteres_reglables | isolationHaut | 2 c | coude |
@@ -121,7 +121,7 @@ chaise_murale | Chaise contre un mur | Wall sit | chaise | qua | fes | mur | gen
 ! Mains sur les cuisses / Genoux devant les orteils
 ~ Respirez calmement pendant la tenue.
 + squat_bulgare
-squat_gobelet | Squat gobelet | Goblet squat | | qua,fes | abd,isc | halteres/halteres_reglables/kettlebells/bidon/sac_a_dos/medecine_ball | genou | 1 c | | squat
+squat_gobelet | Squat gobelet | Goblet squat | | qua,fes | abd,isc | halteres/halteres_reglables/kettlebells/bidon/sac_a_dos/medecine_ball | genou | 1 c | |
 > Charge contre la poitrine, coudes vers le bas. / Descendez entre vos genoux, dos droit. / Remontez en poussant le sol.
 ! Charge qui s’éloigne / Dos qui s’arrondit en bas
 - squat
@@ -158,7 +158,7 @@ squat_poulie | Squat gobelet à la poulie | Cable goblet squat | | qua,fes | abd
 squat_elastique | Squat à l’élastique | Band squat | | qua,fes | isc | elastiques/tubes | genou | 1 r | |
 > Élastique sous les pieds et sur les épaules. / Descendez dos droit. / Remontez contre la tension.
 ! Élastique qui glisse / Genoux qui rentrent
-squat_saute | Squat sauté | Jump squat | jump squat | qua,fes | mol,isc | | explosif | 2 r | genou,cheville | squat
+squat_saute | Squat sauté | Jump squat | jump squat | qua,fes | mol,isc | | explosif | 2 r | genou,cheville |
 > Descendez en demi-squat. / Sautez en tendant tout le corps. / Réceptionnez-vous souplement, genoux fléchis.
 ! Réception raide / Genoux qui rentrent
 - squat
@@ -225,7 +225,7 @@ fente_arriere | Fente arrière | Reverse lunge | | qua,fes | isc | | fente | 1 r
 > Faites un grand pas vers l’arrière. / Descendez à la verticale. / Poussez dans le talon avant pour revenir.
 ! Pas trop court / Bassin qui tourne
 + fente_halteres, squat_bulgare
-fente_halteres | Fentes aux haltères | Dumbbell lunge | | qua,fes | isc | halteres/halteres_reglables/kettlebells/bidon | fente | 1 c u | genou | fente
+fente_halteres | Fentes aux haltères | Dumbbell lunge | | qua,fes | isc | halteres/halteres_reglables/kettlebells/bidon | fente | 1 c u | genou | fente_halteres
 > Haltères le long du corps, buste droit. / Reculez ou avancez d’un grand pas et descendez. / Remontez en poussant dans le talon avant.
 ! Genou qui rentre / Pas trop court
 - fente_arriere
@@ -252,7 +252,7 @@ squat_bulgare | Squat bulgare | Bulgarian split squat | fente bulgare | qua,fes 
 ! Pied avant trop proche / Bassin qui tourne
 - fente_arriere
 + squat_bulgare_halteres
-squat_bulgare_halteres | Squat bulgare aux haltères | Dumbbell Bulgarian split squat | | qua,fes | isc,add | halteres/halteres_reglables/kettlebells + chaise/banc_plat/banc_inclinable/box | fente | 2 c u | genou | bulgare
+squat_bulgare_halteres | Squat bulgare aux haltères | Dumbbell Bulgarian split squat | | qua,fes | isc,add | halteres/halteres_reglables/kettlebells + chaise/banc_plat/banc_inclinable/box | fente | 2 c u | genou | bulgare_halteres
 > Haltères le long du corps, pied arrière sur le banc. / Descendez jusqu’à la cuisse parallèle au sol. / Remontez sans pousser sur la jambe arrière.
 ! Buste qui s’effondre / Genou qui rentre
 - squat_bulgare
@@ -287,10 +287,10 @@ squat_sissy | Sissy squat | Sissy squat | | qua | abd | mur/rack/chaise | isolat
 ! Hanches qui plient / Amplitude forcée
 ? À éviter en cas de douleur au genou.
 - leg_extension_ex
-leg_curl_assis_ex | Leg curl assis | Seated leg curl | | isc | mol | leg_curl_assis | isolationBas | 1 c | | leg_curl
+leg_curl_assis_ex | Leg curl assis | Seated leg curl | | isc | mol | leg_curl_assis | isolationBas | 1 c | |
 > Genoux alignés avec l’axe, cuisses calées. / Pliez les jambes jusqu’à la contraction. / Remontez lentement.
 ! Bassin qui glisse / Retour relâché
-leg_curl_allonge_ex | Leg curl allongé | Lying leg curl | | isc | mol | leg_curl_allonge | isolationBas | 1 c | |
+leg_curl_allonge_ex | Leg curl allongé | Lying leg curl | | isc | mol | leg_curl_allonge | isolationBas | 1 c | | leg_curl
 > Allongé sur le ventre, boudin au-dessus des talons. / Amenez les talons vers les fessiers. / Redescendez en contrôlant.
 ! Hanches qui décollent / Élan
 leg_curl_debout_ex | Leg curl debout | Standing leg curl | | isc | mol | leg_curl_debout/poulie_simple | isolationBas | 1 c u | |
@@ -355,7 +355,7 @@ mollets_marche | Mollets sur une marche | Calf raise on step | | mol | | marche/
 ! Amplitude réduite / Appui glissant
 ? Tenez-vous à une rampe ou à un mur.
 - mollets_debout
-mollets_halteres | Mollets aux haltères | Dumbbell calf raise | | mol | | halteres/halteres_reglables/kettlebells | isolationBas | 1 c | | mollets
+mollets_halteres | Mollets aux haltères | Dumbbell calf raise | | mol | | halteres/halteres_reglables/kettlebells | isolationBas | 1 c | | mollets_halteres
 > Haltères le long du corps. / Montez sur les pointes. / Redescendez en trois secondes.
 ! Élan / Pieds qui roulent vers l’extérieur
 mollets_debout_machine_ex | Mollets debout à la machine | Machine standing calf raise | | mol | | mollets_debout_machine/smith | isolationBas | 1 c | |
@@ -386,7 +386,7 @@ hip_thrust_barre | Hip thrust à la barre | Barbell hip thrust | relevé de bass
 ! Dos cambré / Regard vers le plafond / Pieds mal placés
 ? Calez le banc contre un mur.
 - hip_thrust_haltere
-hip_thrust_haltere | Hip thrust à l’haltère | Dumbbell hip thrust | | fes | isc | halteres/halteres_reglables/kettlebells/sandbag/bidon | hanche | 1 c | | hip_thrust
+hip_thrust_haltere | Hip thrust à l’haltère | Dumbbell hip thrust | | fes | isc | halteres/halteres_reglables/kettlebells/sandbag/bidon | hanche | 1 c | |
 > Dos au sol ou sur un banc, charge sur les hanches. / Montez le bassin en serrant les fessiers. / Redescendez lentement.
 ! Charge qui roule / Dos creusé
 - pont_fessier
@@ -398,7 +398,7 @@ hip_thrust_machine_ex | Hip thrust à la machine | Machine hip thrust | | fes | 
 pont_mini_bande | Pont fessier avec mini-bande | Banded glute bridge | | fes,abdu | isc | mini_bandes | hanche | 1 r | |
 > Bande au-dessus des genoux, dos au sol. / Montez le bassin en écartant légèrement les genoux. / Redescendez en gardant la tension.
 ! Genoux qui rentrent / Dos cambré
-good_morning_vide | Bascule de hanches | Bodyweight hip hinge | hip hinge | isc,fes | lom | | hanche | 1 r | | charniere
+good_morning_vide | Bascule de hanches | Bodyweight hip hinge | hip hinge | isc,fes | lom | | hanche | 1 r | |
 > Mains sur les hanches, genoux souples. / Reculez les fesses, dos plat, jusqu’à sentir l’arrière des cuisses. / Revenez en serrant les fessiers.
 ! Dos rond / Genoux trop pliés
 + souleve_roumain_une_jambe, souleve_roumain_halteres
@@ -420,7 +420,7 @@ souleve_roumain_barre | Soulevé de terre roumain | Romanian deadlift | RDL, jam
 > Barre contre les cuisses, genoux souples. / Reculez les hanches en glissant la barre le long des jambes. / Remontez quand l’étirement est net, dos toujours plat.
 ! Dos rond / Genoux qui plient trop / Barre éloignée
 - souleve_roumain_halteres
-souleve_roumain_halteres | Soulevé roumain aux haltères | Dumbbell Romanian deadlift | | isc,fes | lom,ab | halteres/halteres_reglables/kettlebells/bidon | hanche | 1 c | basDuDos | charniere
+souleve_roumain_halteres | Soulevé roumain aux haltères | Dumbbell Romanian deadlift | | isc,fes | lom,ab | halteres/halteres_reglables/kettlebells/bidon | hanche | 1 c | basDuDos | charniere_halteres
 > Haltères devant les cuisses, dos plat. / Reculez les hanches jusqu’à mi-tibia. / Revenez en serrant les fessiers.
 ! Dos rond / Regard vers le haut
 - good_morning_vide

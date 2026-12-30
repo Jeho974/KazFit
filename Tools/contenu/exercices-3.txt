@@ -137,10 +137,10 @@ russian_twist_leste | Rotation russe lestée | Weighted Russian twist | | obl | 
 > Assis, charge contre la poitrine. / Tournez le buste et approchez la charge du sol. / Changez de côté en contrôlant.
 ! Rotation brutale / Dos rond
 - russian_twist
-pallof_poulie | Pallof press à la poulie | Cable Pallof press | anti-rotation | obl,abd | | poulie_simple/vis_a_vis + acc_poignee | tronc | 1 c u | | pallof
+pallof_poulie | Pallof press à la poulie | Cable Pallof press | anti-rotation | obl,abd | | poulie_simple/vis_a_vis + acc_poignee | tronc | 1 c u | |
 > De profil à la poulie, poignée contre le sternum. / Tendez les bras sans laisser le buste tourner. / Tenez deux secondes et revenez.
 ! Buste qui tourne / Hanches de travers
-pallof_elastique | Pallof press à l’élastique | Band Pallof press | anti-rotation | obl,abd | | elastiques/tubes | tronc | 1 r u | | pallof
+pallof_elastique | Pallof press à l’élastique | Band Pallof press | anti-rotation | obl,abd | | elastiques/tubes | tronc | 1 r u | |
 > De profil à l’ancrage, mains contre le sternum. / Tendez les bras devant vous. / Revenez sans céder à la traction.
 ! Élastique trop dur / Épaules haussées
 bucheron_poulie | Bûcheron à la poulie | Cable woodchop | woodchop | obl | abd,da | poulie_simple/vis_a_vis + acc_poignee/acc_corde | tronc | 2 c u | |
@@ -281,7 +281,7 @@ marche_ours | Marche de l’ours | Bear crawl | bear crawl | abd,da | qua,tri | 
 patineur | Sauts du patineur | Skater jumps | skaters | fes,abdu | qua,mol | | cardio | 2 d | genou,cheville |
 > Sautez d’un pied sur l’autre, latéralement. / Réceptionnez-vous genou fléchi. / Stabilisez avant de repartir.
 ! Genou qui rentre / Réception raide
-corde_a_sauter_ex | Corde à sauter | Jump rope | corde à sauter, skipping | mol | qua,ab,dl | corde_a_sauter | cardio | 1 d | cheville | corde
+corde_a_sauter_ex | Corde à sauter | Jump rope | corde à sauter, skipping | mol | qua,ab,dl | corde_a_sauter | cardio | 1 d | cheville |
 > Coudes près du corps, tournez avec les poignets. / Sautez de quelques centimètres. / Atterrissez sur l’avant du pied.
 ! Sauts trop hauts / Bras écartés
 ? Surface souple et chaussures amortissantes.
@@ -373,7 +373,7 @@ ergometre_bras_ex | Ergomètre à bras | Arm ergometer | | da,gd | bi,tri,abd | 
 ! Buste qui se balance / Épaules haussées
 
 ## Mobilité, étirements, yoga et Pilates
-chat_vache | Chat-vache | Cat-cow | dos rond dos creux | lom | abd,mid | | mobilite | 1 r | | chatvache
+chat_vache | Chat-vache | Cat-cow | dos rond dos creux | lom | abd,mid | | mobilite | 1 r | |
 > À quatre pattes, mains sous les épaules. / Arrondissez le dos en soufflant. / Creusez doucement en inspirant.
 ! Mouvement forcé / Coudes pliés
 rotation_thoracique | Rotation thoracique à quatre pattes | Quadruped thoracic rotation | | mid | obl | | mobilite | 1 r u | |

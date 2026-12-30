@@ -1,9 +1,155 @@
 import XCTest
 
-final class ParcoursTests: XCTestCase {
-    @MainActor func testOuverture() {
-        let app = XCUIApplication()
+/// Parcours essentiels, sur des données inventées et un dossier séparé.
+@MainActor final class ParcoursTests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() async throws { continueAfterFailure = false }
+
+    private func lancer(_ mode: String, garder: Bool = false) {
+        app = XCUIApplication()
+        app.launchArguments = ["-essai", mode] + (garder ? ["-garder"] : [])
         app.launch()
-        XCTAssertTrue(app.staticTexts["Version"].waitForExistence(timeout: 20))
+        // Notifications, position : on refuse. L'app doit rester utilisable.
+        addUIInterruptionMonitor(withDescription: "Autorisations") { a in
+            for t in ["Ne pas autoriser", "Refuser", "Don’t Allow"] where a.buttons[t].exists { a.buttons[t].tap(); return true }
+            return false
+        }
+    }
+    /// Referme une demande d'autorisation du système, si elle est à l'écran.
+    private func refuser() {
+        let s = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for t in ["Ne pas autoriser", "Refuser", "Don’t Allow"] where s.buttons[t].waitForExistence(timeout: 1) { s.buttons[t].tap(); return }
+    }
+    @discardableResult private func toucher(_ id: String, _ d: TimeInterval = 15, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let b = app.buttons[id].firstMatch
+        if !b.waitForExistence(timeout: d) { XCTFail("Bouton absent : \(id)\n\(app.debugDescription.prefix(6000))", file: file, line: line) }
+        // Une liste ne crée ses lignes qu'en défilant.
+        for _ in 0..<6 where !b.isHittable { app.swipeUp() }
+        b.tap()
+        return b
+    }
+
+    func testPremierLancement() {
+        lancer("vierge")
+        for _ in 0..<5 { toucher("continuer") }
+        XCTAssertTrue(app.staticTexts["Votre programme est prêt"].waitForExistence(timeout: 10))
+        toucher("continuer")
+        XCTAssertTrue(app.buttons["commencer"].waitForExistence(timeout: 10))
+        // Tout est gardé après une relance.
+        app.terminate()
+        lancer("vierge", garder: true)
+        XCTAssertTrue(app.buttons["commencer"].waitForExistence(timeout: 20))
+    }
+
+    func testPremierLancementPasse() {
+        lancer("vierge")
+        toucher("continuer")
+        for _ in 0..<4 { toucher("passer") }
+        toucher(app.buttons["plusTard"].waitForExistence(timeout: 5) ? "plusTard" : "continuer")
+        XCTAssertTrue(app.buttons["versDemarrer"].waitForExistence(timeout: 10))
+    }
+
+    func testSeanceComplete() {
+        lancer("demo")
+        app.tabBars.buttons["Démarrer"].tap()
+        toucher("generateur")
+        toucher("commencerGeneree")
+        refuser()
+        let valider = app.buttons["validerSerie"]
+        XCTAssertTrue(valider.waitForExistence(timeout: 15))
+        for _ in 0..<80 where valider.label != "Terminer la séance" {
+            valider.tap()
+            let p = app.buttons["passerRepos"]
+            if p.exists { p.tap() }
+        }
+        XCTAssertEqual(valider.label, "Terminer la séance")
+        valider.tap()
+        toucher("enregistrerSeance")
+        XCTAssertTrue(app.staticTexts["Séance enregistrée"].waitForExistence(timeout: 10))
+        toucher("fermerBilan")
+        app.tabBars.buttons["Progrès"].tap()
+        XCTAssertTrue(app.staticTexts["Séances au total"].waitForExistence(timeout: 10) || app.otherElements["Séances au total"].exists)
+    }
+
+    func testInterruptionEtReprise() {
+        lancer("demo")
+        toucher("commencer")
+        refuser()
+        toucher("validerSerie")
+        XCTAssertTrue(app.buttons["passerRepos"].waitForExistence(timeout: 5))
+        // Fermeture forcée en plein repos.
+        app.terminate()
+        lancer("demo", garder: true)
+        toucher("reprendre", 20)
+        XCTAssertTrue(app.buttons["passerRepos"].waitForExistence(timeout: 10), "Le repos doit continuer après une fermeture forcée")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "value == 'Validée'")).firstMatch.exists)
+    }
+
+    func testCreationProgramme() {
+        lancer("demo")
+        app.tabBars.buttons["Programmes"].tap()
+        toucher("creerProgramme")
+        let nom = app.textFields["nomProgramme"]
+        XCTAssertTrue(nom.waitForExistence(timeout: 10))
+        nom.tap()
+        nom.typeText("Mon essai")
+        let jour = app.buttons.containing(NSPredicate(format: "label BEGINSWITH 'Jour 1'")).firstMatch
+        for _ in 0..<4 where !jour.isHittable { app.swipeUp() }
+        jour.tap()
+        toucher("ajouterExercice")
+        let champ = app.searchFields.firstMatch
+        XCTAssertTrue(champ.waitForExistence(timeout: 10))
+        champ.tap()
+        champ.typeText("rowing")
+        app.buttons.containing(NSPredicate(format: "label BEGINSWITH[c] 'Rowing'")).firstMatch.tap()
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH[c] 'Rowing'")).firstMatch.waitForExistence(timeout: 10))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        toucher("enregistrerProgramme")
+        XCTAssertTrue(app.staticTexts["Mon essai"].waitForExistence(timeout: 10))
+    }
+
+    func testRestaurationBaseIllisible() {
+        lancer("illisible")
+        XCTAssertTrue(app.navigationBars["Données illisibles"].waitForExistence(timeout: 20))
+        toucher("fichierSauvegarde")
+        XCTAssertTrue(app.tabBars.buttons["Progrès"].waitForExistence(timeout: 20))
+    }
+
+    func testRestaurationDepuisReglages() {
+        lancer("demo")
+        toucher("Réglages")
+        toucher("Sauvegarde et exports")
+        toucher("fichierSauvegarde")
+        XCTAssertTrue(app.staticTexts["Aperçu"].waitForExistence(timeout: 10))
+        app.buttons["Remplacer"].firstMatch.tap()
+        toucher("appliquerRestauration")
+        let confirmer = app.buttons.matching(identifier: "Remplacer").allElementsBoundByIndex.last
+        XCTAssertNotNil(confirmer)
+        confirmer?.tap()
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Données remplacées'")).firstMatch.waitForExistence(timeout: 15))
+    }
+
+    func testMinuteurEtSortie() {
+        lancer("demo")
+        app.tabBars.buttons["Démarrer"].tap()
+        let t = app.buttons.containing(NSPredicate(format: "label BEGINSWITH 'Tabata'")).firstMatch
+        for _ in 0..<8 where !(t.exists && t.isHittable) { app.swipeUp() }
+        t.tap()
+        toucher("lancerMinuteur")
+        toucher("pause")
+        toucher("terminerEffort")
+        toucher("enregistrerSeance")
+        toucher("fermerBilan")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let c = app.buttons["Course"].firstMatch
+        for _ in 0..<8 where !(c.exists && c.isHittable) { app.swipeDown() }
+        c.tap()
+        toucher("partir")
+        refuser()
+        toucher("pause")
+        toucher("terminerEffort")
+        toucher("enregistrerSeance")
+        toucher("fermerBilan")
     }
 }

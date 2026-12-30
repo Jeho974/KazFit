@@ -40,7 +40,8 @@ lancer() {
   done
   return "$CODE"
 }
-if [ "$SERIE" != unitaires ]; then
+# SONDE=1 : relève ce que fait le fil principal de l'app. Elle charge la machine, donc seulement pour chercher un blocage.
+if [ "${SONDE:-}" = 1 ]; then
   python3 Tools/ci/lenteurs.py surveiller & VEILLE=$!
   trap 'kill "$VEILLE" 2> /dev/null' EXIT
 fi

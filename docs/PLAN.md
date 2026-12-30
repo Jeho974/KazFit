@@ -37,5 +37,5 @@
 - [ ] Fonctionnement réel : à vérifier sur iPhone, selon la signature
 
 ## Phase 8 : audit et `v1.0.0`
-- [ ] Toutes les captures relues en clair, en sombre et en grands textes
+- [x] Toutes les captures relues en clair, en sombre et en grands textes
 - [ ] Release `v1.0.0`

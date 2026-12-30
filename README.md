@@ -12,6 +12,17 @@ Application iPhone personnelle de sport : musculation, course, cardio, HIIT et m
 
 iPhone sous iOS 26 ou plus récent.
 
+## Aperçu
+| Aujourd’hui | Séance et repos | Fiche d’exercice | Volume par muscle |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/captures/aujourdhui.jpg" width="200" alt="Écran Aujourd’hui : semaine en cours, séance du jour, récupération"> | <img src="docs/captures/seance.jpg" width="200" alt="Séance de musculation avec le repos en cours"> | <img src="docs/captures/exercice.jpg" width="200" alt="Fiche du squat à la barre avec animation et carte musculaire"> | <img src="docs/captures/volume.jpg" width="200" alt="Volume par muscle sur la semaine"> |
+
+| Course | Tabata | Progression | Séance sur mesure |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/captures/course.jpg" width="200" alt="Course en cours avec allure, dénivelé et tracé"> | <img src="docs/captures/tabata.jpg" width="200" alt="Minuteur Tabata pendant l’effort"> | <img src="docs/captures/progression.jpg" width="200" alt="Courbe du 1RM estimé au squat"> | <img src="docs/captures/generateur.jpg" width="200" alt="Séance sur mesure et sa proposition"> |
+
+Captures faites par la CI sur simulateur, avec des données inventées. Le tracé est en plein océan.
+
 ## Installer avec FlareStore
 1. Ouvrir la page [Releases](https://github.com/Jeho974/KazFit/releases) et télécharger `KazFit.ipa`.
 2. L'importer dans FlareStore, la signer, l'installer.

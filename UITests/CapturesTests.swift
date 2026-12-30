@@ -38,6 +38,12 @@ final class CapturesTests: XCTestCase {
         b.tap()
         return true
     }
+    /// Attend le bouton : sur une machine lente, il peut arriver bien après la fin de l'animation.
+    @MainActor private func toucher(_ t: String) {
+        let b = app.buttons[t].firstMatch
+        guard b.waitForExistence(timeout: 60) else { XCTFail("Introuvable : \(t)"); return }
+        b.tap()
+    }
     @MainActor private func retour() { app.navigationBars.buttons.element(boundBy: 0).tap(); Thread.sleep(forTimeInterval: 0.5) }
     @MainActor private func onglet(_ t: String) { app.tabBars.buttons[t].tap() }
 
@@ -45,8 +51,8 @@ final class CapturesTests: XCTestCase {
         lancer("vierge")
         _ = app.buttons["continuer"].waitForExistence(timeout: 20)
         photo("01-bienvenue")
-        for i in 2...6 { app.buttons["continuer"].tap(); photo("0\(i)-lancement", 3) }
-        app.buttons["continuer"].tap()
+        for i in 2...6 { toucher("continuer"); photo("0\(i)-lancement", 3) }
+        toucher("continuer")
         photo("07-aujourdhui-debut", 1.5)
         onglet("Progrès"); photo("08-progres-vide")
     }
@@ -60,7 +66,7 @@ final class CapturesTests: XCTestCase {
         aller("Calendrier"); photo("13-calendrier"); retour()
         aller("Créer avec l’assistant"); aller("Proposer un programme"); photo("14-assistant", 1.5); retour()
         aller("Premiers pas en salle"); photo("15-programme"); aller("Détail"); photo("16-jour"); retour(); retour()
-        aller("creerProgramme"); photo("17-editeur"); aller("Jour 1"); photo("18-editeur-jour", 1.5); retour(); app.buttons["Annuler"].firstMatch.tap()
+        aller("creerProgramme"); photo("17-editeur"); aller("Jour 1"); _ = app.navigationBars["Jour 1"].waitForExistence(timeout: 60); photo("18-editeur-jour", 1.5); retour(); toucher("Annuler")
         onglet("Démarrer"); photo("20-demarrer")
         aller("generateur"); photo("21-generateur", 1.5); app.swipeUp(); photo("22-generateur-bas"); retour()
         aller("Course"); photo("23-sortie"); retour()
@@ -96,13 +102,13 @@ final class CapturesTests: XCTestCase {
     @MainActor func test04Seance() {
         lancer("demo")
         _ = app.buttons["commencer"].waitForExistence(timeout: 20)
-        app.buttons["commencer"].tap(); refuser()
+        toucher("commencer"); refuser()
         photo("70-seance", 1.5)
-        app.buttons["validerSerie"].tap(); photo("71-repos")
+        toucher("validerSerie"); photo("71-repos")
         app.swipeUp(); photo("72-seance-bas")
-        aller("Remplacer"); photo("73-remplacer"); app.buttons["Annuler"].firstMatch.tap()
-        app.buttons["menuSeance"].tap(); photo("74-menu"); aller("Terminer la séance"); photo("75-terminer")
-        app.buttons["enregistrerSeance"].tap(); photo("76-bilan", 1.5)
+        aller("Remplacer"); photo("73-remplacer"); toucher("Annuler")
+        toucher("menuSeance"); photo("74-menu"); aller("Terminer la séance"); photo("75-terminer")
+        toucher("enregistrerSeance"); photo("76-bilan", 1.5)
     }
 
     @MainActor func test05Effort() {
@@ -110,11 +116,11 @@ final class CapturesTests: XCTestCase {
         onglet("Démarrer"); aller("Course"); aller("partir"); refuser()
         photo("80-course", 4)
         app.swipeUp(); photo("81-course-bas")
-        app.buttons["pause"].tap(); app.buttons["terminerEffort"].tap(); photo("82-fin-course")
-        app.buttons["enregistrerSeance"].tap(); photo("83-bilan-course", 1.5); app.buttons["fermerBilan"].tap(); retour()
+        toucher("pause"); toucher("terminerEffort"); photo("82-fin-course")
+        toucher("enregistrerSeance"); photo("83-bilan-course", 1.5); toucher("fermerBilan"); retour()
         aller("Tabata"); aller("lancerMinuteur"); photo("84-tabata-prepa"); photo("85-tabata-effort", 10)
-        app.buttons["pause"].tap(); photo("86-tabata-pause")
-        app.buttons["terminerEffort"].tap(); app.buttons["enregistrerSeance"].tap(); app.buttons["fermerBilan"].tap()
+        toucher("pause"); photo("86-tabata-pause")
+        toucher("terminerEffort"); toucher("enregistrerSeance"); toucher("fermerBilan")
         onglet("Progrès"); aller("Historique"); aller("Course", haut: false); photo("87-detail-course", 3)
     }
 

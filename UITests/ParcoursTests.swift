@@ -1,9 +1,9 @@
 import XCTest
 
-/// Parcours essentiels, sur des données inventées et un dossier séparé.
 /// Une seule recherche à l'écran prend parfois 20 secondes sur les Mac de la CI. L'attente cesse dès que l'élément apparaît.
 private let patience: TimeInterval = 60
 
+/// Parcours essentiels, sur des données inventées et un dossier séparé.
 final class ParcoursTests: XCTestCase {
     @MainActor private var app: XCUIApplication!
 

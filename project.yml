@@ -1,0 +1,161 @@
+name: KazFit
+options:
+  bundleIdPrefix: fr.jeho974
+  deploymentTarget: { iOS: "26.0" }
+  developmentLanguage: fr
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "0.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: NO
+    SWIFT_EMIT_LOC_STRINGS: NO
+packages:
+  KazFitCore: { path: Packages/KazFitCore }
+
+targetTemplates:
+  AppCommun:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+      - path: DesignSystem
+      - path: Extensions/Shared
+    settings:
+      base:
+        PRODUCT_NAME: KazFit
+        PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazfit
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+
+targets:
+  # Version complète : widget, Live Activity, Apple Santé et App Group.
+  KazFit:
+    templates: [AppCommun]
+    dependencies:
+      - package: KazFitCore
+      - target: KazFitWidget
+    info: &infoApp
+      path: App/Info.plist
+      properties: &proprietes
+        CFBundleDisplayName: KazFit
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations: [fr]
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.healthcare-fitness
+        UILaunchScreen: { UIColorName: LaunchBackground }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Dossier Documents visible dans Fichiers : sauvegardes et exports.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIBackgroundModes: [location, audio, bluetooth-central]
+        NSLocationWhenInUseUsageDescription: "KazFit utilise votre position pour mesurer la distance, l’allure et le tracé de vos sorties. Elle reste sur votre iPhone."
+        NSMotionUsageDescription: "KazFit utilise les capteurs de mouvement pour estimer votre cadence pendant une sortie."
+        NSBluetoothAlwaysUsageDescription: "KazFit se connecte à votre ceinture cardio et lit les mesures de vos machines de sport."
+        NSCameraUsageDescription: "KazFit utilise l’appareil photo pour illustrer un exercice personnel ou une photo de suivi."
+        NSFaceIDUsageDescription: "KazFit utilise Face ID pour verrouiller vos photos de suivi."
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Trace GPX
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.topografix.gpx]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.topografix.gpx
+            UTTypeDescription: Trace GPX
+            UTTypeConformsTo: [public.xml]
+            UTTypeTagSpecification: { public.filename-extension: [gpx] }
+        CFBundleURLTypes: [{ CFBundleURLName: fr.jeho974.kazfit, CFBundleURLSchemes: [kazfit] }]
+        NSSupportsLiveActivities: true
+        NSHealthShareUsageDescription: "KazFit peut lire votre poids et votre fréquence cardiaque dans l’app Santé si vous activez cette option."
+        NSHealthUpdateUsageDescription: "KazFit peut enregistrer vos séances dans l’app Santé si vous activez cette option."
+    entitlements:
+      path: App/KazFit.entitlements
+      properties:
+        com.apple.security.application-groups: [group.fr.jeho974.kazfit]
+        com.apple.developer.healthkit: true
+
+  # Version de secours : ni extension, ni Apple Santé, ni App Group. Même code, mêmes données.
+  KazFitLite:
+    templates: [AppCommun]
+    dependencies:
+      - package: KazFitCore
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) LITE"
+    info:
+      path: App/Info-Lite.plist
+      properties:
+        <<: *proprietes
+        NSSupportsLiveActivities: false
+
+  KazFitWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/Widget
+      - path: Extensions/Shared
+      - path: DesignSystem/Tokens.swift
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    info:
+      path: Extensions/Widget/Info.plist
+      properties:
+        CFBundleDisplayName: KazFit
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations: [fr]
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    entitlements:
+      path: Extensions/Widget/KazFitWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.fr.jeho974.kazfit]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazfit.widget
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+
+  KazFitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: KazFit }, { package: KazFitCore }]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazfit.tests, GENERATE_INFOPLIST_FILE: YES }
+
+  KazFitUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: KazFit }]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: fr.jeho974.kazfit.uitests, GENERATE_INFOPLIST_FILE: YES }
+
+schemes:
+  KazFit:
+    build: { targets: { KazFit: all, KazFitTests: [test], KazFitUITests: [test] } }
+    run: { config: Debug, language: fr, region: RE }
+    test:
+      config: Debug
+      language: fr
+      region: RE
+      gatherCoverageData: false
+      targets: [KazFitTests, KazFitUITests]
+    archive: { config: Release }
+  KazFitLite:
+    build: { targets: { KazFitLite: all } }
+    run: { config: Debug, language: fr, region: RE }
+    archive: { config: Release }

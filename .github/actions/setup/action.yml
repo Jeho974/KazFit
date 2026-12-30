@@ -1,0 +1,36 @@
+name: Préparer Xcode
+description: Sélectionne Xcode, installe XcodeGen, génère le projet et, si demandé, démarre un simulateur.
+inputs:
+  xcode: { description: Version stable de Xcode, default: "26.6" }
+  device: { description: Nom du simulateur (vide pour aucun), default: "" }
+outputs:
+  udid: { description: UDID du simulateur, value: "${{ steps.sim.outputs.udid }}" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: { XCODE: "${{ inputs.xcode }}" }
+      run: |
+        sudo xcode-select -s "/Applications/Xcode_${XCODE}.app"
+        xcodebuild -version
+        which xcodegen > /dev/null || HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install --quiet xcodegen
+        xcodegen --version
+        xcodegen generate
+    - id: sim
+      if: ${{ inputs.device != '' }}
+      shell: bash
+      env: { DEVICE: "${{ inputs.device }}" }
+      run: |
+        UDID=$(xcrun simctl list devices available -j | python3 -c '
+        import json,os,sys,re
+        best=None
+        for rt,devs in json.load(sys.stdin)["devices"].items():
+            m=re.search(r"iOS-(\d+)-(\d+)",rt)
+            for x in devs if m else []:
+                if x["name"]==os.environ["DEVICE"]:
+                    k=(int(m[1]),int(m[2]))
+                    if best is None or k>best[0]: best=(k,x["udid"])
+        print(best[1] if best else "")')
+        [ -n "$UDID" ] || { echo "Simulateur introuvable : $DEVICE"; xcrun simctl list devices available; exit 1; }
+        echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+        xcrun simctl boot "$UDID" || true

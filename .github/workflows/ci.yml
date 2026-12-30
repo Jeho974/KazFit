@@ -1,0 +1,117 @@
+name: CI
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths-ignore: ["**.md"]
+  pull_request:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  donnees:
+    name: Données d’exercices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: python3 Tools/validate_data.py
+
+  moteur:
+    name: Moteur (Linux)
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: swift test --package-path Packages/KazFitCore
+
+  app:
+    name: Compilation et tests
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: setup
+        uses: ./.github/actions/setup
+        with: { device: "iPhone 17 Pro Max" }
+      - name: Compiler
+        id: build
+        run: |
+          mkdir -p build/logs
+          xcodebuild build-for-testing -project KazFit.xcodeproj -scheme KazFit -destination "id=${{ steps.setup.outputs.udid }}" \
+            -derivedDataPath build/DD CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 \
+            || { grep -E "error:|fatal" build/logs/build.log | sort -u | head -80; tail -5 build/logs/build.log; exit 1; }
+          grep -E "warning:.*" build/logs/build.log | grep -E "App/|DesignSystem/|Extensions/|Packages/" | sort -u | head -40 || true
+      - name: Tests unitaires
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project KazFit.xcodeproj -scheme KazFit -destination "id=${{ steps.setup.outputs.udid }}" \
+            -derivedDataPath build/DD -only-testing:KazFitTests -resultBundlePath build/unit.xcresult 2>&1 \
+            | tee build/logs/unit.log | grep --line-buffered -E "Test [Cc]ase.*(passed|failed)|✔|✘|error:|Executed|Fatal|\*\*"
+      - name: Parcours d’interface
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 35
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project KazFit.xcodeproj -scheme KazFit -destination "id=${{ steps.setup.outputs.udid }}" \
+            -derivedDataPath build/DD -only-testing:KazFitUITests/ParcoursTests -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -resultBundlePath build/ui.xcresult 2>&1 \
+            | tee build/logs/ui.log | grep --line-buffered -E "Test [Cc]ase.*(passed|failed)|error:|Executed|Fatal|\*\*"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: tests-${{ github.run_number }}
+          path: |
+            build/logs
+            build/*.xcresult
+          retention-days: 7
+
+  captures:
+    name: Captures ${{ matrix.nom }}
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: clair, look: light, taille: "" }
+          - { nom: sombre, look: dark, taille: "" }
+          - { nom: grand-texte, look: light, taille: "UICTContentSizeCategoryAccessibilityL" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: setup
+        uses: ./.github/actions/setup
+        with: { device: "iPhone 17 Pro Max" }
+      - name: Photographier
+        env:
+          TEST_RUNNER_TAILLE: ${{ matrix.taille }}
+          U: ${{ steps.setup.outputs.udid }}
+          LOOK: ${{ matrix.look }}
+        run: |
+          mkdir -p build/logs
+          xcrun simctl bootstatus "$U" -b > /dev/null
+          xcrun simctl ui "$U" appearance "$LOOK"
+          xcrun simctl status_bar "$U" override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcodebuild build-for-testing -project KazFit.xcodeproj -scheme KazFit -destination "id=$U" -derivedDataPath build/DD CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 \
+            || { grep -E "error:" build/logs/build.log | sort -u | head -5; exit 1; }
+          xcodebuild test-without-building -project KazFit.xcodeproj -scheme KazFit -destination "id=$U" -derivedDataPath build/DD \
+            -only-testing:KazFitUITests/CapturesTests -parallel-testing-enabled NO -resultBundlePath build/c.xcresult > build/logs/captures.log 2>&1 \
+            || { grep -E "error:|failed" build/logs/captures.log | sort -u | head -30; ECHEC=1; }
+          python3 Tools/ci/captures.py build/c.xcresult build/captures
+          exit ${ECHEC:-0}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: captures-${{ matrix.nom }}
+          path: |
+            build/captures
+            build/logs
+          retention-days: 30

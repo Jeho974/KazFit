@@ -1,0 +1,100 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publier: { description: "Tag à publier (vide : construire sans publier)", type: string, default: "" }
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  tests-moteur:
+    name: Données et moteur
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: |
+          which python3 > /dev/null || { apt-get update -qq; apt-get install -y -qq python3 > /dev/null; }
+          python3 Tools/validate_data.py
+          swift test --package-path Packages/KazFitCore
+
+  tests-app:
+    name: Tests de l’app
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: setup
+        uses: ./.github/actions/setup
+        with: { device: "iPhone 17 Pro Max" }
+      - run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild test -project KazFit.xcodeproj -scheme KazFit -destination "id=${{ steps.setup.outputs.udid }}" \
+            -derivedDataPath build/DD -only-testing:KazFitTests -only-testing:KazFitUITests/ParcoursTests -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 240 CODE_SIGN_IDENTITY=- 2>&1 \
+            | tee build/tests.log | grep --line-buffered -E "Test [Cc]ase.*(passed|failed)|✔|✘|error:|Executed|Fatal|\*\*"
+
+  ipa:
+    name: ${{ matrix.ipa }}
+    runs-on: macos-26
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        include:
+          - { schema: KazFit, ipa: KazFit.ipa }
+          - { schema: KazFitLite, ipa: KazFit-Lite.ipa }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - name: Vérifier la version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: grep -q "MARKETING_VERSION:\ \"${GITHUB_REF_NAME#v}\"" project.yml
+      - name: Compiler sans signature
+        env: { SCHEMA: "${{ matrix.schema }}" }
+        run: |
+          xcodebuild build -project KazFit.xcodeproj -scheme "$SCHEMA" -configuration Release -destination "generic/platform=iOS" \
+            -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -40; tail -5 build.log; exit 1; }
+      - name: Emballer et contrôler
+        env: { IPA: "${{ matrix.ipa }}", SCHEMA: "${{ matrix.schema }}" }
+        run: |
+          mkdir -p dist build/ipa/Payload
+          cp -R build/DD/Build/Products/Release-iphoneos/KazFit.app build/ipa/Payload/
+          (cd build/ipa && zip -qry "../../dist/$IPA" Payload)
+          Tools/ci/controle_ipa.sh "dist/$IPA" "$SCHEMA"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with: { name: "ipa-${{ matrix.schema }}", path: dist, retention-days: 30 }
+
+  publier:
+    name: Publier
+    needs: [tests-moteur, tests-app, ipa]
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publier != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with: { pattern: "ipa-*", path: dist, merge-multiple: true }
+      - name: Créer la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.publier || github.ref_name }}
+        run: |
+          (cd dist && sha256sum KazFit.ipa KazFit-Lite.ipa > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          V="${TAG#v}"
+          awk -v v="$V" '$0 ~ "^## " v "([^0-9.]|$)" {p=1; next} /^## / {p=0} p' CHANGELOG.md > notes.md
+          { printf '\n### Installation\n\n1. Téléchargez **KazFit.ipa** et signez-la avec FlareStore.\n2. Si la signature ou l’ouverture échoue, utilisez **KazFit-Lite.ipa** : même app et mêmes données, sans widget, Live Activity ni Apple Santé.\n\nLes deux fichiers ne sont pas signés.\n\n```\n'; cat dist/SHA256SUMS.txt; printf '```\n'; } >> notes.md
+          PRE=""; case "$V" in 0.*) PRE="--prerelease";; esac
+          if gh release view "$TAG" > /dev/null 2>&1; then gh release upload "$TAG" dist/* --clobber; gh release edit "$TAG" --notes-file notes.md
+          else gh release create "$TAG" dist/* --title "KazFit $V" --notes-file notes.md --target "$GITHUB_SHA" $PRE; fi

@@ -74,43 +74,39 @@ jobs:
           retention-days: 7
 
   captures:
-    name: Captures ${{ matrix.nom }}
-    runs-on: macos-26
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { nom: clair, look: light, taille: "" }
-          - { nom: sombre, look: dark, taille: "" }
-          - { nom: grand-texte, look: light, taille: "UICTContentSizeCategoryAccessibilityL" }
+    name: Captures
+    runs-on: macos-26-intel # runner standard x64 : autre parc de machines, utile quand les Mac arm64 manquent
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - id: setup
         uses: ./.github/actions/setup
         with: { device: "iPhone 17 Pro Max" }
-      - name: Photographier
-        env:
-          TEST_RUNNER_TAILLE: ${{ matrix.taille }}
-          U: ${{ steps.setup.outputs.udid }}
-          LOOK: ${{ matrix.look }}
+      - name: Compiler
+        env: { U: "${{ steps.setup.outputs.udid }}" }
         run: |
           mkdir -p build/logs
-          xcrun simctl bootstatus "$U" -b > /dev/null
-          xcrun simctl ui "$U" appearance "$LOOK"
-          xcrun simctl status_bar "$U" override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           xcodebuild build-for-testing -project KazFit.xcodeproj -scheme KazFit -destination "id=$U" -derivedDataPath build/DD CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 \
-            || { grep -E "error:" build/logs/build.log | sort -u | head -5; exit 1; }
-          xcodebuild test-without-building -project KazFit.xcodeproj -scheme KazFit -destination "id=$U" -derivedDataPath build/DD \
-            -only-testing:KazFitUITests/CapturesTests -parallel-testing-enabled NO -resultBundlePath build/c.xcresult > build/logs/captures.log 2>&1 \
-            || { grep -E "error:|failed" build/logs/captures.log | sort -u | head -30; ECHEC=1; }
-          python3 Tools/ci/captures.py build/c.xcresult build/captures
+            || { grep -E "error:" build/logs/build.log | sort -u | head -80; tail -5 build/logs/build.log; exit 1; }
+      - name: Photographier
+        env: { U: "${{ steps.setup.outputs.udid }}" }
+        run: |
+          xcrun simctl bootstatus "$U" -b > /dev/null
+          xcrun simctl status_bar "$U" override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          for serie in clair:light: sombre:dark: grand:light:UICTContentSizeCategoryAccessibilityL; do
+            IFS=: read -r NOM LOOK TAILLE <<< "$serie"
+            xcrun simctl ui "$U" appearance "$LOOK"
+            TEST_RUNNER_TAILLE="$TAILLE" xcodebuild test-without-building -project KazFit.xcodeproj -scheme KazFit -destination "id=$U" -derivedDataPath build/DD \
+              -only-testing:KazFitUITests/CapturesTests -parallel-testing-enabled NO -resultBundlePath "build/$NOM.xcresult" > "build/logs/$NOM.log" 2>&1 \
+              || { echo "ÉCHEC des captures $NOM"; grep -E "error:" "build/logs/$NOM.log" | sort -u | head -30; ECHEC=1; }
+            python3 Tools/ci/captures.py "build/$NOM.xcresult" "build/captures/$NOM"
+          done
           exit ${ECHEC:-0}
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: captures-${{ matrix.nom }}
+          name: captures
           path: |
             build/captures
             build/logs

@@ -13,4 +13,4 @@ for t in json.load(open(brut + "/manifest.json")):
 shutil.rmtree(brut)
 for f in sorted(os.listdir(dst)):
     subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "60", "--resampleWidth", "440", f"{dst}/{f}", "--out", "/tmp/k.jpg"], check=True, capture_output=True)
-    print("@@IMG", f, base64.b64encode(open("/tmp/k.jpg", "rb").read()).decode(), flush=True)
+    print("@@IMG", os.path.basename(dst) + "/" + f, base64.b64encode(open("/tmp/k.jpg", "rb").read()).decode(), flush=True)

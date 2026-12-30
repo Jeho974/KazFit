@@ -1,0 +1,482 @@
+## Biceps
+curl_halteres | Curl biceps aux haltères | Dumbbell curl | curl | bi | ab | halteres/halteres_reglables | isolationHaut | 1 c | | curl
+> Debout, coudes contre les côtes, paumes vers l’avant. / Montez les haltères sans avancer les coudes. / Redescendez jusqu’à tendre les bras.
+! Élan du dos / Coudes qui avancent
++ curl_incline
+curl_alterne | Curl alterné avec rotation | Alternating dumbbell curl | | bi | ab | halteres/halteres_reglables | isolationHaut | 1 c u | |
+> Paumes vers les cuisses au départ. / Montez un haltère en tournant la paume vers le haut. / Redescendez, puis changez de bras.
+! Buste qui se balance / Rotation oubliée
+curl_marteau | Curl marteau | Hammer curl | | bi,ab | | halteres/halteres_reglables/kettlebells | isolationHaut | 1 c | | curl
+> Paumes face à face, coudes fixes. / Montez les charges jusqu’aux épaules. / Redescendez lentement.
+! Poignets qui se plient / Coudes qui reculent
+curl_incline | Curl incliné | Incline dumbbell curl | | bi | ab | halteres/halteres_reglables + banc_inclinable | isolationHaut | 2 c | |
+> Assis sur un banc à 60°, bras pendants derrière le buste. / Montez les haltères sans avancer les coudes. / Redescendez jusqu’à l’étirement.
+! Épaules qui roulent vers l’avant / Charge trop lourde
+- curl_halteres
+curl_concentre | Curl concentré | Concentration curl | | bi | ab | halteres/halteres_reglables + banc_plat/chaise/banc_inclinable | isolationHaut | 1 c u | |
+> Assis, coude contre l’intérieur de la cuisse. / Montez l’haltère vers l’épaule. / Redescendez complètement.
+! Coude décollé / Buste qui aide
+curl_barre | Curl à la barre | Barbell curl | | bi | ab | barre_droite/barre_olympique | isolationHaut | 1 c | poignet | curl
+> Mains à largeur d’épaules, coudes contre le corps. / Montez la barre jusqu’à la poitrine. / Redescendez en trois secondes.
+! Dos qui se cambre / Coudes qui avancent
+- curl_halteres
+curl_ez | Curl à la barre EZ | EZ-bar curl | | bi | ab | barre_ez | isolationHaut | 1 c | | curl
+> Saisissez les parties inclinées de la barre. / Montez sans bouger les coudes. / Redescendez bras presque tendus.
+! Élan / Poignets cassés
+curl_pupitre | Curl au pupitre | Preacher curl | curl Larry Scott | bi | ab | pupitre + barre_ez/halteres/halteres_reglables | isolationHaut | 2 c | coude |
+> Bras posés sur le pupitre, aisselles contre le bord. / Montez jusqu’à ce que les avant-bras soient verticaux. / Redescendez sans verrouiller les coudes.
+! Descente lâchée / Épaules qui décollent
+- curl_machine_ex
+curl_machine_ex | Curl à la machine | Machine curl | | bi | ab | curl_machine | isolationHaut | 1 c | |
+> Réglez le siège, coudes alignés avec l’axe. / Pliez les bras jusqu’à la contraction. / Revenez lentement.
+! Coudes mal alignés / Pile reposée entre les répétitions
+curl_poulie | Curl à la poulie basse | Cable curl | | bi | ab | poulie_simple/vis_a_vis + acc_barre/acc_corde/acc_poignee | isolationHaut | 1 c | |
+> Face à la poulie basse, coudes contre le corps. / Montez la poignée vers les épaules. / Redescendez en gardant la tension.
+! Buste qui recule / Coudes qui avancent
+curl_elastique | Curl à l’élastique | Band curl | | bi | ab | elastiques/tubes | isolationHaut | 1 r | |
+> Marchez sur l’élastique, coudes contre le corps. / Montez les mains vers les épaules. / Freinez la descente.
+! Élastique qui glisse / Poignets cassés
+curl_serviette | Curl isométrique à la serviette | Towel isometric curl | | bi | ab | serviette | isolationHaut | 1 d u | |
+> Serviette passée sous un pied, coude à 90°. / Tirez vers le haut pendant que la jambe résiste. / Maintenez l’effort sans bloquer la respiration.
+! Dos rond / Apnée
+~ Soufflez doucement pendant toute la tenue.
+curl_sac | Curl avec bidon ou sac | Household curl | | bi | ab | bidon/sac_a_dos/sandbag | isolationHaut | 1 c | |
+> Tenez la charge à deux mains, coudes contre le corps. / Montez vers la poitrine. / Redescendez lentement.
+! Dos cambré / Prise glissante
+curl_sangles | Curl aux sangles | Suspended curl | | bi | ab,abd | sangles/anneaux | isolationHaut | 2 r | |
+> Penché en arrière, bras tendus, paumes vers le haut. / Pliez les coudes pour amener les mains au front. / Redescendez, corps gainé.
+! Coudes qui tombent / Hanches qui plient
+
+## Triceps
+extension_poulie_corde | Extension triceps à la corde | Rope pushdown | pushdown | tri | | poulie_simple/vis_a_vis + acc_corde | isolationHaut | 1 c | | extension_poulie
+> Face à la poulie haute, coudes contre le corps. / Tendez les bras en écartant la corde en bas. / Remontez jusqu’à 90° sans bouger les coudes.
+! Buste qui écrase la charge / Coudes qui avancent
+extension_poulie_barre | Extension triceps à la barre | Bar pushdown | | tri | | poulie_simple/vis_a_vis + acc_barre/acc_v | isolationHaut | 1 c | | extension_poulie
+> Mains à largeur d’épaules, coudes fixes. / Poussez la barre jusqu’aux cuisses. / Revenez lentement à hauteur de poitrine.
+! Poignets cassés / Élan
+extension_nuque_haltere | Extension triceps au-dessus de la tête | Overhead triceps extension | | tri | | halteres/halteres_reglables/disques | isolationHaut | 1 c | epaule,coude |
+> Assis ou debout, charge tenue à deux mains au-dessus de la tête. / Descendez derrière la tête, coudes vers l’avant. / Tendez les bras sans cambrer.
+! Coudes qui s’ouvrent / Dos creusé
+- extension_poulie_corde
+extension_nuque_poulie | Extension nuque à la poulie | Overhead cable extension | | tri | | poulie_simple/vis_a_vis + acc_corde | isolationHaut | 2 c | epaule |
+> Dos à la poulie, corde derrière la tête, un pied devant. / Tendez les bras vers l’avant et le haut. / Revenez jusqu’à l’étirement.
+! Dos cambré / Coudes qui s’écartent
+- extension_poulie_corde
+barre_au_front | Barre au front | Skull crusher | skullcrusher, extension allongée | tri | | barre_ez/barre_droite + banc_plat/banc_inclinable | isolationHaut | 2 c | coude |
+> Allongé, barre au-dessus du front, bras légèrement inclinés. / Pliez les coudes et descendez la barre derrière le front. / Tendez les bras sans bouger les épaules.
+! Coudes qui s’ouvrent / Barre lâchée vers le visage
+? Bloquez bien les disques et restez léger.
+- extension_halteres_allonge
+extension_halteres_allonge | Extension allongée aux haltères | Lying dumbbell extension | | tri | | halteres/halteres_reglables | isolationHaut | 1 c | coude |
+> Allongé au sol ou sur un banc, haltères au-dessus de la poitrine, paumes face à face. / Pliez les coudes pour descendre près des oreilles. / Tendez les bras.
+! Coudes qui s’écartent / Descente trop rapide
+kickback_triceps | Kickback triceps | Triceps kickback | | tri | dp | halteres/halteres_reglables | isolationHaut | 1 c u | |
+> Buste penché, bras collé au corps, coude à 90°. / Tendez l’avant-bras vers l’arrière. / Revenez sans bouger le bras.
+! Bras qui descend / Élan
+triceps_machine_ex | Extension triceps à la machine | Machine triceps extension | | tri | | triceps_machine | isolationHaut | 1 c | |
+> Réglez le siège, coudes sur le support. / Tendez les bras sans décoller les épaules. / Revenez en contrôlant.
+! Siège trop bas / Mouvement trop rapide
+extension_triceps_elastique | Extension triceps à l’élastique | Band pushdown | | tri | | elastiques/tubes | isolationHaut | 1 r | |
+> Élastique ancré en hauteur, coudes contre le corps. / Tendez les bras vers le bas. / Remontez en résistant.
+! Coudes qui bougent / Ancrage trop bas
+extension_triceps_sol | Extension triceps au poids du corps | Bodyweight triceps extension | | tri | pec,abd | mur/table/chaise/banc_plat/smith | isolationHaut | 2 r | coude |
+> Mains sur un appui stable, corps incliné et gainé. / Pliez seulement les coudes pour approcher le front des mains. / Repoussez jusqu’à tendre les bras.
+! Hanches qui cassent / Appui trop bas
+? L’appui ne doit pas pouvoir glisser.
+
+## Avant-bras, prise, cou
+curl_poignets | Curl des poignets | Wrist curl | | ab | | halteres/halteres_reglables/barre_droite | isolationHaut | 1 c | poignet |
+> Avant-bras posés sur les cuisses, paumes vers le haut. / Laissez rouler la charge vers les doigts. / Remontez en fléchissant les poignets.
+! Avant-bras qui décollent / Charge trop lourde
+curl_inverse | Curl inversé | Reverse curl | | ab,bi | | barre_ez/barre_droite/halteres/halteres_reglables | isolationHaut | 1 c | |
+> Paumes vers le bas, coudes contre le corps. / Montez la charge jusqu’aux épaules. / Redescendez lentement.
+! Poignets qui tombent / Élan
+serrage_grip | Serrage du hand grip | Hand gripper | | ab | | hand_grip | isolationHaut | 1 r u | |
+> Placez la poignée au creux de la main. / Fermez jusqu’au contact et tenez une seconde. / Rouvrez lentement.
+! Ouverture trop rapide / Entraînement quotidien jusqu’à la douleur
+extension_cou_harnais | Extension du cou au harnais | Neck harness extension | | cou | tra | harnais_cou | isolationHaut | 3 c | cou |
+> Assis, buste penché, mains sur les cuisses, charge légère. / Laissez descendre doucement la tête. / Relevez jusqu’à l’alignement, sans aller au-delà.
+! À-coups / Charge trop lourde
+? Commencez très léger. Arrêtez en cas de fourmillements ou de vertige.
+- cou_isometrique
+cou_isometrique | Cou en isométrie | Isometric neck hold | | cou | tra | | isolationHaut | 1 d | |
+> Assis droit, une main sur le front. / Poussez la tête contre la main sans qu’elle bouge. / Changez ensuite de direction : arrière, puis côtés.
+! Poussée brutale / Respiration bloquée
+? Restez à une intensité modérée.
+~ Respirez normalement.
+
+## Flexion de genou
+squat | Squat au poids du corps | Bodyweight squat | air squat | qua,fes | isc,abd | | genou | 1 r | | squat
+> Pieds à largeur d’épaules, pointes légèrement ouvertes. / Descendez comme pour vous asseoir, genoux dans l’axe des pieds. / Poussez dans le milieu du pied pour remonter.
+! Genoux qui rentrent / Talons décollés / Dos rond
+- squat_chaise
++ squat_gobelet, squat_saute
+squat_chaise | Squat jusqu’à la chaise | Box squat to chair | assis debout | qua,fes | isc | chaise/banc_plat/box | genou | 1 r | |
+> Debout devant la chaise, pieds à largeur d’épaules. / Reculez les hanches et touchez l’assise sans vous laisser tomber. / Relevez-vous sans élan.
+! S’asseoir complètement / Genoux qui rentrent
+? Calez la chaise contre un mur.
++ squat
+chaise_murale | Chaise contre un mur | Wall sit | chaise | qua | fes | mur | genou | 1 d | | chaise
+> Dos au mur, pieds avancés, cuisses parallèles au sol. / Poussez le dos contre le mur. / Tenez en répartissant le poids sur tout le pied.
+! Mains sur les cuisses / Genoux devant les orteils
+~ Respirez calmement pendant la tenue.
++ squat_bulgare
+squat_gobelet | Squat gobelet | Goblet squat | | qua,fes | abd,isc | halteres/halteres_reglables/kettlebells/bidon/sac_a_dos/medecine_ball | genou | 1 c | | squat
+> Charge contre la poitrine, coudes vers le bas. / Descendez entre vos genoux, dos droit. / Remontez en poussant le sol.
+! Charge qui s’éloigne / Dos qui s’arrondit en bas
+- squat
++ squat_avant, squat_barre
+squat_barre | Squat à la barre | Barbell back squat | back squat, squat arrière | qua,fes | isc,lom,add,abd | barre_olympique + rack/demi_rack/cage | genou | 2 c | basDuDos,genou | squat_barre
+> Barre sur les trapèzes, mains serrées, poitrine haute. / Descendez hanches et genoux ensemble, au moins jusqu’à la parallèle. / Remontez en gardant la barre au-dessus du milieu du pied.
+! Genoux qui rentrent / Buste qui s’effondre / Talons décollés
+? Réglez les sécurités juste sous votre position basse. Ne faites jamais de série lourde sans elles.
+- squat_gobelet, presse_45_ex
++ squat_pause, squat_avant
+squat_pause | Squat avec pause | Pause squat | | qua,fes | isc,lom,abd | barre_olympique + rack/demi_rack/cage | genou | 3 c | basDuDos,genou |
+> Même mise en place que le squat à la barre. / Tenez deux secondes en bas sans relâcher le gainage. / Remontez franchement.
+! Relâchement en bas / Rebond
+? Sécurités réglées obligatoirement.
+- squat_barre
+squat_avant | Squat avant | Front squat | front squat | qua | fes,abd,mid | barre_olympique + rack/demi_rack/cage | genou | 3 c | poignet,genou |
+> Barre sur l’avant des épaules, coudes hauts. / Descendez en gardant le buste vertical. / Remontez en poussant les coudes vers le haut.
+! Coudes qui tombent / Talons décollés
+? Sécurités réglées. En cas d’échec, lâchez la barre devant vous.
+- squat_gobelet
+squat_safety | Squat à la safety squat bar | Safety bar squat | | qua,fes | isc,mid,abd | safety_bar + rack/demi_rack/cage | genou | 2 c | genou |
+> Barre sur les épaules, mains sur les poignées. / Descendez buste droit, coudes vers le bas. / Remontez sans laisser la barre vous plier.
+! Buste qui bascule / Tirer sur les poignées
+? Sécurités réglées sous la position basse.
+- squat_gobelet
+squat_smith | Squat à la Smith machine | Smith machine squat | | qua,fes | isc | smith | genou | 1 c | genou |
+> Barre sur les trapèzes, pieds légèrement avancés. / Descendez jusqu’à la parallèle, dos droit. / Poussez puis reverrouillez à la fin.
+! Pieds trop avancés / Butées mal réglées
+? Réglez les butées avant la première série.
+- presse_horizontale_ex
+squat_poulie | Squat gobelet à la poulie | Cable goblet squat | | qua,fes | abd | poulie_simple/vis_a_vis + acc_corde/acc_barre | genou | 1 c | |
+> Face à la poulie basse, poignée contre la poitrine. / Descendez en résistant à la traction vers l’avant. / Remontez, buste droit.
+! Dos rond / Talons décollés
+squat_elastique | Squat à l’élastique | Band squat | | qua,fes | isc | elastiques/tubes | genou | 1 r | |
+> Élastique sous les pieds et sur les épaules. / Descendez dos droit. / Remontez contre la tension.
+! Élastique qui glisse / Genoux qui rentrent
+squat_saute | Squat sauté | Jump squat | jump squat | qua,fes | mol,isc | | explosif | 2 r | genou,cheville | squat
+> Descendez en demi-squat. / Sautez en tendant tout le corps. / Réceptionnez-vous souplement, genoux fléchis.
+! Réception raide / Genoux qui rentrent
+- squat
+squat_sumo | Squat sumo à la charge | Sumo squat | | qua,add,fes | isc | halteres/halteres_reglables/kettlebells/bidon | genou | 1 c | |
+> Pieds très écartés, pointes ouvertes, charge entre les jambes. / Descendez buste droit, genoux vers les orteils. / Remontez en serrant les fessiers.
+! Genoux vers l’intérieur / Dos rond
+squat_mini_bande | Squat avec mini-bande | Mini-band squat | | qua,fes | abdu | mini_bandes | genou | 1 r | |
+> Bande juste au-dessus des genoux. / Descendez en poussant les genoux vers l’extérieur. / Remontez sans relâcher la tension.
+! Genoux qui rentrent / Bande sur les rotules
+squat_pistolet | Squat sur une jambe | Pistol squat | pistol squat | qua,fes | isc,abd | | genou | 3 r u | genou,cheville |
+> Une jambe tendue devant, bras en avant. / Descendez lentement sur l’autre jambe, talon au sol. / Remontez sans élan.
+! Talon qui décolle / Dos qui s’arrondit brutalement
+- squat_pistolet_assiste, step_up
+squat_pistolet_assiste | Squat sur une jambe assisté | Assisted pistol squat | | qua,fes | isc | sangles/chaise/box/banc_plat | genou | 2 r u | genou |
+> Tenez-vous à l’appui ou visez l’assise derrière vous. / Descendez sur une jambe en contrôlant. / Remontez en vous aidant le moins possible.
+! Appui instable / Genou qui rentre
+- step_up
++ squat_pistolet
+squat_cosaque | Squat cosaque | Cossack squat | | add,qua | fes,isc | | fente | 2 r u | genou,hanche |
+> Pieds très écartés. / Descendez sur une jambe en gardant l’autre tendue. / Passez d’un côté à l’autre sans vous relever complètement.
+! Talon qui décolle / Dos rond
+- fente_laterale
+belt_squat_ex | Belt squat | Belt squat | | qua,fes | add,isc | belt_squat | genou | 1 c | |
+> Ceinture autour des hanches, pieds à largeur d’épaules. / Descendez buste droit. / Remontez en poussant dans tout le pied.
+! Ceinture trop haute / Genoux qui rentrent
+presse_45_ex | Presse à cuisses inclinée | 45-degree leg press | leg press | qua,fes | isc,add | presse_45 | genou | 1 c | genou | presse_cuisses
+> Dos et bassin plaqués, pieds à largeur d’épaules. / Descendez jusqu’à 90° sans décoller le bassin. / Poussez sans verrouiller les genoux.
+! Bassin qui décolle / Genoux verrouillés / Charge excessive
+? Replacez les sécurités avant de sortir.
++ hack_squat_ex, squat_barre
+presse_horizontale_ex | Presse à cuisses horizontale | Seated leg press | | qua,fes | isc | presse_horizontale | genou | 1 c | | presse_cuisses
+> Réglez le siège, genoux à environ 90°. / Poussez la plateforme avec tout le pied. / Revenez sans reposer la pile.
+! Talons décollés / Genoux verrouillés
++ presse_45_ex
+presse_verticale_ex | Presse à cuisses verticale | Vertical leg press | | qua,fes | isc | presse_verticale | genou | 2 c | genou,basDuDos |
+> Allongé sous la plateforme, bassin plaqué. / Descendez vers la poitrine jusqu’à 90°. / Poussez à la verticale sans verrouiller.
+! Bas du dos décollé / Sécurités oubliées
+? Vérifiez les butées avant chaque série.
+- presse_45_ex
+hack_squat_ex | Hack squat | Hack squat | | qua | fes,isc | hack_squat | genou | 2 c | genou |
+> Épaules sous les coussins, dos plaqué. / Descendez jusqu’à la parallèle. / Poussez sans verrouiller les genoux.
+! Dos décollé / Genoux qui rentrent
+- presse_45_ex
+pendulum_ex | Pendulum squat | Pendulum squat | | qua | fes | pendulum | genou | 2 c | genou |
+> Épaules calées, pieds au milieu de la plateforme. / Descendez profondément en restant gainé. / Remontez régulièrement.
+! Talons décollés / Charge trop lourde pour l’amplitude
+- presse_45_ex
+squat_wall_ball | Wall ball | Wall ball shot | | qua,fes | da,tri,abd | wall_ball/medecine_ball + mur | explosif | 2 r | genou |
+> Ballon contre la poitrine, face au mur. / Descendez en squat puis lancez le ballon vers une cible haute. / Rattrapez et enchaînez la descente.
+! Lancer avec les bras seuls / Réception jambes tendues
+- squat_gobelet
+thruster_halteres | Thruster aux haltères | Dumbbell thruster | | qua,fes,da | tri,abd | halteres/halteres_reglables/kettlebells | explosif | 2 c | epaule,genou |
+> Haltères aux épaules, descendez en squat. / Remontez vivement et enchaînez avec la poussée au-dessus de la tête. / Ramenez aux épaules et recommencez.
+! Coupure entre squat et poussée / Dos cambré
+- squat_gobelet
+
+## Fentes
+fente_avant | Fente avant | Forward lunge | | qua,fes | isc | | fente | 1 r u | genou | fente
+> Faites un grand pas vers l’avant. / Descendez le genou arrière près du sol. / Repoussez pour revenir.
+! Genou avant qui rentre / Buste penché
+- fente_arriere
++ fente_marchee
+fente_arriere | Fente arrière | Reverse lunge | | qua,fes | isc | | fente | 1 r u | | fente
+> Faites un grand pas vers l’arrière. / Descendez à la verticale. / Poussez dans le talon avant pour revenir.
+! Pas trop court / Bassin qui tourne
++ fente_halteres, squat_bulgare
+fente_halteres | Fentes aux haltères | Dumbbell lunge | | qua,fes | isc | halteres/halteres_reglables/kettlebells/bidon | fente | 1 c u | genou | fente
+> Haltères le long du corps, buste droit. / Reculez ou avancez d’un grand pas et descendez. / Remontez en poussant dans le talon avant.
+! Genou qui rentre / Pas trop court
+- fente_arriere
++ squat_bulgare
+fente_marchee | Fentes marchées | Walking lunge | | qua,fes | isc,mol | | fente | 2 r u | genou | fente
+> Avancez en fente, genou arrière près du sol. / Poussez et enchaînez avec l’autre jambe. / Gardez le buste droit.
+! Perte d’équilibre / Pas irréguliers
+- fente_avant
+fente_barre | Fentes à la barre | Barbell lunge | | qua,fes | isc,abd | barre_olympique + rack/demi_rack/cage | fente | 3 c u | genou,basDuDos |
+> Barre sur les trapèzes, gainage fort. / Reculez d’un pas et descendez à la verticale. / Revenez et changez de jambe.
+! Équilibre précaire / Pas trop court
+? Restez dans une zone dégagée, charge modérée.
+- fente_halteres
+fente_laterale | Fente latérale | Lateral lunge | | qua,add | fes | | fente | 1 r u | hanche |
+> Faites un grand pas de côté. / Pliez cette jambe en reculant les hanches, l’autre reste tendue. / Repoussez pour revenir.
+! Talon qui décolle / Genou qui rentre
++ squat_cosaque
+fente_slider | Fente glissée avec slider | Slider lunge | | qua,fes | isc,add | sliders/serviette | fente | 2 r u | genou |
+> Un pied sur le patin, poids sur l’autre jambe. / Glissez vers l’arrière en descendant. / Ramenez le pied en poussant sur la jambe avant.
+! Poids sur le pied qui glisse / Buste penché
+- fente_arriere
+squat_bulgare | Squat bulgare | Bulgarian split squat | fente bulgare | qua,fes | isc,add | chaise/banc_plat/box/marche | fente | 2 r u | genou | bulgare
+> Pied arrière posé sur l’appui, l’autre loin devant. / Descendez à la verticale. / Remontez en poussant dans le talon avant.
+! Pied avant trop proche / Bassin qui tourne
+- fente_arriere
++ squat_bulgare_halteres
+squat_bulgare_halteres | Squat bulgare aux haltères | Dumbbell Bulgarian split squat | | qua,fes | isc,add | halteres/halteres_reglables/kettlebells + chaise/banc_plat/banc_inclinable/box | fente | 2 c u | genou | bulgare
+> Haltères le long du corps, pied arrière sur le banc. / Descendez jusqu’à la cuisse parallèle au sol. / Remontez sans pousser sur la jambe arrière.
+! Buste qui s’effondre / Genou qui rentre
+- squat_bulgare
+step_up | Montée sur marche ou box | Step-up | step-up | qua,fes | isc,mol | marche/box/step/chaise/banc_plat | fente | 1 r u | genou |
+> Posez tout le pied sur l’appui. / Montez en poussant dans le talon, sans élan de l’autre jambe. / Redescendez en contrôlant.
+! Appui trop haut / Rebond au sol
+? L’appui doit être stable et antidérapant.
++ step_up_halteres
+step_up_halteres | Montée sur box aux haltères | Dumbbell step-up | | qua,fes | isc,mol | halteres/halteres_reglables/kettlebells + box/banc_plat/marche/step | fente | 2 c u | genou |
+> Haltères le long du corps, un pied sur la box. / Montez en gardant le buste droit. / Redescendez lentement.
+! Pousser avec la jambe au sol / Box instable
+- step_up
+saut_box | Saut sur box | Box jump | box jump | qua,fes | mol,isc | box | explosif | 2 r | genou,cheville |
+> Face à la box, armez les bras. / Sautez et réceptionnez-vous au milieu, genoux fléchis. / Redescendez en marchant.
+! Box trop haute / Sauter pour redescendre
+? Choisissez une hauteur que vous maîtrisez même fatigué.
+- step_up
+sauts_haies | Sauts de haies | Hurdle hops | | mol,qua | fes | haies/cones | explosif | 3 r | genou,cheville |
+> Alignez des obstacles bas. / Sautez à pieds joints avec un contact au sol très bref. / Gardez les genoux souples à la réception.
+! Haies trop hautes / Réception talons en premier
+- saut_box
+
+## Isolation cuisses
+leg_extension_ex | Leg extension | Leg extension | extension de jambes | qua | | leg_extension | isolationBas | 1 c | genou | leg_extension
+> Genoux alignés avec l’axe, dos plaqué. / Tendez les jambes et marquez un arrêt. / Redescendez en trois secondes.
+! Élan / Bassin qui décolle
+extension_genou_elastique | Extension de genou à l’élastique | Band leg extension | | qua | | elastiques/lests_chevilles + chaise/banc_plat | isolationBas | 1 r u | |
+> Assis, élastique ou lest à la cheville. / Tendez la jambe devant vous. / Redescendez lentement.
+! Mouvement trop rapide / Dos avachi
+squat_sissy | Sissy squat | Sissy squat | | qua | abd | mur/rack/chaise | isolationBas | 3 r | genou,cheville |
+> Une main en appui, talons levés. / Avancez les genoux et inclinez le buste vers l’arrière, corps aligné. / Remontez en contractant les quadriceps.
+! Hanches qui plient / Amplitude forcée
+? À éviter en cas de douleur au genou.
+- leg_extension_ex
+leg_curl_assis_ex | Leg curl assis | Seated leg curl | | isc | mol | leg_curl_assis | isolationBas | 1 c | | leg_curl
+> Genoux alignés avec l’axe, cuisses calées. / Pliez les jambes jusqu’à la contraction. / Remontez lentement.
+! Bassin qui glisse / Retour relâché
+leg_curl_allonge_ex | Leg curl allongé | Lying leg curl | | isc | mol | leg_curl_allonge | isolationBas | 1 c | |
+> Allongé sur le ventre, boudin au-dessus des talons. / Amenez les talons vers les fessiers. / Redescendez en contrôlant.
+! Hanches qui décollent / Élan
+leg_curl_debout_ex | Leg curl debout | Standing leg curl | | isc | mol | leg_curl_debout/poulie_simple | isolationBas | 1 c u | |
+> Une cuisse contre le support, l’autre jambe stable. / Pliez le genou. / Redescendez lentement.
+! Hanche qui fléchit / Buste qui bouge
+leg_curl_elastique | Leg curl à l’élastique | Band leg curl | | isc | mol | elastiques/mini_bandes | isolationBas | 1 r u | |
+> Allongé sur le ventre, élastique à la cheville, ancré devant les pieds. / Amenez le talon vers la fesse. / Revenez en résistant.
+! Dos cambré / Élastique mal fixé
+leg_curl_swiss | Leg curl au Swiss ball | Swiss ball leg curl | | isc | fes,lom | swiss_ball | isolationBas | 2 r | |
+> Allongé sur le dos, talons sur le ballon, bassin levé. / Ramenez le ballon vers vous. / Tendez les jambes sans poser le bassin.
+! Bassin qui tombe / Ballon qui part sur le côté
+- pont_fessier
++ leg_curl_nordique
+leg_curl_slider | Leg curl avec sliders | Slider leg curl | | isc | fes | sliders/serviette | isolationBas | 2 r | |
+> Sur le dos, talons sur les patins, bassin levé. / Glissez les pieds vers l’avant. / Ramenez-les en gardant le bassin haut.
+! Bassin qui tombe / Mouvement saccadé
+- pont_fessier
+leg_curl_nordique | Nordic curl | Nordic hamstring curl | nordic hamstring | isc | fes,mol | ghd/tapis_sol/barre_olympique | isolationBas | 3 r | genou |
+> À genoux, chevilles solidement bloquées. / Descendez le buste lentement, corps aligné. / Rattrapez-vous avec les mains, puis repoussez.
+! Hanches qui plient / Chute brutale
+? Faites tenir vos chevilles par une personne ou un support fiable. Peu de répétitions au début.
+- leg_curl_swiss
+adducteurs_machine_ex | Adducteurs à la machine | Hip adduction machine | | add | | adducteurs_machine | isolationBas | 1 c | |
+> Dos plaqué, amplitude réglée sans douleur. / Rapprochez les genoux. / Ouvrez lentement.
+! Ouverture forcée / Élan
+abducteurs_machine_ex | Abducteurs à la machine | Hip abduction machine | | abdu | fes | abducteurs_machine | isolationBas | 1 c | |
+> Assis, genoux contre les coussins. / Écartez les genoux et marquez un arrêt. / Revenez lentement.
+! Buste qui bascule / Retour lâché
+abduction_mini_bande | Pas latéraux avec mini-bande | Lateral band walk | monster walk | abdu | fes | mini_bandes | isolationBas | 1 r u | |
+> Bande au-dessus des genoux ou aux chevilles, demi-squat. / Faites des pas de côté en gardant la tension. / Revenez dans l’autre sens.
+! Pieds qui se rejoignent / Buste qui se balance
+clamshell | Coquillage | Clamshell | clam shell | abdu | fes | | isolationBas | 1 r u | |
+> Allongé sur le côté, genoux pliés, pieds joints. / Ouvrez le genou du dessus sans bouger le bassin. / Refermez lentement.
+! Bassin qui roule / Amplitude forcée
++ abduction_mini_bande
+abduction_couchee | Élévation latérale de jambe | Side-lying leg raise | | abdu | fes | | isolationBas | 1 r u | |
+> Allongé sur le côté, corps aligné. / Montez la jambe du dessus, pointe vers l’avant. / Redescendez sans la poser.
+! Bassin qui recule / Pied tourné vers le haut
++ abduction_lests
+abduction_lests | Élévation de jambe lestée | Ankle weight leg raise | | abdu | fes | lests_chevilles | isolationBas | 1 r u | |
+> Lest serré à la cheville, allongé sur le côté. / Montez la jambe sans tourner le bassin. / Redescendez lentement.
+! Lest mal serré / Élan
+- abduction_couchee
+adduction_couchee | Élévation intérieure de jambe | Side-lying adduction | | add | | | isolationBas | 1 r u | |
+> Allongé sur le côté, jambe du dessus pliée devant. / Levez la jambe du dessous tendue. / Redescendez sans la poser.
+! Bassin qui roule / Pointe vers le haut
+adduction_poulie | Adduction à la poulie | Cable hip adduction | | add | | poulie_simple/vis_a_vis + acc_cheville | isolationBas | 2 c u | |
+> Sangle à la cheville, de profil à la poulie basse. / Ramenez la jambe devant l’autre. / Revenez en contrôlant.
+! Buste incliné / Élan
+pression_ballon_pilates | Pression du ballon entre les genoux | Ball squeeze | | add | abd | ballon_pilates/anneau_pilates | isolationBas | 1 d | |
+> Allongé sur le dos, genoux pliés, ballon entre les genoux. / Serrez le ballon en soufflant. / Tenez une pression régulière.
+! Respiration bloquée / Bas du dos cambré
+~ Respirez calmement pendant la tenue.
+
+## Mollets
+mollets_debout | Mollets debout | Standing calf raise | extensions mollets | mol | | | isolationBas | 1 r | | mollets
+> Debout, une main contre un mur si besoin. / Montez sur la pointe des pieds et marquez un arrêt. / Redescendez lentement.
+! Genoux qui plient / Rebond
++ mollets_marche
+mollets_marche | Mollets sur une marche | Calf raise on step | | mol | | marche/step/box | isolationBas | 1 r u | cheville | mollets
+> Avant du pied sur la marche, talon dans le vide. / Montez le plus haut possible. / Descendez le talon sous la marche.
+! Amplitude réduite / Appui glissant
+? Tenez-vous à une rampe ou à un mur.
+- mollets_debout
+mollets_halteres | Mollets aux haltères | Dumbbell calf raise | | mol | | halteres/halteres_reglables/kettlebells | isolationBas | 1 c | | mollets
+> Haltères le long du corps. / Montez sur les pointes. / Redescendez en trois secondes.
+! Élan / Pieds qui roulent vers l’extérieur
+mollets_debout_machine_ex | Mollets debout à la machine | Machine standing calf raise | | mol | | mollets_debout_machine/smith | isolationBas | 1 c | |
+> Épaules sous les coussins, avant du pied sur la cale. / Montez au maximum. / Descendez jusqu’à l’étirement.
+! Genoux pliés / Rebond
+mollets_assis_machine_ex | Mollets assis à la machine | Seated calf raise | | mol | | mollets_assis_machine | isolationBas | 1 c | |
+> Genoux sous le coussin, avant du pied sur la cale. / Montez les talons. / Descendez lentement jusqu’à l’étirement.
+! Amplitude réduite / Rythme trop rapide
+mollets_presse_ex | Mollets à la presse | Leg press calf raise | | mol | | mollets_presse/presse_45/presse_horizontale | isolationBas | 1 c | |
+> Avant du pied sur le bas de la plateforme, jambes presque tendues. / Poussez avec les orteils. / Revenez jusqu’à l’étirement.
+! Genoux verrouillés / Pied qui glisse
+? Gardez les sécurités de la presse engagées.
+tibial_mur | Relevés de pointes contre un mur | Tibialis raise | | tib | | mur | isolationBas | 1 r | |
+> Dos au mur, pieds à deux longueurs devant. / Relevez les pointes vers vous. / Redescendez lentement.
+! Hanches qui plient / Mouvement trop rapide
+
+## Extension de hanche
+pont_fessier | Pont fessier | Glute bridge | glute bridge, relevé de bassin | fes | isc,abd | | hanche | 1 r | | pont
+> Sur le dos, genoux pliés, pieds à plat. / Montez le bassin en serrant les fessiers. / Redescendez sans relâcher.
+! Dos cambré en haut / Pieds trop loin
++ pont_fessier_une_jambe, hip_thrust_barre
+pont_fessier_une_jambe | Pont fessier sur une jambe | Single-leg glute bridge | | fes | isc,abd | | hanche | 2 r u | |
+> Une jambe tendue, l’autre pied au sol. / Montez le bassin sans le laisser tourner. / Redescendez lentement.
+! Bassin qui penche / Poussée dans les orteils
+- pont_fessier
+hip_thrust_barre | Hip thrust à la barre | Barbell hip thrust | relevé de bassin lesté | fes | isc,qua | barre_olympique + banc_plat/box | hanche | 2 c | | hip_thrust
+> Haut du dos sur le banc, barre sur les hanches avec une protection. / Montez le bassin jusqu’à l’alignement épaules-genoux. / Redescendez en contrôlant.
+! Dos cambré / Regard vers le plafond / Pieds mal placés
+? Calez le banc contre un mur.
+- hip_thrust_haltere
+hip_thrust_haltere | Hip thrust à l’haltère | Dumbbell hip thrust | | fes | isc | halteres/halteres_reglables/kettlebells/sandbag/bidon | hanche | 1 c | | hip_thrust
+> Dos au sol ou sur un banc, charge sur les hanches. / Montez le bassin en serrant les fessiers. / Redescendez lentement.
+! Charge qui roule / Dos creusé
+- pont_fessier
++ hip_thrust_barre
+hip_thrust_machine_ex | Hip thrust à la machine | Machine hip thrust | | fes | isc,qua | hip_thrust_machine | hanche | 1 c | |
+> Dos calé, ceinture ou coussin sur les hanches. / Poussez le bassin vers le haut. / Redescendez sans poser la charge.
+! Dos cambré / Pieds trop avancés
+- pont_fessier
+pont_mini_bande | Pont fessier avec mini-bande | Banded glute bridge | | fes,abdu | isc | mini_bandes | hanche | 1 r | |
+> Bande au-dessus des genoux, dos au sol. / Montez le bassin en écartant légèrement les genoux. / Redescendez en gardant la tension.
+! Genoux qui rentrent / Dos cambré
+good_morning_vide | Bascule de hanches | Bodyweight hip hinge | hip hinge | isc,fes | lom | | hanche | 1 r | | charniere
+> Mains sur les hanches, genoux souples. / Reculez les fesses, dos plat, jusqu’à sentir l’arrière des cuisses. / Revenez en serrant les fessiers.
+! Dos rond / Genoux trop pliés
++ souleve_roumain_une_jambe, souleve_roumain_halteres
+souleve_de_terre | Soulevé de terre | Conventional deadlift | deadlift, SDT | fes,isc,lom | qua,tra,ab,gd | barre_olympique | hanche | 2 c | basDuDos | souleve
+> Barre au-dessus du milieu du pied, dos plat, bras tendus. / Poussez le sol et gardez la barre contre les jambes. / Verrouillez hanches et genoux ensemble, puis redescendez en contrôle.
+! Dos qui s’arrondit / Barre loin du corps / Bras pliés
+? Arrêtez la série dès que le dos s’arrondit.
+- souleve_trap_bar, souleve_roumain_halteres
+souleve_sumo | Soulevé de terre sumo | Sumo deadlift | | fes,add,isc | qua,lom,tra | barre_olympique | hanche | 3 c | basDuDos,hanche |
+> Pieds très écartés, mains entre les jambes, dos plat. / Ouvrez les genoux et poussez le sol. / Terminez en serrant les fessiers.
+! Genoux qui rentrent / Hanches qui montent trop vite
+- souleve_de_terre
+souleve_trap_bar | Soulevé de terre à la trap bar | Trap bar deadlift | hex bar deadlift | qua,fes | isc,lom,tra,ab | trap_bar | hanche | 1 c | basDuDos |
+> Au centre de la barre, poignées en main, dos plat. / Poussez le sol en gardant la poitrine haute. / Redescendez en reculant les hanches.
+! Dos rond / Départ trop bas
+- souleve_roumain_halteres
++ souleve_de_terre
+souleve_roumain_barre | Soulevé de terre roumain | Romanian deadlift | RDL, jambes semi-tendues | isc,fes | lom,ab,tra | barre_olympique/barre_droite | hanche | 2 c | basDuDos | charniere
+> Barre contre les cuisses, genoux souples. / Reculez les hanches en glissant la barre le long des jambes. / Remontez quand l’étirement est net, dos toujours plat.
+! Dos rond / Genoux qui plient trop / Barre éloignée
+- souleve_roumain_halteres
+souleve_roumain_halteres | Soulevé roumain aux haltères | Dumbbell Romanian deadlift | | isc,fes | lom,ab | halteres/halteres_reglables/kettlebells/bidon | hanche | 1 c | basDuDos | charniere
+> Haltères devant les cuisses, dos plat. / Reculez les hanches jusqu’à mi-tibia. / Revenez en serrant les fessiers.
+! Dos rond / Regard vers le haut
+- good_morning_vide
++ souleve_roumain_barre
+souleve_roumain_une_jambe | Soulevé roumain sur une jambe | Single-leg Romanian deadlift | | isc,fes | lom,abdu | | hanche | 2 r u | |
+> En appui sur une jambe, genou souple. / Penchez le buste pendant que l’autre jambe recule. / Revenez sans tourner le bassin.
+! Bassin qui s’ouvre / Dos rond
+- good_morning_vide
+souleve_une_jambe_haltere | Soulevé sur une jambe à l’haltère | Single-leg dumbbell RDL | | isc,fes | lom,abdu | halteres/halteres_reglables/kettlebells | hanche | 2 c u | basDuDos |
+> Haltère dans la main opposée à la jambe d’appui. / Descendez en gardant le bassin de face. / Remontez en serrant le fessier.
+! Bassin qui tourne / Appui instable
+- souleve_roumain_une_jambe
+souleve_landmine | Soulevé roumain au landmine | Landmine RDL | | isc,fes | lom | landmine | hanche | 2 c | basDuDos |
+> Extrémité de la barre à deux mains, dos plat. / Reculez les hanches. / Revenez debout en serrant les fessiers.
+! Dos rond / Barre trop loin
+souleve_elastique | Soulevé de terre à l’élastique | Band deadlift | | isc,fes | lom | elastiques/tubes | hanche | 1 r | |
+> Pieds sur l’élastique, mains aux extrémités, dos plat. / Redressez-vous en poussant les hanches vers l’avant. / Revenez lentement.
+! Dos rond / Élastique qui glisse
+swing_kettlebell | Swing à la kettlebell | Kettlebell swing | swing russe | fes,isc | lom,abd,ab | kettlebells/bulgarian_bag | hanche | 2 c | basDuDos | swing
+> Kettlebell devant vous, dos plat, ramenez-la entre les jambes. / Projetez les hanches vers l’avant. / Laissez-la monter à hauteur de poitrine, puis redescendre.
+! Tirer avec les bras / Squat au lieu de la bascule / Dos cambré en haut
+? Dégagez l’espace devant et derrière vous.
+- souleve_roumain_halteres
+good_morning_barre | Good morning à la barre | Barbell good morning | | isc,lom | fes | barre_olympique/safety_bar + rack/demi_rack/cage | hanche | 3 c | basDuDos |
+> Barre sur les trapèzes, genoux souples. / Reculez les hanches jusqu’à un buste presque horizontal. / Remontez dos plat.
+! Dos rond / Charge excessive
+? Restez léger et réglez les sécurités.
+- souleve_roumain_barre
+pull_through | Pull-through à la poulie | Cable pull-through | | fes,isc | lom | poulie_simple/vis_a_vis + acc_corde | hanche | 1 c | |
+> Dos à la poulie basse, corde entre les jambes. / Reculez les hanches. / Revenez debout en serrant les fessiers.
+! Tirer avec les bras / Dos rond
+kickback_poulie | Extension de hanche à la poulie | Cable glute kickback | kickback | fes | isc | poulie_simple/vis_a_vis + acc_cheville | isolationBas | 1 c u | |
+> Sangle à la cheville, buste légèrement penché. / Tendez la jambe vers l’arrière. / Revenez lentement.
+! Dos cambré / Élan
+kickback_machine_ex | Kickback fessier à la machine | Machine glute kickback | | fes | isc | kickback_machine | isolationBas | 1 c u | |
+> Avant-bras calés, pied sur la plateforme. / Poussez vers l’arrière sans cambrer. / Revenez en contrôlant.
+! Dos creusé / Amplitude forcée
+kickback_sol | Extension de hanche au sol | Donkey kick | donkey kick | fes | isc | | isolationBas | 1 r u | |
+> À quatre pattes, dos plat. / Montez un talon vers le plafond, genou plié. / Redescendez sans poser le genou.
+! Dos qui se creuse / Bassin qui tourne
++ kickback_mini_bande
+kickback_mini_bande | Extension de hanche avec mini-bande | Banded kickback | | fes | isc | mini_bandes/lests_chevilles | isolationBas | 1 r u | |
+> À quatre pattes ou debout, bande aux chevilles ou aux genoux. / Tendez la jambe vers l’arrière. / Revenez en gardant la tension.
+! Dos cambré / Bande qui glisse
+- kickback_sol
+extension_lombaire_banc | Extension au banc à lombaires | Back extension | hyperextension | lom,fes | isc | banc_lombaires/chaise_romaine/ghd | hanche | 1 r | basDuDos |
+> Hanches au bord du coussin, chevilles calées. / Descendez le buste, dos plat. / Remontez jusqu’à l’alignement, sans dépasser.
+! Hyperextension en haut / Élan
+- superman
+extension_lombaire_machine | Extension lombaire à la machine | Machine back extension | | lom | fes | extension_lombaire | isolationBas | 1 c | basDuDos |
+> Bassin calé, dossier sur le haut du dos. / Poussez vers l’arrière en contrôlant. / Revenez lentement.
+! Mouvement brusque / Charge trop lourde
+reverse_hyper_ex | Reverse hyper | Reverse hyperextension | | fes,lom | isc | reverse_hyper/banc_plat/table | hanche | 2 r | basDuDos |
+> Ventre sur l’appui, jambes dans le vide. / Montez les jambes tendues jusqu’à l’alignement. / Redescendez sans balancer.
+! Élan / Cambrure excessive
+superman | Superman | Superman | | lom | fes,mid | | hanche | 1 r | | superman
+> Allongé sur le ventre, bras devant. / Décollez légèrement bras et jambes. / Tenez une seconde et reposez.
+! Nuque cassée / Montée trop haute
++ extension_lombaire_banc

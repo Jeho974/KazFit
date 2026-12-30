@@ -1,0 +1,497 @@
+# Format : id | nom | anglais | alias | muscles | secondaires | matériel | schéma | niveau+options | zones | animation
+# > étapes   ! erreurs   ? sécurité   - plus facile   + plus difficile   ~ respiration (sinon celle du schéma)
+
+## Poussée horizontale
+pompes | Pompes | Push-up | push-up, pompe classique | pec | tri,da,abd | | pousseeH | 1 r | | pompe
+> Mains au sol un peu plus larges que les épaules, corps aligné des talons à la tête. / Descendez en gardant les coudes à environ 45° du buste jusqu’à frôler le sol. / Repoussez le sol jusqu’à tendre les bras sans verrouiller brutalement.
+! Bassin qui s’affaisse / Coudes ouverts à angle droit / Amplitude raccourcie
+- pompes_genoux, pompes_inclinees
++ pompes_declinees, pompes_diamant
+pompes_genoux | Pompes sur les genoux | Knee push-up | pompes faciles | pec | tri,da,abd | | pousseeH | 1 r | |
+> Genoux au sol, mains sous les épaules, dos droit des genoux à la tête. / Descendez la poitrine vers le sol en contrôlant. / Repoussez en gardant les fessiers serrés.
+! Hanches pliées vers l’arrière / Tête qui plonge avant la poitrine
+- pompes_inclinees
++ pompes
+pompes_inclinees | Pompes mains surélevées | Incline push-up | pompes contre un mur, pompes sur table | pec | tri,da | mur/table/chaise/marche/banc_plat/box | pousseeH | 1 r | |
+> Placez les mains sur un appui stable, bras tendus, corps gainé. / Approchez la poitrine de l’appui en pliant les coudes. / Repoussez sans creuser le bas du dos.
+! Appui instable / Épaules remontées vers les oreilles
+? Vérifiez que l’appui ne peut ni glisser ni basculer.
++ pompes_genoux, pompes
+pompes_declinees | Pompes pieds surélevés | Decline push-up | | pec,da | tri,abd | chaise/marche/banc_plat/box | pousseeH | 2 r | epaule |
+> Posez les pieds sur l’appui et les mains au sol sous les épaules. / Descendez le haut de la poitrine vers le sol, corps gainé. / Poussez jusqu’à l’extension des bras.
+! Dos cambré / Appui trop haut dès le début
+- pompes
++ pompes_pseudo_planche
+pompes_diamant | Pompes diamant | Diamond push-up | pompes serrées, pompes triceps | tri,pec | da,abd | | pousseeH | 2 r | poignet,coude |
+> Rapprochez les mains sous le sternum, pouces et index proches. / Descendez en gardant les coudes près du corps. / Repoussez en contractant les triceps.
+! Coudes qui s’écartent / Mains trop avancées
+- pompes
++ dips_paralleles
+pompes_archer | Pompes archer | Archer push-up | | pec | tri,da,abd | | pousseeH | 3 r u | epaule,coude |
+> Écartez largement les mains, doigts légèrement vers l’extérieur. / Descendez vers une main pendant que l’autre bras reste presque tendu. / Remontez au centre, puis changez de côté.
+! Rotation du bassin / Descente trop rapide
+- pompes_declinees
+pompes_pseudo_planche | Pompes pseudo-planche | Pseudo planche push-up | | pec,da | tri,abd | | pousseeH | 3 r | poignet,epaule |
+> Mains au niveau des côtes, doigts tournés vers l’extérieur. / Avancez les épaules devant les mains en gainant fort. / Descendez et remontez sans perdre cette avancée.
+! Épaules qui reculent pendant la poussée / Poignets non échauffés
+- pompes_declinees
+pompes_poignees | Pompes sur poignées | Push-up on handles | pompes parallettes | pec | tri,da,abd | poignees_pompes/parallettes | pousseeH | 1 r | |
+> Saisissez les poignées, poignets droits, corps aligné. / Descendez la poitrine entre les mains, un peu plus bas qu’au sol. / Repoussez en gardant les omoplates mobiles.
+! Descente au-delà du confort de l’épaule / Poignées placées trop larges
+- pompes_genoux
++ pompes_declinees
+pompes_anneaux | Pompes aux anneaux | Ring push-up | | pec | tri,da,abd | anneaux | pousseeH | 3 r | epaule |
+> Réglez les anneaux près du sol et stabilisez-vous bras tendus. / Descendez lentement en gardant les anneaux près de la poitrine. / Poussez et tournez légèrement les paumes vers l’avant en haut.
+! Anneaux qui s’écartent / Gainage relâché
+- pompes_sangles, pompes
+pompes_sangles | Pompes aux sangles | Suspended push-up | pompes TRX | pec | tri,da,abd | sangles | pousseeH | 2 r | |
+> Poignées en main, penchez le corps vers l’avant, bras tendus. / Laissez la poitrine descendre entre les mains. / Repoussez sans que les sangles frottent les bras.
+! Corps trop incliné trop tôt / Bassin qui s’affaisse
+- pompes_inclinees
++ pompes_anneaux
+pompes_medecine_ball | Pompes sur médecine-ball | Medicine ball push-up | | tri,pec | da,abd | medecine_ball | pousseeH | 3 r | poignet |
+> Posez les deux mains sur le ballon, sous le sternum. / Descendez lentement en serrant les coudes contre vous. / Repoussez en stabilisant le ballon.
+! Ballon mal gonflé ou glissant / Descente non contrôlée
+- pompes_diamant
+pompes_bosu | Pompes sur Bosu | Bosu push-up | | pec | tri,da,abd | bosu | pousseeH | 2 r | poignet |
+> Retournez le Bosu, dôme au sol, et saisissez les bords de la plateforme. / Descendez la poitrine vers la plateforme sans la laisser basculer. / Repoussez en gardant le corps rigide.
+! Plateforme qui bascule / Nuque cassée
+- pompes
+pompes_elastique | Pompes avec élastique | Banded push-up | | pec | tri,da,abd | elastiques | pousseeH | 2 r | |
+> Passez l’élastique dans le haut du dos et coincez-le sous les mains. / Descendez contre une tension modérée. / Poussez fort jusqu’en haut, là où l’élastique tire le plus.
+! Élastique mal calé sous les mains / Remontée incomplète
+- pompes
++ pompes_gilet
+pompes_gilet | Pompes lestées | Weighted push-up | pompes avec sac à dos, pompes gilet | pec | tri,da,abd | gilet_leste/sac_a_dos | pousseeH | 2 r | |
+> Ajustez le lest pour qu’il ne bouge pas. / Descendez en gardant le bassin aligné malgré le poids. / Repoussez sans à-coup.
+! Lest qui glisse vers la nuque / Bas du dos creusé
+- pompes
+dev_couche_barre | Développé couché à la barre | Barbell bench press | bench press, bench, DC | pec | tri,da | barre_olympique/barre_droite + banc_plat/banc_inclinable + rack/demi_rack/cage | pousseeH | 2 c | epaule | couche
+> Allongez-vous, pieds au sol, omoplates serrées, yeux sous la barre. / Descendez la barre vers le milieu de la poitrine, avant-bras verticaux. / Poussez vers le haut et légèrement vers les épaules.
+! Rebond sur la poitrine / Omoplates relâchées / Fesses décollées du banc
+? Réglez les sécurités juste sous la poitrine, ou faites-vous assister pour les séries lourdes.
+- dev_couche_halteres, presse_poitrine_ex
++ dev_couche_pause
+dev_couche_pause | Développé couché avec pause | Paused bench press | | pec | tri,da | barre_olympique + banc_plat/banc_inclinable + rack/demi_rack/cage | pousseeH | 3 c | epaule |
+> Même mise en place que le développé couché. / Arrêtez la barre une à deux secondes sur la poitrine sans relâcher la tension. / Poussez d’un seul élan contrôlé.
+! Relâchement pendant la pause / Charge aussi lourde que sans pause
+? Sécurités réglées ou partenaire indispensables.
+- dev_couche_barre
+dev_couche_prise_serree | Développé couché prise serrée | Close-grip bench press | | tri,pec | da | barre_olympique/barre_droite + banc_plat/banc_inclinable + rack/demi_rack/cage | pousseeH | 2 c | epaule,poignet |
+> Saisissez la barre à largeur d’épaules. / Descendez vers le bas du sternum, coudes proches du corps. / Poussez en contractant les triceps.
+! Prise trop étroite qui tord les poignets / Coudes ouverts
+? Sécurités réglées ou partenaire pour les charges lourdes.
+- pompes_diamant
+dev_couche_halteres | Développé couché aux haltères | Dumbbell bench press | | pec | tri,da | halteres/halteres_reglables + banc_plat/banc_inclinable | pousseeH | 1 c | | couche
+> Assis, calez les haltères sur les cuisses puis allongez-vous. / Descendez de chaque côté de la poitrine, coudes à 45°. / Poussez en rapprochant les haltères sans les entrechoquer.
+! Descente trop basse / Poignets cassés / Poussée asymétrique
+- pompes, floor_press_halteres
++ dev_couche_barre
+floor_press_halteres | Développé au sol aux haltères | Dumbbell floor press | floor press | pec,tri | da | halteres/halteres_reglables | pousseeH | 1 c | |
+> Allongé au sol, genoux pliés, haltères au-dessus de la poitrine. / Descendez jusqu’à ce que les bras touchent doucement le sol. / Marquez un court arrêt puis poussez.
+! Coudes qui tapent le sol / Bas du dos cambré
+- pompes_genoux
++ dev_couche_halteres
+floor_press_kettlebell | Développé au sol à la kettlebell | Kettlebell floor press | | pec,tri | da | kettlebells | pousseeH | 1 c u | |
+> Allongé au sol, kettlebell posée sur l’avant-bras, poignet droit. / Descendez jusqu’au contact du bras avec le sol. / Poussez à la verticale en gardant l’épaule basse.
+! Poignet plié vers l’arrière / Buste qui roule
+? Prenez et reposez la kettlebell à deux mains.
+dev_incline_barre | Développé incliné à la barre | Incline barbell bench press | | pec,da | tri | barre_olympique/barre_droite + banc_inclinable + rack/demi_rack/cage | pousseeH | 2 c | epaule |
+> Réglez le banc à 30° environ, omoplates serrées. / Descendez la barre vers le haut de la poitrine. / Poussez à la verticale sans décoller le dos.
+! Banc trop redressé / Barre descendue vers le cou
+? Sécurités réglées ou partenaire pour les charges lourdes.
+- dev_incline_halteres
+dev_incline_halteres | Développé incliné aux haltères | Incline dumbbell press | | pec,da | tri | halteres/halteres_reglables + banc_inclinable | pousseeH | 1 c | |
+> Banc à 30°, haltères au niveau des épaules. / Poussez vers le haut en rapprochant légèrement les mains. / Redescendez lentement jusqu’à un étirement confortable.
+! Banc trop vertical / Coudes très ouverts
+- pompes_inclinees
++ dev_incline_barre
+dev_decline_barre | Développé décliné à la barre | Decline bench press | | pec | tri | barre_olympique + banc_decline + rack/demi_rack/cage | pousseeH | 2 c | epaule |
+> Calez les pieds, allongez-vous tête en bas, omoplates serrées. / Descendez la barre vers le bas des pectoraux. / Poussez en gardant les avant-bras verticaux.
+! Barre qui dérive vers le visage / Redressement brutal en fin de série
+? Partenaire recommandé. À éviter en cas d’hypertension ou de vertiges.
+- dev_couche_halteres
+dev_decline_halteres | Développé décliné aux haltères | Decline dumbbell press | | pec | tri | halteres/halteres_reglables + banc_decline | pousseeH | 2 c | |
+> Calez les pieds et allongez-vous avec les haltères contre vous. / Descendez de chaque côté du bas de la poitrine. / Poussez en rapprochant les mains.
+! Mise en place sans aide avec des haltères lourds / Amplitude excessive
+- dev_couche_halteres
+dev_couche_smith | Développé couché à la Smith machine | Smith machine bench press | | pec | tri,da | smith + banc_plat/banc_inclinable | pousseeH | 1 c | |
+> Placez le banc pour que la barre arrive au milieu de la poitrine. / Déverrouillez, descendez en contrôle. / Poussez puis reverrouillez en fin de série.
+! Banc mal centré / Crochets mal engagés
+? Réglez les butées de sécurité avant de charger.
+- presse_poitrine_ex
++ dev_couche_barre
+dev_couche_suisse | Développé couché à la barre suisse | Swiss bar bench press | barre football | pec,tri | da | barre_suisse + banc_plat/banc_inclinable + rack/demi_rack/cage | pousseeH | 2 c | |
+> Saisissez les poignées neutres à largeur d’épaules. / Descendez vers le bas de la poitrine, coudes serrés. / Poussez en gardant la barre à l’horizontale.
+! Barre qui bascule / Poignets relâchés
+? Sécurités réglées ou partenaire pour les charges lourdes.
+- dev_couche_halteres
+presse_poitrine_ex | Développé assis à la machine | Machine chest press | chest press | pec | tri,da | presse_poitrine | pousseeH | 1 c | | presse_assise
+> Réglez le siège pour avoir les poignées au milieu de la poitrine. / Poussez sans décoller le dos du dossier. / Revenez lentement sans reposer la pile.
+! Siège trop bas / Épaules qui avancent en fin de poussée
++ dev_couche_halteres
+presse_inclinee_ex | Développé incliné à la machine | Machine incline press | | pec,da | tri | presse_inclinee | pousseeH | 1 c | |
+> Réglez le siège, poignées à hauteur du haut de la poitrine. / Poussez vers le haut en gardant les épaules basses. / Revenez en trois secondes environ.
+! Épaules qui montent / Retour relâché
++ dev_incline_halteres
+presse_declinee_ex | Développé décliné à la machine | Machine decline press | | pec | tri | presse_declinee | pousseeH | 1 c | |
+> Dos plaqué, poignées au niveau du bas de la poitrine. / Poussez vers l’avant et le bas. / Contrôlez le retour jusqu’à un étirement modéré.
+! Buste qui se penche / Coudes verrouillés brutalement
++ dips_paralleles
+poussee_landmine_genou | Poussée landmine à genoux | Half-kneeling landmine press | | da,pec | tri,abd,obl | landmine | pousseeV | 2 c u | |
+> Un genou au sol, extrémité de la barre à l’épaule. / Poussez vers le haut et l’avant sans cambrer. / Redescendez lentement à l’épaule.
+! Buste qui se penche en arrière / Poignet cassé
+- dev_epaules_halteres
+poussee_elastique_debout | Poussée debout à l’élastique | Standing band chest press | | pec | tri,da,abd | elastiques/tubes | pousseeH | 1 r | |
+> Fixez l’élastique derrière vous à hauteur de poitrine et avancez d’un pas. / Poussez les mains devant vous. / Revenez lentement sans vous laisser tirer en arrière.
+! Point d’ancrage fragile / Buste qui part en avant
+? Vérifiez l’ancrage et l’état de l’élastique avant chaque série.
++ pompes
+poussee_poulie_debout | Poussée debout à la poulie | Standing cable press | | pec | tri,da,abd,obl | vis_a_vis + acc_poignee | pousseeH | 2 c | |
+> Poulies à hauteur de poitrine, un pied devant. / Poussez les poignées vers l’avant en les rapprochant. / Revenez en contrôlant, buste immobile.
+! Charge qui déséquilibre / Épaules enroulées
+- presse_poitrine_ex
+poussee_medecine_ball | Passe de poitrine au médecine-ball | Medicine ball chest pass | | pec | tri,da | medecine_ball + mur | explosif | 2 r | |
+> Face au mur, ballon contre la poitrine, genoux souples. / Lancez-le droit devant en poussant fort. / Rattrapez en amortissant, puis recommencez.
+! Dos arrondi à la réception / Mur trop proche
+? Choisissez un mur solide et un ballon léger.
+dips_paralleles | Dips aux barres parallèles | Parallel bar dips | dips | pec,tri | da | station_dips/parallettes | pousseeV | 2 r | epaule | dips
+> En appui bras tendus, épaules basses, buste légèrement penché. / Descendez jusqu’à avoir les bras parallèles au sol. / Remontez sans balancer les jambes.
+! Descente trop profonde / Épaules qui montent aux oreilles
+? Arrêtez en cas de douleur à l’avant de l’épaule.
+- dips_assistes, dips_chaise
++ dips_lestes, dips_anneaux
+dips_lestes | Dips lestés | Weighted dips | | pec,tri | da | station_dips + ceinture_lest/gilet_leste | pousseeV | 3 r | epaule |
+> Accrochez le lest à la ceinture, stabilisez-vous bras tendus. / Descendez lentement jusqu’à la parallèle. / Remontez sans élan.
+! Lest qui se balance / Amplitude forcée
+- dips_paralleles
+dips_anneaux | Dips aux anneaux | Ring dips | | pec,tri | da,abd | anneaux | pousseeV | 3 r | epaule |
+> Stabilisez-vous bras tendus, anneaux contre les cuisses. / Descendez en gardant les anneaux proches du corps. / Remontez et tournez les paumes vers l’avant.
+! Anneaux qui s’écartent / Tentative sans maîtriser l’appui tendu
+- dips_paralleles
+dips_assistes | Dips assistés à la machine | Assisted dips | | pec,tri | da | traction_assistee | pousseeV | 1 a | |
+> Réglez l’assistance, plus elle est lourde, plus c’est facile. / Genoux sur le support, descendez jusqu’à la parallèle. / Remontez en poussant dans les paumes.
+! Montée ou descente du support sans se tenir / Épaules relâchées
++ dips_paralleles
+dips_chaise | Dips sur chaise ou banc | Bench dips | | tri | pec,da | chaise/banc_plat/marche/box | pousseeV | 1 r | epaule |
+> Mains au bord de l’appui, jambes devant, genoux pliés. / Descendez le bassin près de l’appui, coudes vers l’arrière. / Remontez jusqu’à tendre les bras.
+! Bassin loin de l’appui / Descente trop basse
+? Calez la chaise contre un mur.
++ dips_paralleles
+
+## Isolation pectoraux
+ecarte_couche_halteres | Écarté couché aux haltères | Dumbbell fly | | pec | da | halteres/halteres_reglables + banc_plat/banc_inclinable | isolationHaut | 2 c | epaule |
+> Allongé, haltères au-dessus de la poitrine, coudes légèrement pliés. / Ouvrez les bras en arc de cercle jusqu’à un étirement confortable. / Refermez comme pour enlacer un arbre.
+! Coudes qui se plient en développé / Descente trop basse
+? Restez léger : l’épaule est en position vulnérable.
+- pec_deck_ex
+ecarte_incline_halteres | Écarté incliné aux haltères | Incline dumbbell fly | | pec | da | halteres/halteres_reglables + banc_inclinable | isolationHaut | 2 c | epaule |
+> Banc à 30°, haltères au-dessus du haut de la poitrine. / Ouvrez les bras avec une légère flexion des coudes. / Refermez en contractant le haut des pectoraux.
+! Charge trop lourde / Dos qui se cambre
+- pec_deck_ex
+pec_deck_ex | Écarté au pec deck | Pec deck fly | butterfly | pec | da | pec_deck | isolationHaut | 1 c | |
+> Réglez le siège, coudes ou mains à hauteur de poitrine. / Rapprochez les bras devant vous et marquez un arrêt. / Ouvrez lentement sans forcer sur les épaules.
+! Départ trop en arrière / Épaules qui avancent
++ ecarte_poulie
+ecarte_poulie | Écarté à la poulie vis-à-vis | Cable crossover | cable fly, vis-à-vis | pec | da | vis_a_vis + acc_poignee | isolationHaut | 2 c | |
+> Poulies hautes ou à hauteur de poitrine, un pied devant. / Ramenez les mains devant vous, coudes légèrement pliés. / Revenez lentement en gardant la tension.
+! Buste qui se balance / Coudes qui se plient
+- pec_deck_ex
+ecarte_poulie_basse | Écarté à la poulie basse | Low cable fly | | pec,da | | vis_a_vis + acc_poignee | isolationHaut | 2 c | |
+> Poulies en bas, paumes vers l’avant. / Montez les mains devant le visage en arc de cercle. / Redescendez lentement.
+! Épaules qui montent / Élan du buste
+- ecarte_poulie
+ecarte_elastique | Écarté debout à l’élastique | Band fly | | pec | da | elastiques/tubes | isolationHaut | 1 r | |
+> Élastique ancré derrière vous, bras ouverts, coudes souples. / Refermez les mains devant la poitrine. / Ouvrez en résistant à la traction.
+! Élastique détendu en début de mouvement / Coudes tendus
+? Vérifiez l’ancrage et l’état de l’élastique.
+ecarte_sliders | Écarté au sol avec sliders | Slider fly | | pec | da,abd | sliders/serviette | isolationHaut | 3 r | epaule |
+> En appui sur les genoux, mains sur les patins. / Écartez lentement les mains en descendant le buste. / Ramenez-les sous vous en serrant les pectoraux.
+! Départ sur les pieds sans maîtrise / Bras trop écartés
+? Commencez avec une petite amplitude.
+- pompes_genoux
+pull_over_haltere | Pull-over à l’haltère | Dumbbell pullover | | pec,gd | tri | halteres/halteres_reglables + banc_plat/banc_inclinable | isolationHaut | 2 c | epaule |
+> Allongé, un haltère tenu à deux mains au-dessus de la poitrine. / Descendez-le derrière la tête, coudes légèrement pliés. / Ramenez-le au-dessus de la poitrine.
+! Bas du dos cambré / Haltère mal verrouillé
+? Vérifiez le serrage des disques d’un haltère réglable.
+pression_anneau_pilates | Pression de l’anneau de Pilates | Pilates ring chest squeeze | | pec | da | anneau_pilates | isolationHaut | 1 d | |
+> Anneau entre les paumes, bras devant la poitrine. / Serrez l’anneau en soufflant. / Maintenez une pression régulière sans hausser les épaules.
+! Respiration bloquée / Épaules crispées
+~ Respirez calmement pendant toute la tenue.
+
+## Poussée verticale
+dev_militaire | Développé militaire à la barre | Barbell overhead press | overhead press, OHP, développé debout | da,dl | tri,abd,tra | barre_olympique/barre_droite + rack/demi_rack/cage | pousseeV | 2 c | epaule,basDuDos | militaire
+> Barre sur le haut de la poitrine, mains un peu plus larges que les épaules. / Serrez fessiers et abdominaux, poussez en passant la tête sous la barre. / Redescendez en contrôle sur les clavicules.
+! Dos cambré / Barre qui passe loin du visage / Aide des jambes
+? Restez dans le rack et réglez les sécurités sous les clavicules.
+- dev_epaules_halteres
++ push_press
+dev_epaules_halteres | Développé épaules aux haltères | Dumbbell shoulder press | | da,dl | tri | halteres/halteres_reglables | pousseeV | 1 c | epaule | militaire
+> Haltères aux épaules, paumes vers l’avant ou neutres. / Poussez au-dessus de la tête sans cambrer. / Redescendez jusqu’aux oreilles.
+! Côtes ouvertes et dos creusé / Haltères qui partent vers l’avant
+- presse_epaules_ex
++ dev_militaire
+dev_epaules_assis_halteres | Développé épaules assis aux haltères | Seated dumbbell press | | da,dl | tri | halteres/halteres_reglables + banc_inclinable | pousseeV | 1 c | epaule |
+> Dossier presque vertical, dos plaqué, haltères aux épaules. / Poussez vers le haut en rapprochant les mains. / Redescendez lentement.
+! Dossier trop incliné / Fesses qui avancent
+- presse_epaules_ex
+dev_arnold | Développé Arnold | Arnold press | | da,dl | tri | halteres/halteres_reglables | pousseeV | 2 c | epaule |
+> Haltères devant les épaules, paumes vers vous. / Poussez en tournant les paumes vers l’avant. / Inversez la rotation à la descente.
+! Rotation trop rapide / Charge trop lourde
+- dev_epaules_halteres
+presse_epaules_ex | Développé épaules à la machine | Machine shoulder press | shoulder press | da,dl | tri | presse_epaules | pousseeV | 1 c | epaule | presse_epaules
+> Réglez le siège, poignées au niveau des oreilles. / Poussez sans hausser les épaules. / Revenez en contrôlant la pile.
+! Siège trop haut / Dos décollé du dossier
++ dev_epaules_halteres
+dev_epaules_smith | Développé épaules à la Smith machine | Smith machine shoulder press | | da,dl | tri | smith | pousseeV | 1 c | epaule |
+> Assis ou debout, barre devant le visage. / Poussez à la verticale jusqu’à tendre les bras. / Redescendez à hauteur du menton.
+! Barre passée derrière la nuque / Butées non réglées
+- presse_epaules_ex
+dev_kettlebell | Développé à la kettlebell | Kettlebell press | | da,dl | tri,abd,obl | kettlebells | pousseeV | 2 c u | epaule |
+> Kettlebell en rack contre l’avant-bras, poignet droit. / Serrez les fessiers et poussez en tournant légèrement la paume. / Redescendez en rack sans à-coup.
+! Poignet cassé / Buste penché sur le côté
+- dev_epaules_halteres
+push_press | Push press | Push press | | da,dl | tri,qua,fes | barre_olympique + rack/demi_rack/cage | explosif | 3 c | epaule,basDuDos |
+> Barre sur les clavicules, pieds à largeur de hanches. / Pliez légèrement les genoux puis poussez fort dans le sol. / Terminez avec les bras et stabilisez au-dessus de la tête.
+! Flexion trop profonde / Talons décollés trop tôt
+? Zone dégagée et sécurités réglées.
+- dev_militaire
+pompes_pike | Pompes en V inversé | Pike push-up | pompes piquées | da,dl | tri | | pousseeV | 2 r | epaule,poignet |
+> Hanches hautes, corps en V inversé, mains au sol. / Descendez le sommet du crâne vers le sol, devant les mains. / Repoussez en gardant les hanches hautes.
+! Coudes qui s’écartent / Hanches qui descendent
+- pompes_mur_hautes
++ pompes_equilibre_mur
+pompes_mur_hautes | Poussée au mur, bras hauts | Wall shoulder push | | da | tri,dl | mur | pousseeV | 1 r | |
+> Face au mur, à un pas, mains à hauteur du front. / Pliez les coudes et approchez le front du mur. / Repoussez en gardant le corps gainé.
+! Dos cambré / Pieds trop proches du mur
++ pompes_pike
+pompes_equilibre_mur | Pompes en équilibre contre un mur | Wall handstand push-up | handstand push-up, HSPU | da,dl | tri,tra | mur | pousseeV | 3 r | epaule,poignet,cou |
+> En équilibre dos au mur, mains à 20 cm de celui-ci. / Descendez lentement jusqu’à effleurer un tapis avec la tête. / Repoussez sans perdre l’alignement.
+! Chute sur la tête / Cambrure prononcée
+? Placez un tapis épais et sachez sortir de l’équilibre. À éviter en cas d’hypertension.
+- pompes_pike
+dev_bidon | Développé épaules avec bidon ou sac | Household overhead press | | da,dl | tri,abd | bidon/sac_a_dos/sandbag | pousseeV | 1 c | epaule |
+> Tenez la charge contre la poitrine, pieds à largeur de hanches. / Poussez au-dessus de la tête en serrant les fessiers. / Redescendez lentement.
+! Bouchon mal fermé / Dos cambré
+? Vérifiez que la charge est bien fermée et facile à tenir.
+dev_elastique | Développé épaules à l’élastique | Band overhead press | | da,dl | tri | elastiques/tubes | pousseeV | 1 r | epaule |
+> Marchez sur l’élastique, mains aux épaules. / Poussez au-dessus de la tête. / Redescendez en résistant.
+! Élastique qui glisse sous les pieds / Dos cambré
+
+## Isolation épaules
+elevations_laterales | Élévations latérales aux haltères | Dumbbell lateral raise | | dl | tra | halteres/halteres_reglables | isolationHaut | 1 c | epaule | laterales
+> Haltères le long du corps, coudes légèrement pliés. / Montez les bras sur les côtés jusqu’à l’horizontale. / Redescendez en trois secondes.
+! Élan du buste / Épaules haussées / Montée au-dessus de l’horizontale
+- elevations_laterales_elastique
++ elevations_laterales_poulie
+elevations_laterales_poulie | Élévations latérales à la poulie | Cable lateral raise | | dl | tra | poulie_simple/vis_a_vis + acc_poignee | isolationHaut | 2 c u | epaule |
+> Poulie basse, poignée dans la main la plus éloignée. / Montez le bras sur le côté jusqu’à l’horizontale. / Redescendez lentement devant vous.
+! Buste incliné / Poignet plus haut que le coude
+- elevations_laterales
+elevations_laterales_machine | Élévations latérales à la machine | Machine lateral raise | | dl | tra | laterales_machine | isolationHaut | 1 c | epaule |
+> Réglez le siège, épaules alignées avec les axes. / Écartez les coudes jusqu’à l’horizontale. / Revenez sans laisser tomber la pile.
+! Épaules haussées / Élan
+elevations_laterales_elastique | Élévations latérales à l’élastique | Band lateral raise | | dl | tra | elastiques/tubes | isolationHaut | 1 r | |
+> Marchez sur l’élastique, mains le long du corps. / Montez les bras sur les côtés jusqu’à l’horizontale. / Freinez la descente.
+! Élastique trop dur / Buste qui se balance
+elevations_laterales_lests | Élévations latérales aux lests de poignets | Wrist weight lateral raise | | dl | da | lests_poignets/bidon | isolationHaut | 1 r | |
+> Lests bien serrés, bras le long du corps. / Montez jusqu’à l’horizontale, paumes vers le sol. / Redescendez lentement.
+! Mouvement trop rapide / Épaules crispées
+elevations_frontales | Élévations frontales | Front raise | | da | dl,pec | halteres/halteres_reglables/disques/barre_ez | isolationHaut | 1 c | epaule |
+> Charge devant les cuisses, abdominaux serrés. / Montez les bras tendus jusqu’à hauteur des yeux. / Redescendez sans balancer.
+! Dos qui se cambre / Élan
+oiseau_halteres | Oiseau aux haltères | Dumbbell reverse fly | élévations buste penché | dp | mid,tra | halteres/halteres_reglables | isolationHaut | 1 c | basDuDos |
+> Buste penché, dos plat, haltères sous la poitrine. / Ouvrez les bras sur les côtés, coudes souples. / Redescendez en contrôlant.
+! Buste qui se redresse / Omoplates serrées avant le mouvement
++ oiseau_poulie
+oiseau_machine_ex | Oiseau à la machine | Reverse pec deck | pec deck inversé | dp | mid | oiseau_machine/pec_deck | isolationHaut | 1 c | |
+> Poitrine contre le dossier, bras tendus devant. / Ouvrez jusqu’à l’alignement des épaules. / Revenez lentement.
+! Épaules haussées / Amplitude excessive
+oiseau_poulie | Oiseau à la poulie | Cable reverse fly | | dp | mid,tra | vis_a_vis | isolationHaut | 2 c | |
+> Poulies hautes, câbles croisés, un dans chaque main. / Ouvrez les bras jusqu’à l’alignement des épaules. / Revenez en freinant.
+! Coudes qui se plient / Buste qui recule
+- oiseau_elastique
+oiseau_elastique | Écarté arrière à l’élastique | Band pull-apart | pull apart | dp | mid | elastiques | isolationHaut | 1 r | |
+> Élastique devant vous à hauteur d’épaules, bras tendus. / Écartez les mains jusqu’à toucher la poitrine. / Revenez sans relâcher la tension.
+! Épaules qui montent / Dos cambré
++ oiseau_halteres
+face_pull | Face pull à la corde | Face pull | tirage visage | dp,mid | tra,bi | poulie_simple/vis_a_vis + acc_corde | tirageH | 1 c | | tirage_visage
+> Poulie au-dessus des yeux, pouces vers vous. / Tirez la corde vers le visage en écartant les mains. / Marquez un arrêt, puis revenez lentement.
+! Buste qui recule / Coudes trop bas
+- face_pull_elastique
+face_pull_elastique | Face pull à l’élastique | Band face pull | | dp,mid | tra | elastiques/tubes | tirageH | 1 r | |
+> Élastique ancré à hauteur du visage, bras tendus. / Tirez vers le front en ouvrant les coudes. / Revenez en résistant.
+! Ancrage trop bas / Tête qui avance
+rotation_externe_elastique | Rotation externe à l’élastique | Band external rotation | coiffe des rotateurs | dp | | elastiques/tubes | isolationHaut | 1 r u | |
+> Coude collé au corps à 90°, élastique ancré de l’autre côté. / Tournez l’avant-bras vers l’extérieur. / Revenez lentement.
+! Coude qui s’écarte / Élastique trop dur
+rotation_externe_poulie | Rotation externe à la poulie | Cable external rotation | | dp | | poulie_simple/vis_a_vis + acc_poignee | isolationHaut | 1 c u | |
+> Poulie à hauteur du coude, coude contre les côtes. / Ouvrez l’avant-bras vers l’extérieur sans bouger le buste. / Freinez le retour.
+! Poignet qui se plie / Charge trop lourde
+tirage_menton | Tirage menton à la barre EZ | Upright row | | dl,tra | bi,da | barre_ez/halteres/halteres_reglables | isolationHaut | 2 c | epaule |
+> Prise à largeur d’épaules, charge devant les cuisses. / Montez les coudes jusqu’à hauteur d’épaules. / Redescendez en contrôlant.
+! Prise trop serrée / Coudes au-dessus des épaules
+? Évitez si vous ressentez un pincement à l’épaule.
+- elevations_laterales
+
+## Tirage vertical
+tractions | Tractions pronation | Pull-up | pull-up, tractions prise large | gd | bi,mid,ab,dp | barre_traction/anneaux | tirageV | 2 r | epaule | traction
+> Suspendez-vous, mains plus larges que les épaules, paumes vers l’avant. / Tirez les coudes vers les hanches jusqu’au menton au-dessus de la barre. / Redescendez bras presque tendus, sans vous laisser tomber.
+! Balancement / Demi-amplitude / Épaules relâchées en bas
+- tractions_assistees_ex, tractions_elastique, tractions_negatives
++ tractions_lestees
+tractions_supination | Tractions supination | Chin-up | chin-up | gd,bi | mid,ab | barre_traction/anneaux | tirageV | 2 r | coude |
+> Mains à largeur d’épaules, paumes vers vous. / Tirez la poitrine vers la barre. / Redescendez lentement.
+! Élan des jambes / Coudes verrouillés violemment
+- tractions_elastique
++ tractions_lestees
+tractions_neutres | Tractions prise neutre | Neutral-grip pull-up | | gd | bi,mid,ab | barre_traction/anneaux | tirageV | 2 r | |
+> Saisissez les poignées parallèles, corps gainé. / Tirez jusqu’à amener le menton au-dessus des mains. / Contrôlez la descente.
+! Dos arrondi / Balancement
+- tractions_assistees_ex
+tractions_lestees | Tractions lestées | Weighted pull-up | | gd | bi,mid,ab | barre_traction + ceinture_lest/gilet_leste | tirageV | 3 r | epaule,coude |
+> Fixez le lest et stabilisez-vous bras tendus. / Tirez sans élan jusqu’au menton au-dessus de la barre. / Redescendez en deux à trois secondes.
+! Lest qui se balance / Descente lâchée
+- tractions
+tractions_elastique | Tractions avec élastique | Band-assisted pull-up | | gd | bi,mid,ab | barre_traction + elastiques | tirageV | 1 r | |
+> Accrochez l’élastique à la barre et placez-y un pied ou un genou. / Tirez en gardant le corps droit. / Redescendez lentement.
+! Élastique mal fixé / Rebond en bas
+? Attention au retour de l’élastique en descendant.
+- tirage_vertical_large
++ tractions
+tractions_assistees_ex | Tractions assistées à la machine | Assisted pull-up | | gd | bi,mid | traction_assistee | tirageV | 1 a | |
+> Réglez l’assistance, plus elle est lourde, plus c’est facile. / Genoux sur le support, tirez la poitrine vers les poignées. / Redescendez bras presque tendus.
+! Épaules relâchées en bas / Assistance trop faible trop tôt
++ tractions
+tractions_negatives | Tractions négatives | Negative pull-up | tractions excentriques | gd | bi,mid,ab | barre_traction + chaise/box/marche | tirageV | 1 r | coude |
+> Montez sur l’appui pour partir menton au-dessus de la barre. / Quittez l’appui et descendez en cinq secondes. / Remontez avec les jambes et recommencez.
+! Chute en fin de descente / Trop de séries dès le début
+? Stabilisez bien l’appui sous la barre.
++ tractions
+suspension_active | Suspension active | Active hang | dead hang, scapular pull-up | gd,ab | mid,tra | barre_traction/anneaux | tirageV | 1 d | |
+> Suspendez-vous bras tendus. / Abaissez les épaules sans plier les coudes. / Tenez en respirant.
+! Épaules collées aux oreilles / Saut pour descendre
+~ Respirez régulièrement pendant la tenue.
++ tractions_negatives
+muscle_up | Muscle-up | Muscle-up | | gd,pec,tri | bi,abd | barre_traction/anneaux | explosif | 3 r | epaule,coude |
+> Tirez très haut, poitrine vers la barre. / Basculez les coudes au-dessus en gardant la barre proche. / Terminez en poussant bras tendus.
+! Passage d’un bras après l’autre / Manque de base en tractions et dips
+? À tenter seulement avec 10 tractions et 15 dips propres.
+- tractions_lestees
+tirage_vertical_large | Tirage vertical prise large | Lat pulldown | lat pulldown, tirage poitrine | gd | bi,mid | tirage_vertical + acc_large | tirageV | 1 c | | tirage_vertical
+> Cuisses calées, mains plus larges que les épaules. / Tirez la barre vers le haut de la poitrine. / Remontez lentement jusqu’à l’étirement.
+! Buste qui se balance / Barre tirée derrière la nuque
++ tractions
+tirage_vertical_serre | Tirage vertical prise serrée | Close-grip pulldown | | gd | bi,mid | tirage_vertical + acc_v | tirageV | 1 c | |
+> Poignée en V, buste légèrement incliné. / Tirez vers le sternum en serrant les omoplates. / Revenez bras tendus.
+! Épaules enroulées / Traction avec les bras seulement
++ tractions_neutres
+tirage_vertical_supination | Tirage vertical supination | Underhand pulldown | | gd,bi | mid | tirage_vertical/poulie_simple + acc_barre | tirageV | 1 c | |
+> Mains à largeur d’épaules, paumes vers vous. / Tirez la barre vers le haut de la poitrine. / Contrôlez la remontée.
+! Poignets cassés / Buste qui recule
++ tractions_supination
+tirage_vertical_unilateral | Tirage vertical à un bras | Single-arm pulldown | | gd | bi,mid,obl | poulie_simple/vis_a_vis + acc_poignee | tirageV | 2 c u | |
+> À genoux ou assis, une poignée en main, bras tendu. / Tirez le coude vers la hanche. / Laissez remonter en étirant le dorsal.
+! Buste qui s’incline / Épaule qui monte
+- tirage_vertical_serre
+tirage_vertical_elastique | Tirage vertical à l’élastique | Band pulldown | | gd | bi,mid | elastiques/tubes | tirageV | 1 r | |
+> Élastique ancré en hauteur, à genoux face à lui. / Tirez les coudes vers les hanches. / Remontez en résistant.
+! Ancrage instable / Dos cambré
+? Vérifiez que la porte ou le crochet ne peut pas céder.
+pull_over_poulie | Pull-over à la poulie bras tendus | Straight-arm pulldown | | gd | tri,abd | poulie_simple/vis_a_vis + acc_barre/acc_corde | tirageV | 2 c | |
+> Face à la poulie haute, buste légèrement penché. / Descendez la barre vers les cuisses, bras presque tendus. / Remontez jusqu’à hauteur des yeux.
+! Coudes qui se plient / Dos arrondi
+pull_over_machine_ex | Pull-over à la machine | Machine pullover | | gd | pec,tri | pull_over_machine | tirageV | 1 c | |
+> Attachez-vous, coudes sur les supports. / Descendez les bras vers le ventre. / Remontez lentement jusqu’à l’étirement.
+! Dos décollé / Amplitude forcée derrière la tête
+grimper_corde | Montée à la corde | Rope climb | | gd,ab | bi,abd | corde_grimper | tirageV | 3 r | epaule |
+> Saisissez la corde haut, bloquez-la entre les pieds. / Tirez et remontez les genoux, puis poussez avec les jambes. / Redescendez main après main.
+! Descente en glissant / Bras seuls sans les jambes
+? Tapis au sol et hauteur limitée. Ne grimpez pas fatigué.
+- tractions
+
+## Tirage horizontal
+rowing_barre | Rowing barre buste penché | Barbell row | bent-over row, tirage barre | mid,gd | bi,dp,lom | barre_olympique/barre_droite | tirageH | 2 c | basDuDos | rowing
+> Dos plat, buste penché à 45°, barre sous les genoux. / Tirez la barre vers le nombril en serrant les omoplates. / Redescendez bras tendus sans arrondir le dos.
+! Dos rond / Buste qui se redresse à chaque répétition / Élan
+- rowing_haltere, tirage_horizontal_ex
++ rowing_pendlay
+rowing_pendlay | Rowing Pendlay | Pendlay row | | mid,gd | bi,lom | barre_olympique | tirageH | 3 c | basDuDos |
+> Barre au sol, buste presque parallèle au sol. / Tirez vivement la barre vers le bas de la poitrine. / Reposez-la au sol à chaque répétition.
+! Dos arrondi au départ / Buste qui remonte
+- rowing_barre
+rowing_haltere | Rowing à un haltère | One-arm dumbbell row | | gd,mid | bi,dp | halteres/halteres_reglables + banc_plat/banc_inclinable/chaise | tirageH | 1 c u | | rowing
+> Une main et un genou en appui, dos plat. / Tirez l’haltère vers la hanche. / Redescendez en étirant le dos.
+! Rotation du buste / Coude qui s’écarte
+- tirage_horizontal_ex
+rowing_halteres_penche | Rowing aux deux haltères buste penché | Bent-over dumbbell row | | mid,gd | bi,dp,lom | halteres/halteres_reglables | tirageH | 2 c | basDuDos |
+> Buste penché, dos plat, haltères sous les épaules. / Tirez les coudes vers l’arrière, près du corps. / Redescendez lentement.
+! Dos rond / Genoux verrouillés
+- rowing_haltere
+rowing_banc_incline | Rowing appuyé sur banc incliné | Chest-supported dumbbell row | | mid,gd | bi,dp | halteres/halteres_reglables + banc_inclinable | tirageH | 1 c | |
+> Allongé sur le ventre, banc à 30 ou 45°. / Tirez les haltères vers les hanches. / Redescendez bras tendus.
+! Poitrine qui décolle / Épaules haussées
++ rowing_halteres_penche
+rowing_kettlebell | Rowing à la kettlebell | Kettlebell row | | gd,mid | bi,dp | kettlebells | tirageH | 1 c u | |
+> En fente, avant-bras appuyé sur la cuisse avant. / Tirez la kettlebell vers la hanche. / Redescendez sans arrondir le dos.
+! Épaule qui s’effondre en bas / Rotation du buste
+rowing_landmine | Rowing landmine | Landmine row | | mid,gd | bi,lom | landmine | tirageH | 2 c | basDuDos |
+> Barre entre les jambes, dos plat, poignée ou mains sous l’extrémité. / Tirez vers la poitrine. / Redescendez en gardant le buste fixe.
+! Disques trop grands qui limitent l’amplitude / Dos rond
+- rowing_haltere
+rowing_t_bar | Rowing T-bar | T-bar row | | mid,gd | bi,lom | t_bar | tirageH | 2 c | basDuDos |
+> Pieds sur la plateforme, dos plat, poignées en main. / Tirez vers le bas de la poitrine. / Redescendez lentement.
+! Buste qui se redresse / Genoux tendus
+- rowing_appui_ex
+rowing_appui_ex | Rowing à la machine, appui poitrine | Chest-supported machine row | | mid,gd | bi,dp | rowing_appui | tirageH | 1 c | |
+> Poitrine contre le support, poignées à bout de bras. / Tirez les coudes vers l’arrière et serrez les omoplates. / Revenez jusqu’à l’étirement.
+! Poitrine décollée / Mouvement trop court
++ rowing_barre
+tirage_horizontal_ex | Tirage horizontal à la poulie | Seated cable row | seated row, tirage bas | mid,gd | bi,dp | tirage_horizontal + acc_v | tirageH | 1 c | | tirage_horizontal
+> Assis, genoux souples, dos droit. / Tirez la poignée vers le nombril. / Revenez bras tendus sans arrondir le dos.
+! Balancement du buste / Épaules enroulées
++ rowing_barre
+tirage_horizontal_large | Tirage horizontal prise large | Wide-grip seated row | | mid,dp | gd,bi | tirage_horizontal/poulie_simple + acc_large | tirageH | 1 c | |
+> Barre large, buste droit. / Tirez vers le milieu de la poitrine, coudes ouverts. / Revenez en contrôlant.
+! Épaules qui montent / Buste penché en arrière
+rowing_poulie_unilateral | Rowing à la poulie à un bras | Single-arm cable row | | gd,mid | bi,obl | poulie_simple/vis_a_vis + acc_poignee | tirageH | 2 c u | |
+> Poulie à hauteur du nombril, un pied en arrière. / Tirez le coude vers la hanche. / Laissez le bras s’allonger sans tourner le bassin.
+! Rotation incontrôlée / Épaule haussée
+rowing_elastique | Rowing à l’élastique | Band row | tirage élastique | mid,gd | bi,dp | elastiques/tubes | tirageH | 1 r | |
+> Assis jambes tendues, élastique autour des pieds, ou ancré devant vous. / Tirez les mains vers les côtes. / Revenez en freinant.
+! Dos rond / Élastique qui glisse des pieds
+? Portez des chaussures et vérifiez l’élastique.
+rowing_inverse | Rowing inversé | Inverted row | australian pull-up, tractions australiennes | mid,gd | bi,dp,abd | smith/anneaux/sangles/barre_olympique | tirageH | 1 r | | rowing_inverse
+> Sous la barre ou les poignées, bras tendus, corps gainé. / Tirez la poitrine vers la barre. / Redescendez en gardant les hanches hautes.
+! Bassin qui tombe / Menton qui avance
+? Barre bien bloquée avant de vous suspendre.
+- rowing_elastique
++ tractions
+rowing_table | Rowing inversé sous une table | Table inverted row | | mid,gd | bi,dp,abd | table | tirageH | 1 r | |
+> Allongé sous une table solide, mains sur le bord. / Tirez la poitrine vers le plateau. / Redescendez lentement.
+! Table légère qui bascule / Hanches qui tombent
+? Testez la table : elle doit être lourde et stable. N’utilisez jamais un plateau de verre.
+- tirage_serviette
++ rowing_inverse
+tirage_serviette | Tirage isométrique à la serviette | Towel isometric row | | mid,gd | bi,ab | serviette | tirageH | 1 d | |
+> Assis, serviette passée sous les pieds, genoux pliés. / Tirez vers vous comme pour la déchirer, dos droit. / Maintenez une traction constante.
+! Dos rond / Respiration bloquée
+~ Soufflez doucement pendant toute la traction.
+tirage_ventral_y | Tirage au sol en Y et W | Prone Y-W raise | superman bras, YTW | mid,dp | tra,lom | | tirageH | 1 r | |
+> Allongé sur le ventre, bras en Y, front au sol. / Levez les bras puis tirez les coudes vers les côtes en W. / Revenez en Y sans reposer les bras.
+! Nuque relevée / Jambes qui battent
++ tirage_serviette, rowing_table
+rowing_bidon | Rowing avec bidon ou sac | Household row | | gd,mid | bi,dp | bidon/sac_a_dos/sandbag | tirageH | 1 c u | basDuDos |
+> En fente, une main en appui sur la cuisse, dos plat. / Tirez la charge vers la hanche. / Redescendez lentement.
+! Buste qui tourne / Dos rond
+rowing_renegat | Rowing renégat | Renegade row | | mid,gd | abd,obl,bi | halteres/kettlebells | tirageH | 3 c u | poignet,basDuDos |
+> En planche, mains sur les haltères, pieds écartés. / Tirez un haltère vers la hanche sans tourner le bassin. / Reposez puis changez de côté.
+! Hanches qui tournent / Haltères ronds qui roulent
+? Utilisez des haltères hexagonaux ou des kettlebells stables.
+- rowing_haltere
+shrug_halteres | Haussements d’épaules aux haltères | Dumbbell shrug | shrugs | tra | ab | halteres/halteres_reglables/kettlebells | isolationHaut | 1 c | |
+> Debout, haltères le long du corps. / Montez les épaules vers les oreilles. / Marquez un arrêt et redescendez lentement.
+! Rotation des épaules / Menton en avant
+shrug_barre | Haussements d’épaules à la barre | Barbell shrug | | tra | ab | barre_olympique/trap_bar/smith | isolationHaut | 1 c | |
+> Barre devant les cuisses, bras tendus. / Haussez les épaules à la verticale. / Redescendez en contrôlant.
+! Coudes qui plient / Élan des genoux

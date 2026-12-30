@@ -1,0 +1,527 @@
+## Tronc
+planche | Planche | Plank | gainage, plank | abd | obl,lom,da | | tronc | 1 d | | planche
+> Avant-bras au sol, coudes sous les épaules. / Alignez épaules, hanches et chevilles, fessiers serrés. / Tenez sans creuser le dos.
+! Bassin trop haut / Bas du dos creusé / Respiration bloquée
+~ Respirez régulièrement, sans relâcher le ventre.
+- planche_genoux
++ planche_lestee, planche_swiss
+planche_genoux | Planche sur les genoux | Knee plank | | abd | obl | | tronc | 1 d | |
+> Avant-bras et genoux au sol. / Alignez épaules, hanches et genoux. / Tenez, ventre serré.
+! Hanches vers l’arrière / Dos creusé
+~ Respirez régulièrement.
++ planche
+planche_laterale | Planche latérale | Side plank | gainage latéral | obl | abd,abdu | | tronc | 1 d u | epaule |
+> Coude sous l’épaule, corps de profil aligné. / Décollez le bassin. / Tenez sans tourner le buste.
+! Hanche qui tombe / Épaule écrasée
+~ Respirez régulièrement.
++ planche_laterale_dips
+planche_laterale_dips | Planche latérale dynamique | Side plank dips | | obl | abd,abdu | | tronc | 2 r u | epaule |
+> En planche latérale, bassin haut. / Descendez la hanche près du sol. / Remontez au-dessus de l’alignement.
+! Buste qui tourne / Mouvement rapide
+- planche_laterale
+planche_lestee | Planche lestée | Weighted plank | | abd | obl,da | gilet_leste/disques/sac_a_dos | tronc | 3 d | basDuDos |
+> Faites poser la charge sur le haut des fesses ou portez un gilet. / Gardez le bassin légèrement rentré. / Tenez en respirant.
+! Charge sur les lombaires / Dos creusé
+~ Respirez régulièrement.
+- planche
+planche_swiss | Planche sur Swiss ball | Swiss ball plank | stir the pot | abd | obl,da | swiss_ball | tronc | 2 d | |
+> Avant-bras sur le ballon, corps aligné. / Tenez, ou dessinez de petits cercles. / Gardez les fessiers serrés.
+! Bassin qui tombe / Ballon trop gonflé pour débuter
+~ Respirez régulièrement.
+- planche
+planche_epaules | Planche avec touches d’épaules | Shoulder tap plank | shoulder taps | abd,obl | da | | tronc | 2 r u | poignet |
+> En planche bras tendus, pieds écartés. / Touchez une épaule avec la main opposée. / Alternez sans bouger le bassin.
+! Hanches qui se balancent / Pieds serrés
+- planche
+planche_coussin | Planche sur coussin d’équilibre | Unstable plank | | abd | obl,da | coussin_equilibre/bosu | tronc | 2 d | |
+> Avant-bras ou mains sur le coussin. / Corps aligné, ventre serré. / Tenez en limitant les oscillations.
+! Bassin qui descend / Épaules haussées
+~ Respirez régulièrement.
+- planche
+planche_ours | Planche de l’ours | Bear plank | bear hold | abd | qua,da | | tronc | 1 d | poignet |
+> À quatre pattes, décollez les genoux de quelques centimètres. / Dos plat, ventre serré. / Tenez sans monter les fesses.
+! Genoux trop hauts / Dos rond
+~ Respirez régulièrement.
++ marche_ours
+dead_bug | Dead bug | Dead bug | | abd | flex | | tronc | 1 r u | | deadbug
+> Sur le dos, bras et genoux levés, bas du dos plaqué. / Tendez une jambe et le bras opposé. / Revenez et changez de côté.
+! Bas du dos qui décolle / Mouvement trop rapide
+~ Soufflez en tendant la jambe.
++ hollow_hold
+bird_dog | Bird dog | Bird dog | chien d’arrêt | lom,abd | fes,dp | | tronc | 1 r u | | birddog
+> À quatre pattes, dos plat. / Tendez un bras et la jambe opposée. / Tenez deux secondes, puis changez.
+! Bassin qui tourne / Dos creusé
+~ Soufflez en tendant les membres.
+crunch | Crunch | Crunch | abdos | abd | | | tronc | 1 r | cou |
+> Sur le dos, genoux pliés, mains près des tempes. / Enroulez les épaules vers le bassin. / Redescendez lentement.
+! Tirer sur la nuque / Dos qui décolle entièrement
++ crunch_swiss
+crunch_swiss | Crunch sur Swiss ball | Swiss ball crunch | | abd | obl | swiss_ball | tronc | 1 r | cou |
+> Bas du dos sur le ballon, pieds écartés. / Enroulez le buste vers le bassin. / Redescendez jusqu’à l’étirement.
+! Ballon qui roule / Élan
+crunch_poulie | Crunch à la poulie | Cable crunch | | abd | obl | poulie_simple/vis_a_vis + acc_corde | tronc | 2 c | |
+> À genoux face à la poulie haute, corde près des tempes. / Enroulez le buste vers les cuisses. / Remontez lentement.
+! Mouvement des hanches / Tirer avec les bras
+- crunch
+crunch_machine_ex | Crunch à la machine | Machine crunch | | abd | | crunch_machine | tronc | 1 c | |
+> Réglez le siège, coussins sur la poitrine ou les épaules. / Enroulez le buste en soufflant. / Revenez en contrôlant.
+! Tirer avec les bras / Charge trop lourde
+crunch_velo | Crunch vélo | Bicycle crunch | abdos vélo | obl,abd | flex | | tronc | 1 r u | cou |
+> Sur le dos, mains aux tempes, genoux levés. / Rapprochez un coude du genou opposé. / Alternez lentement.
+! Tirer sur la nuque / Vitesse excessive
+crunch_decline | Relevé de buste décliné | Decline sit-up | sit-up | abd | flex | banc_decline | tronc | 2 r | basDuDos |
+> Pieds calés, dos sur le banc. / Enroulez puis redressez le buste. / Redescendez vertèbre après vertèbre.
+! Élan / Dos plat qui tire sur les lombaires
+- crunch
+releve_genoux_suspendu | Relevé de genoux suspendu | Hanging knee raise | | abd,flex | ab | barre_traction/anneaux | tronc | 1 r | | releve_genoux
+> Suspendu, épaules actives. / Montez les genoux en enroulant le bassin. / Redescendez sans balancer.
+! Balancement / Bassin immobile
+- releve_genoux_chaise
++ releve_jambes_suspendu
+releve_jambes_suspendu | Relevé de jambes suspendu | Hanging leg raise | | abd,flex | ab,obl | barre_traction/anneaux | tronc | 3 r | |
+> Suspendu, jambes tendues. / Montez les jambes jusqu’à l’horizontale ou plus haut. / Redescendez en trois secondes.
+! Élan / Dos cambré en bas
+- releve_genoux_suspendu
+releve_genoux_chaise | Relevé de genoux à la chaise romaine | Captain’s chair knee raise | | abd,flex | | chaise_romaine/station_dips | tronc | 1 r | |
+> Avant-bras en appui, dos contre le dossier. / Montez les genoux vers la poitrine. / Redescendez lentement.
+! Épaules qui s’affaissent / Balancement
++ releve_genoux_suspendu
+releve_jambes_sol | Relevé de jambes au sol | Lying leg raise | | abd,flex | | | tronc | 2 r | basDuDos |
+> Sur le dos, mains sous les fesses. / Montez les jambes à la verticale. / Redescendez sans décoller le bas du dos.
+! Dos qui se cambre / Descente trop basse
+- dead_bug
++ hollow_hold
+crunch_inverse | Crunch inversé | Reverse crunch | | abd | flex | | tronc | 1 r | |
+> Sur le dos, genoux pliés au-dessus des hanches. / Enroulez le bassin vers la poitrine. / Redescendez en contrôlant.
+! Élan des jambes / Tête qui décolle
+hollow_hold | Position creuse | Hollow hold | hollow body | abd | flex,qua | | tronc | 2 d | |
+> Sur le dos, bas du dos plaqué. / Décollez épaules et jambes tendues. / Tenez, bras derrière la tête ou le long du corps.
+! Dos qui décolle / Jambes trop basses
+~ Respirez par petites inspirations.
+- dead_bug
+v_up | V-up | V-up | portefeuille | abd,flex | obl | | tronc | 3 r | basDuDos |
+> Allongé, bras derrière la tête. / Montez ensemble le buste et les jambes. / Redescendez sans vous laisser tomber.
+! Élan des bras / Genoux qui plient
+- crunch_inverse
+l_sit | L-sit | L-sit | équerre | abd,flex | tri,qua | parallettes/poignees_pompes/station_dips | tronc | 3 d | poignet |
+> En appui bras tendus, épaules basses. / Tendez les jambes à l’horizontale. / Tenez sans hausser les épaules.
+! Coudes pliés / Dos rond
+~ Respirez calmement.
+- releve_genoux_chaise
+roue_abdos_ex | Roue abdominale | Ab wheel rollout | ab wheel | abd | obl,gd,da | roue_abdos | tronc | 2 r | basDuDos,epaule | roue
+> À genoux, bassin légèrement rentré. / Roulez vers l’avant sans creuser le dos. / Revenez en contractant les abdominaux.
+! Bas du dos qui s’effondre / Amplitude trop grande
+- planche, rollout_swiss
+rollout_swiss | Déroulé au Swiss ball | Swiss ball rollout | | abd | obl,da | swiss_ball | tronc | 1 r | |
+> À genoux, avant-bras sur le ballon. / Faites rouler le ballon vers l’avant. / Revenez sans creuser le dos.
+! Hanches qui restent en arrière / Dos creusé
++ roue_abdos_ex
+rollout_sangles | Déroulé aux sangles | Suspended fallout | | abd | da,gd | sangles/anneaux | tronc | 3 r | basDuDos,epaule |
+> Mains dans les poignées, corps incliné et gainé. / Avancez les bras devant vous. / Revenez en serrant les abdominaux.
+! Dos creusé / Sangles trop basses
+- rollout_swiss
+mountain_climber | Grimpeur | Mountain climber | mountain climbers | abd,flex | da,qua | | tronc | 1 d | poignet | grimpeur
+> En planche bras tendus. / Amenez un genou vers la poitrine. / Alternez rapidement en gardant le bassin bas.
+! Fesses qui montent / Mains devant les épaules
+~ Respirez en rythme.
+mountain_climber_slider | Grimpeur avec sliders | Slider mountain climber | | abd,flex | da | sliders/serviette | tronc | 2 d | poignet |
+> En planche, pieds sur les patins. / Glissez un genou vers la poitrine. / Alternez sans à-coup.
+! Bassin qui monte / Pieds qui se lèvent
+~ Respirez en rythme.
+- mountain_climber
+russian_twist | Rotation russe | Russian twist | russian twist | obl | abd,flex | | tronc | 1 r u | basDuDos |
+> Assis, buste incliné, dos long. / Tournez les épaules d’un côté puis de l’autre. / Gardez le bassin fixe.
+! Dos rond / Seuls les bras tournent
++ russian_twist_leste
+russian_twist_leste | Rotation russe lestée | Weighted Russian twist | | obl | abd | medecine_ball/halteres/halteres_reglables/kettlebells/disques/bidon | tronc | 2 c u | basDuDos |
+> Assis, charge contre la poitrine. / Tournez le buste et approchez la charge du sol. / Changez de côté en contrôlant.
+! Rotation brutale / Dos rond
+- russian_twist
+pallof_poulie | Pallof press à la poulie | Cable Pallof press | anti-rotation | obl,abd | | poulie_simple/vis_a_vis + acc_poignee | tronc | 1 c u | | pallof
+> De profil à la poulie, poignée contre le sternum. / Tendez les bras sans laisser le buste tourner. / Tenez deux secondes et revenez.
+! Buste qui tourne / Hanches de travers
+pallof_elastique | Pallof press à l’élastique | Band Pallof press | anti-rotation | obl,abd | | elastiques/tubes | tronc | 1 r u | | pallof
+> De profil à l’ancrage, mains contre le sternum. / Tendez les bras devant vous. / Revenez sans céder à la traction.
+! Élastique trop dur / Épaules haussées
+bucheron_poulie | Bûcheron à la poulie | Cable woodchop | woodchop | obl | abd,da | poulie_simple/vis_a_vis + acc_poignee/acc_corde | tronc | 2 c u | |
+> De profil, poulie haute, bras presque tendus. / Tirez en diagonale vers la hanche opposée. / Revenez en contrôlant.
+! Bas du dos qui force / Pieds figés
+- pallof_poulie
+bucheron_elastique | Bûcheron à l’élastique | Band woodchop | | obl | abd | elastiques/tubes | tronc | 1 r u | |
+> Élastique ancré en hauteur, de profil. / Descendez les mains en diagonale. / Remontez en freinant.
+! Mouvement des bras seuls / Ancrage fragile
+rotation_landmine | Rotation landmine | Landmine rotation | landmine 180 | obl | abd,da | landmine | tronc | 2 c u | basDuDos |
+> Extrémité de la barre à bout de bras. / Descendez vers une hanche en pivotant sur le pied. / Repassez par le haut vers l’autre côté.
+! Dos qui se vrille / Coudes trop pliés
+rotation_machine | Rotation du tronc à la machine | Machine torso rotation | | obl | abd | rotation_tronc | tronc | 1 c u | basDuDos |
+> Bassin calé, buste droit. / Tournez lentement d’un côté. / Revenez en contrôlant, puis changez.
+! Amplitude forcée / Charge trop lourde
+? Restez léger et arrêtez en cas de douleur lombaire.
+flexion_laterale | Flexion latérale à l’haltère | Dumbbell side bend | | obl | lom | halteres/halteres_reglables/kettlebells/bidon | tronc | 1 c u | basDuDos |
+> Une charge dans une main, debout. / Penchez-vous de ce côté. / Remontez à la verticale.
+! Charge dans les deux mains / Buste qui tourne
+turkish_get_up | Relevé turc | Turkish get-up | TGU | abd,da | obl,fes,qua | kettlebells/halteres | tronc | 3 c u | epaule |
+> Allongé, charge à bout de bras, regard sur elle. / Passez sur le coude, la main, puis à genoux et debout. / Refaites les étapes en sens inverse.
+! Étapes précipitées / Poignet cassé
+? Apprenez d’abord sans charge.
+- planche_laterale
+moulin_kettlebell | Windmill à la kettlebell | Kettlebell windmill | windmill | obl | da,isc,fes | kettlebells/halteres | tronc | 3 c u | epaule,basDuDos |
+> Charge au-dessus de la tête, pieds tournés à 45°. / Penchez-vous vers le pied avant en regardant la charge. / Remontez en gardant le bras vertical.
+! Bras qui avance / Dos rond
+- flexion_laterale
+vacuum | Aspiration abdominale | Stomach vacuum | vacuum | abd | | | tronc | 1 d | |
+> À quatre pattes ou debout, videz l’air. / Rentrez le nombril vers la colonne. / Tenez, puis reprenez votre souffle.
+! Tenue trop longue / Épaules crispées
+? À éviter pendant la grossesse ou en cas d’hypertension.
+~ Tenez poumons vides, quelques secondes seulement, puis respirez normalement.
+pilates_cent | Le cent (Pilates) | Pilates hundred | hundred | abd | flex | | tronc | 2 d | cou |
+> Sur le dos, jambes levées, tête décollée. / Battez les bras le long du corps par petits mouvements. / Inspirez sur 5 battements, soufflez sur 5.
+! Nuque tendue / Bas du dos décollé
+~ Cinq battements à l’inspiration, cinq à l’expiration.
+- dead_bug
+pilates_roll_up | Enroulé (Pilates) | Pilates roll-up | roll up | abd | flex | | tronc | 2 r | basDuDos |
+> Allongé, bras au-dessus de la tête. / Enroulez la colonne jusqu’à vous asseoir. / Déroulez vertèbre après vertèbre.
+! Élan / Pieds qui décollent
+- crunch
+crunch_ballon_pilates | Crunch sur ballon de Pilates | Pilates ball crunch | | abd | | ballon_pilates | tronc | 1 r | |
+> Assis, petit ballon derrière le bas du dos. / Inclinez-vous légèrement vers l’arrière. / Revenez en enroulant le buste.
+! Dos cambré sur le ballon / Tirer sur la nuque
+
+## Portés et force fonctionnelle
+farmer_walk | Marche du fermier | Farmer’s walk | farmer walk, farmer carry | ab,tra | abd,fes,mol | farmer/halteres/halteres_reglables/kettlebells/trap_bar/bidon | porte | 1 m | | 
+> Une charge dans chaque main, épaules basses. / Marchez à petits pas réguliers, buste droit. / Reposez les charges en pliant les jambes.
+! Buste penché / Pas trop grands
+~ Respirez régulièrement en gardant le ventre serré.
++ valise_walk
+valise_walk | Marche de la valise | Suitcase carry | suitcase carry | obl,ab | tra,abdu | halteres/halteres_reglables/kettlebells/bidon | porte | 1 m u | |
+> Une seule charge dans une main. / Marchez sans vous pencher. / Changez de main à chaque passage.
+! Buste incliné / Épaule qui tombe
+~ Respirez régulièrement.
+porte_gobelet | Marche charge contre la poitrine | Goblet carry | front carry | abd,mid | bi,qua | kettlebells/halteres/sandbag/atlas/sac_a_dos | porte | 1 m | |
+> Charge contre la poitrine, dos droit. / Marchez en gardant les côtes basses. / Reposez en pliant les jambes.
+! Dos cambré / Charge qui descend
+~ Respirez régulièrement.
+yoke_walk | Marche au yoke | Yoke walk | | tra,qua | abd,fes,lom | yoke | porte | 3 m | basDuDos,genou |
+> Barre sur les trapèzes, gainage maximal. / Soulevez en poussant avec les jambes. / Avancez à petits pas rapides.
+! Yoke qui se balance / Pas trop longs
+? Progressez très lentement en charge, zone dégagée.
+~ Prenez l’air avant de soulever, puis respirez brièvement.
+- farmer_walk
+traineau_pousser | Poussée du traîneau | Sled push | sled push | qua,fes | mol,abd,pec | traineau | porte | 2 m | |
+> Bras tendus ou pliés, corps incliné. / Poussez par petits pas puissants. / Gardez le dos plat.
+! Dos rond / Charge qui bloque la marche
+~ Respirez à chaque pas.
+traineau_tirer | Traction du traîneau | Sled drag | sled pull | qua | fes,mol,mid | traineau | porte | 1 m | |
+> Sangle à la taille ou dans les mains, en marche arrière. / Poussez avec l’avant du pied. / Gardez le buste droit.
+! Dos rond / À-coups
+~ Respirez régulièrement.
+pneu_retourner | Retournement de pneu | Tire flip | tire flip | fes,qua | isc,lom,pec,bi | pneu | explosif | 3 r | basDuDos,coude |
+> Accroupi, poitrine contre le pneu, mains sous le bord. / Poussez vers l’avant et le haut avec les jambes. / Placez un genou, puis repoussez à deux mains.
+! Tirer avec les biceps / Dos rond
+? Ne soulevez jamais le pneu bras pliés : risque pour les biceps.
+masse_pneu | Frappe à la masse sur pneu | Sledgehammer slam | sledgehammer | obl,gd | abd,da,ab | masse + pneu | explosif | 2 r u | epaule |
+> Pieds écartés, masse tenue à deux mains. / Montez-la sur le côté et frappez le pneu en laissant glisser la main. / Contrôlez le rebond, puis alternez.
+! Rebond non contrôlé / Dos qui se vrille
+? Lunettes et zone dégagée indispensables.
+atlas_stone | Chargement d’atlas stone | Atlas stone load | | fes,lom | isc,qua,bi,mid | atlas/sandbag | explosif | 3 r | basDuDos |
+> Pierre entre les pieds, bras dessous. / Montez-la sur les cuisses, puis contre la poitrine. / Tendez les hanches et déposez-la sur la plateforme.
+! Tirer avec les bras / Dos en extension brutale
+? Apprenez avec un sandbag léger.
+- souleve_sandbag
+souleve_sandbag | Soulevé de sandbag à l’épaule | Sandbag clean to shoulder | | fes,isc | lom,bi,tra | sandbag/sac_a_dos | explosif | 2 r u | basDuDos |
+> Sac entre les pieds, dos plat. / Tirez-le le long du corps en tendant les hanches. / Amenez-le sur une épaule, puis reposez-le.
+! Dos rond / Sac loin du corps
+- souleve_roumain_halteres
+bulgarian_bag_rotation | Rotation au bulgarian bag | Bulgarian bag spin | halo | obl,da | tra,abd,ab | bulgarian_bag/disques/kettlebells | explosif | 2 r u | epaule |
+> Charge devant vous, prise ferme. / Faites-la tourner autour de la tête, coudes pliés. / Alternez les sens.
+! Dos cambré / Vitesse non maîtrisée
+slam | Slam au sol | Ball slam | ball slam | gd,abd | da,tri,fes | slam_ball | explosif | 1 r | |
+> Ballon au-dessus de la tête, corps étiré. / Projetez-le au sol en pliant les hanches. / Ramassez-le dos plat.
+! Dos rond au ramassage / Utiliser un ballon qui rebondit
+? N’utilisez qu’un ballon prévu pour ne pas rebondir.
+corde_ondulatoire_ex | Vagues à la corde ondulatoire | Battle rope waves | battle rope | da,abd | dl,ab,gd | corde_ondulatoire | cardio | 1 d | |
+> Demi-squat, une extrémité dans chaque main. / Faites des vagues alternées et régulières. / Gardez le buste stable.
+! Dos rond / Épaules crispées
+clean_kettlebell | Épaulé à la kettlebell | Kettlebell clean | clean | fes,isc | tra,ab,da | kettlebells | explosif | 2 c u | basDuDos,poignet |
+> Départ comme un swing à un bras. / Gardez la kettlebell proche du corps en montant. / Recevez-la en douceur contre l’avant-bras.
+! Choc sur l’avant-bras / Bras tendu loin du corps
+- swing_kettlebell
+snatch_kettlebell | Arraché à la kettlebell | Kettlebell snatch | snatch | fes,isc,da | tra,lom,ab | kettlebells | explosif | 3 c u | epaule,basDuDos |
+> Projetez les hanches comme pour un swing. / Tirez le coude haut, puis passez la main sous la charge. / Stabilisez bras tendu au-dessus de la tête.
+! Choc sur le poignet / Dos cambré
+- clean_kettlebell, swing_kettlebell
+epaule_barre | Épaulé en puissance | Power clean | power clean | fes,isc,tra | qua,lom,da | barre_olympique | explosif | 3 c | basDuDos,poignet |
+> Départ comme un soulevé de terre. / Accélérez après les genoux et tendez les hanches. / Recevez la barre sur les épaules, coudes hauts.
+! Tirer avec les bras trop tôt / Réception coudes bas
+? Apprenez le geste avec un entraîneur ou une barre vide.
+- clean_kettlebell
+
+## Conditionnement au poids du corps
+burpee | Burpee | Burpee | burpees | qua,pec | abd,da,mol | | cardio | 2 d | poignet,genou |
+> Accroupissez-vous et posez les mains au sol. / Envoyez les pieds en planche, faites une pompe si possible. / Ramenez les pieds et sautez.
+! Dos creusé en planche / Réception raide
+- demi_burpee
+demi_burpee | Burpee sans saut | Step-back burpee | squat thrust | qua | abd,da | | cardio | 1 d | poignet |
+> Accroupissez-vous, mains au sol. / Reculez un pied puis l’autre. / Revenez et redressez-vous.
+! Dos rond / Précipitation
++ burpee
+jumping_jack | Jumping jack | Jumping jack | sauts écarts | mol,abdu | dl,qua | | cardio | 1 d | cheville |
+> Debout, bras le long du corps. / Sautez en écartant pieds et bras. / Revenez en sautant.
+! Réception sur les talons / Genoux tendus
+montees_genoux | Montées de genoux | High knees | high knees | flex,qua | mol,abd | | cardio | 1 d | |
+> Courez sur place. / Montez les genoux à hauteur de hanches. / Restez sur l’avant du pied.
+! Buste penché en arrière / Pas lourds
+talons_fesses | Talons-fesses | Butt kicks | | isc,mol | qua | | cardio | 1 d | |
+> Courez sur place. / Ramenez les talons vers les fesses. / Gardez les genoux vers le bas.
+! Buste penché / Pas bruyants
+marche_ours | Marche de l’ours | Bear crawl | bear crawl | abd,da | qua,tri | | cardio | 2 d | poignet |
+> À quatre pattes, genoux juste au-dessus du sol. / Avancez main et pied opposés ensemble. / Gardez le dos plat.
+! Fesses hautes / Grands pas
+- planche_ours
+patineur | Sauts du patineur | Skater jumps | skaters | fes,abdu | qua,mol | | cardio | 2 d | genou,cheville |
+> Sautez d’un pied sur l’autre, latéralement. / Réceptionnez-vous genou fléchi. / Stabilisez avant de repartir.
+! Genou qui rentre / Réception raide
+corde_a_sauter_ex | Corde à sauter | Jump rope | corde à sauter, skipping | mol | qua,ab,dl | corde_a_sauter | cardio | 1 d | cheville | corde
+> Coudes près du corps, tournez avec les poignets. / Sautez de quelques centimètres. / Atterrissez sur l’avant du pied.
+! Sauts trop hauts / Bras écartés
+? Surface souple et chaussures amortissantes.
++ corde_double
+corde_double | Double sous à la corde | Double unders | double unders | mol | qua,ab,dl | corde_a_sauter | cardio | 3 d | cheville |
+> Sautez un peu plus haut, corps droit. / Faites passer la corde deux fois par saut. / Gardez un rythme régulier.
+! Genoux qui remontent / Bras qui s’ouvrent
+- corde_a_sauter_ex
+echelle_pas | Pas rapides à l’échelle | Agility ladder drill | ladder drill | mol,flex | qua | echelle_rythme/cones | cardio | 1 d | cheville |
+> Placez-vous au bout de l’échelle. / Posez les deux pieds dans chaque case, rapidement. / Gardez les bras actifs.
+! Regard fixé sur les pieds / Pas lourds
+navette_cones | Navette entre cônes | Shuttle run | shuttle run | qua,mol | fes,isc | cones | cardio | 2 d | genou,cheville |
+> Placez deux cônes à 10 ou 20 mètres. / Courez de l’un à l’autre en touchant le sol. / Freinez en fléchissant les genoux.
+! Freinage jambe tendue / Sol glissant
+step_ex | Step dynamique | Step aerobics | step | qua,mol | fes | step/marche | cardio | 1 d | |
+> Montez un pied puis l’autre sur le step. / Redescendez dans le même ordre. / Suivez un rythme régulier.
+! Pied à moitié posé / Regard au sol
+shadow_boxing | Boxe dans le vide | Shadow boxing | shadow | da,obl | tri,mol,abd | | cardio | 1 d | |
+> En garde, mains au visage. / Enchaînez des coups directs et des déplacements. / Ramenez toujours la main au menton.
+! Coudes verrouillés / Garde qui tombe
++ sac_frappe_ex
+sac_frappe_ex | Travail au sac de frappe | Heavy bag work | boxe | da,obl | tri,pec,mol | sac_frappe | cardio | 2 d | poignet,epaule |
+> Bandes et gants mis, à distance de bras. / Frappez en tournant les hanches. / Revenez en garde après chaque coup.
+! Poignet plié à l’impact / Pousser le sac
+? Portez toujours des bandes et des gants.
+- shadow_boxing
+pattes_ours_ex | Travail aux pattes d’ours | Focus mitts | pads | da,obl | tri,mol | pattes_ours | cardio | 2 d | poignet,epaule |
+> Avec un partenaire, en garde. / Frappez les cibles annoncées. / Revenez en garde immédiatement.
+! Coups trop appuyés / Pieds statiques
+? Mettez-vous d’accord sur l’intensité avec votre partenaire.
+- shadow_boxing
+deplacements_tatami | Déplacements au sol | Ground movement drill | animal flow, sorties de hanches | abd,flex | da,fes | tatami/tapis_sol | cardio | 1 d | |
+> Sur le tatami, alternez roulades et sorties de hanches. / Gardez le menton rentré. / Enchaînez de façon fluide.
+! Nuque au sol / Précipitation
+
+## Cardio sur machine
+tapis_ex | Course sur tapis | Treadmill running | tapis de course | qua,isc,mol | fes | tapis | cardio | 1 d | |
+> Démarrez lentement, clip de sécurité attaché. / Augmentez progressivement la vitesse. / Terminez par 3 minutes de marche.
+! Se tenir aux barres / Regarder ses pieds
+? Ne descendez jamais d’un tapis en marche.
+tapis_incurve_ex | Course sur tapis incurvé | Curved treadmill run | | isc,mol,fes | qua | tapis_incurve | cardio | 2 d | |
+> Montez au centre et marchez. / Avancez vers l’avant pour accélérer. / Reculez au centre pour ralentir.
+! Départ trop rapide / Pas trop longs
+- tapis_ex
+tapis_marche_ex | Marche sur tapis | Walking pad | marche inclinée | qua,mol | fes,isc | tapis_marche/tapis | cardio | 1 d | |
+> Choisissez une allure où vous pouvez parler. / Marchez buste droit, bras libres. / Ralentissez avant de descendre.
+! Pas trop longs / Appui sur les barres
++ tapis_ex
+velo_droit_ex | Vélo droit | Upright bike | vélo d’appartement | qua | fes,isc,mol | velo_droit | cardio | 1 d | |
+> Réglez la selle : jambe presque tendue en bas. / Pédalez entre 70 et 90 tours par minute. / Ajustez la résistance.
+! Selle trop basse / Épaules crispées
+velo_allonge_ex | Vélo semi-allongé | Recumbent bike | | qua | fes,isc | velo_allonge | cardio | 1 d | |
+> Réglez le siège, dos calé. / Pédalez régulièrement. / Gardez les genoux dans l’axe.
+! Siège trop proche / Genoux qui s’ouvrent
+spinning_ex | Vélo de spinning | Indoor cycling | RPM | qua,fes | isc,mol,abd | spinning | cardio | 2 d | |
+> Réglez selle et guidon à hauteur de hanche. / Alternez assis et danseuse. / Gardez toujours un peu de résistance.
+! Pédalage sans résistance / Dos rond
+? Utilisez le frein : le pédalier ne s’arrête pas seul.
+- velo_droit_ex
+air_bike_ex | Air bike | Air bike | assault bike | qua,da | fes,gd,abd | air_bike | cardio | 2 d | |
+> Réglez la selle, poignées en main. / Poussez et tirez en même temps que vous pédalez. / Dosez l’effort : la résistance suit la vitesse.
+! Départ trop rapide / Bras passifs
+- velo_droit_ex
+home_trainer_ex | Vélo sur home trainer | Indoor bike trainer | | qua | fes,isc,mol | home_trainer | cardio | 1 d | |
+> Fixez bien le vélo et prévoyez un ventilateur. / Échauffez-vous 10 minutes. / Suivez votre plan d’intervalles.
+! Vélo mal fixé / Hydratation oubliée
+elliptique_ex | Vélo elliptique | Elliptical trainer | | qua,fes | isc,da,mid | elliptique | cardio | 1 d | |
+> Pieds à plat, buste droit. / Poussez et tirez les poignées. / Gardez un mouvement fluide.
+! Talons qui décollent / Buste penché
+rameur_ex | Rameur | Rowing machine | aviron, concept2 | mid,qua | gd,isc,fes,bi | rameur | cardio | 1 d | basDuDos | rameur
+> Poussez d’abord avec les jambes. / Inclinez le buste, puis tirez la poignée vers les côtes. / Revenez dans l’ordre inverse : bras, buste, jambes.
+! Tirer avec les bras en premier / Dos rond
+skierg_ex | SkiErg | SkiErg | ski de fond | gd,abd | tri,isc,fes | skierg | cardio | 2 d | |
+> Bras tendus au-dessus de la tête. / Tirez vers le bas en pliant légèrement les hanches. / Remontez en vous redressant.
+! Tirer avec les bras seuls / Squat complet
+stepper_ex | Stepper | Stair stepper | | qua,fes | mol | stepper | cardio | 1 d | genou |
+> Pied entier sur la pédale. / Montez et descendez sans toucher les butées. / Gardez le buste droit.
+! Appui sur les bras / Petits pas rebondis
+escalier_ex | Escalier sans fin | Stair climber | stairmaster | fes,qua | mol,isc | escalier | cardio | 2 d | genou |
+> Commencez à vitesse lente. / Montez marche après marche, pied entier. / Touchez les rampes seulement pour l’équilibre.
+! S’appuyer sur les rampes / Vitesse trop élevée
+? Arrêtez la machine avant de descendre.
+- stepper_ex
+escalade_verticale_ex | Escalade verticale | Vertical climber | versaclimber | qua,gd | da,fes,mol | escalade_verticale | cardio | 2 d | epaule |
+> Mains sur les poignées, pieds dans les cale-pieds. / Montez en coordonnant bras et jambes opposés. / Gardez une amplitude régulière.
+! Mouvements trop courts / Dos cambré
+ergometre_bras_ex | Ergomètre à bras | Arm ergometer | | da,gd | bi,tri,abd | ergometre_bras | cardio | 1 d | epaule |
+> Axe de rotation à hauteur d’épaules. / Pédalez avec les bras, buste stable. / Alternez les sens.
+! Buste qui se balance / Épaules haussées
+
+## Mobilité, étirements, yoga et Pilates
+chat_vache | Chat-vache | Cat-cow | dos rond dos creux | lom | abd,mid | | mobilite | 1 r | | chatvache
+> À quatre pattes, mains sous les épaules. / Arrondissez le dos en soufflant. / Creusez doucement en inspirant.
+! Mouvement forcé / Coudes pliés
+rotation_thoracique | Rotation thoracique à quatre pattes | Quadruped thoracic rotation | | mid | obl | | mobilite | 1 r u | |
+> À quatre pattes, une main derrière la tête. / Amenez le coude vers le bras opposé. / Ouvrez vers le plafond.
+! Bassin qui bouge / Mouvement rapide
+livre_ouvert | Livre ouvert | Open book | | mid,pec | obl | | mobilite | 1 r u | |
+> Allongé sur le côté, genoux pliés, bras devant. / Ouvrez le bras du dessus vers l’arrière. / Suivez la main du regard et revenez.
+! Genoux qui décollent / Épaule forcée
+meilleur_etirement | Fente avec rotation | World’s greatest stretch | | flex,mid | isc,fes | | mobilite | 1 r u | |
+> Grande fente, mains au sol à l’intérieur du pied. / Ouvrez un bras vers le plafond. / Revenez, puis tendez la jambe avant.
+! Dos rond / Genou avant qui rentre
+cercles_hanches | Cercles de hanches | Hip circles | CARs hanches | flex,fes | abdu | | mobilite | 1 r u | |
+> Debout, une main en appui, genou levé. / Dessinez un grand cercle avec le genou. / Faites les deux sens.
+! Buste qui tourne / Vitesse
+cercles_epaules | Cercles d’épaules | Shoulder circles | CARs épaules, moulinets | da,dp | tra | | mobilite | 1 r | |
+> Debout, bras détendus. / Dessinez de grands cercles lents. / Changez de sens.
+! Dos cambré / Mouvement douloureux
+passage_epaules | Passages d’épaules | Shoulder pass-through | dislocations d’épaules | da,pec | dp | elastiques/sangle_yoga/serviette | mobilite | 1 r | epaule |
+> Prise large devant vous, bras tendus. / Passez au-dessus et derrière la tête. / Revenez lentement.
+! Prise trop serrée / Coudes pliés
+ange_mur | Ange au mur | Wall angel | wall slides | dp,mid | tra | mur | mobilite | 1 r | |
+> Dos et bras contre le mur. / Montez les bras en gardant le contact. / Redescendez lentement.
+! Dos qui se cambre / Contact perdu
+etirement_pectoraux | Étirement des pectoraux au mur | Wall chest stretch | | pec | da | mur | mobilite | 1 d u | |
+> Avant-bras contre le mur, coude à hauteur d’épaule. / Tournez le buste à l’opposé. / Tenez sans forcer.
+! Épaule qui monte / Étirement douloureux
+etirement_dorsal | Étirement du dos bras tendus | Lat stretch | | gd | mid | mur/chaise/table | mobilite | 1 d | |
+> Mains sur un appui, reculez les hanches. / Laissez descendre la poitrine. / Respirez profondément.
+! Genoux verrouillés / Nuque cassée
+etirement_triceps | Étirement des triceps | Triceps stretch | | tri | gd | | mobilite | 1 d u | |
+> Un bras plié derrière la tête. / L’autre main pousse doucement le coude. / Gardez le buste droit.
+! Dos cambré / Tirer trop fort
+etirement_epaule | Étirement de l’arrière de l’épaule | Cross-body shoulder stretch | | dp | mid | | mobilite | 1 d u | |
+> Passez un bras devant la poitrine. / Rapprochez-le avec l’autre main. / Gardez l’épaule basse.
+! Épaule haussée / Buste qui tourne
+etirement_cou | Étirement latéral du cou | Neck side stretch | | cou,tra | | | mobilite | 1 d u | |
+> Assis ou debout, épaules basses. / Inclinez l’oreille vers l’épaule. / Tenez sans tirer sur la tête.
+! Traction avec la main / Épaule qui monte
+etirement_ischios | Étirement des ischio-jambiers | Hamstring stretch | | isc | mol | | mobilite | 1 d u | | etirement_ischios
+> Une jambe tendue devant, talon au sol. / Penchez le buste, dos plat. / Tenez à une tension légère.
+! Dos rond / Genou verrouillé
+etirement_ischios_sangle | Étirement des ischios à la sangle | Strap hamstring stretch | | isc | mol | sangle_yoga/serviette/elastiques | mobilite | 1 d u | |
+> Allongé, sangle autour d’un pied. / Montez la jambe presque tendue. / Tenez, l’autre jambe au sol.
+! Bassin qui décolle / Traction brutale
+etirement_quadriceps | Étirement du quadriceps debout | Standing quad stretch | | qua | flex | | mobilite | 1 d u | |
+> Debout, une main en appui. / Attrapez la cheville et rapprochez le talon. / Gardez les genoux proches.
+! Dos cambré / Genou qui s’écarte
+etirement_flechisseurs | Étirement des fléchisseurs de hanche | Half-kneeling hip flexor stretch | fente basse | flex | qua | | mobilite | 1 d u | | etirement_hanche
+> Un genou au sol, l’autre pied devant. / Rentrez le bassin et avancez légèrement. / Tenez, buste droit.
+! Dos cambré / Avancer sans rentrer le bassin
+etirement_fessier | Étirement du fessier couché | Figure-four stretch | piriforme | fes | abdu | | mobilite | 1 d u | |
+> Sur le dos, cheville sur le genou opposé. / Tirez la cuisse vers vous. / Gardez la tête au sol.
+! Douleur au genou / Bassin qui décolle
+pigeon | Pigeon | Pigeon pose | posture du pigeon | fes | flex | | mobilite | 2 d u | genou,hanche |
+> Une jambe pliée devant, l’autre tendue derrière. / Gardez le bassin de face. / Penchez-vous si c’est confortable.
+! Douleur au genou / Bassin qui bascule
+? En cas de gêne au genou, préférez la version couchée sur le dos.
+- etirement_fessier
+papillon | Papillon | Butterfly stretch | | add | | | mobilite | 1 d | |
+> Assis, plantes de pieds jointes. / Laissez descendre les genoux. / Penchez le buste, dos long.
+! Rebonds / Appuyer sur les genoux
+grenouille | Étirement de la grenouille | Frog stretch | | add | flex | | mobilite | 2 d | genou,hanche |
+> À quatre pattes, genoux écartés. / Reculez doucement les hanches. / Respirez et relâchez.
+! Forcer l’ouverture / Dos creusé
+- papillon
+etirement_mollet | Étirement du mollet au mur | Wall calf stretch | | mol | | mur | mobilite | 1 d u | |
+> Mains au mur, une jambe derrière, talon au sol. / Avancez le bassin. / Pliez ensuite le genou arrière pour cibler le bas du mollet.
+! Talon qui décolle / Pied tourné vers l’extérieur
+mobilite_cheville | Mobilité de cheville au mur | Knee-to-wall ankle mobility | knee to wall | mol,tib | | mur | mobilite | 1 r u | |
+> Pied à quelques centimètres du mur. / Avancez le genou jusqu’au mur, talon au sol. / Revenez et recommencez.
+! Talon qui décolle / Genou qui rentre
+cercles_chevilles | Cercles de chevilles | Ankle circles | | mol,tib | | | mobilite | 1 r u | |
+> Assis ou debout, un pied levé. / Dessinez des cercles lents. / Changez de sens.
+! Mouvement du genou / Vitesse
+squat_profond_tenu | Squat profond tenu | Deep squat hold | malasana | add,mol | fes,lom | | mobilite | 2 d | genou,cheville |
+> Pieds un peu plus larges que les épaules. / Descendez au plus bas, talons au sol. / Écartez les genoux avec les coudes.
+! Talons décollés / Dos effondré
+cuisses_rouleau | Rouleau sur les cuisses | Quad foam rolling | auto-massage | qua | | rouleau | mobilite | 1 d u | |
+> Face au sol, une cuisse sur le rouleau. / Roulez lentement du genou à la hanche. / Insistez sur les zones tendues, sans douleur vive.
+! Rouler sur le genou / Vitesse
+mollets_rouleau | Rouleau sur les mollets | Calf foam rolling | | mol | | rouleau | mobilite | 1 d u | |
+> Assis, un mollet sur le rouleau. / Roulez de la cheville au genou. / Tournez légèrement la jambe.
+! Rouler derrière le genou / Pression excessive
+dos_rouleau | Rouleau sur le haut du dos | Upper back foam rolling | | mid | tra | rouleau | mobilite | 1 d | |
+> Rouleau sous les omoplates, mains derrière la tête. / Roulez lentement sur le haut du dos. / Étirez-vous doucement vers l’arrière.
+! Rouler sur le bas du dos / Nuque tendue
+? Ne roulez pas sur les lombaires ni sur la nuque.
+balle_fessier | Balle de massage sur le fessier | Glute ball release | | fes | | balle_massage | mobilite | 1 d u | |
+> Assis au sol, balle sous une fesse. / Cherchez une zone tendue. / Restez dessus en respirant.
+! Pression sur l’os / Engourdissement ignoré
+balle_pied | Balle de massage sous le pied | Plantar ball release | | mol | | balle_massage | mobilite | 1 d u | |
+> Debout ou assis, balle sous la voûte du pied. / Faites-la rouler du talon aux orteils. / Dosez la pression.
+! Appui trop fort / Précipitation
+chien_tete_en_bas | Chien tête en bas | Downward dog | adho mukha svanasana | isc,mol | da,gd | | mobilite | 1 d | poignet | chien
+> À quatre pattes, montez les hanches. / Allongez le dos, genoux souples. / Poussez les mains dans le sol.
+! Dos rond / Épaules écrasées
+cobra | Cobra | Cobra pose | bhujangasana | abd | lom,pec | | mobilite | 1 d | basDuDos | cobra
+> Sur le ventre, mains sous les épaules. / Levez doucement la poitrine. / Gardez le bassin au sol.
+! Pousser trop fort avec les bras / Nuque cassée
+enfant | Posture de l’enfant | Child’s pose | balasana | lom,gd | fes | | mobilite | 1 d | | enfant
+> À genoux, fesses vers les talons. / Allongez les bras devant vous. / Posez le front et respirez.
+! Fesses décollées par la tension / Épaules crispées
+guerrier_1 | Guerrier I | Warrior I | virabhadrasana I | qua,flex | fes,dl | | mobilite | 1 d u | |
+> Grande fente, pied arrière à 45°. / Pliez le genou avant, bras levés. / Gardez le bassin de face.
+! Genou avant qui rentre / Dos cambré
+guerrier_2 | Guerrier II | Warrior II | virabhadrasana II | qua,add | fes,dl | | mobilite | 1 d u | |
+> Pieds très écartés, un pied vers l’avant. / Pliez le genou avant, bras à l’horizontale. / Regardez au-dessus de la main avant.
+! Buste qui penche / Genou qui rentre
+triangle | Triangle | Triangle pose | trikonasana | isc,obl | add | | mobilite | 1 d u | |
+> Jambes écartées et tendues. / Inclinez le buste vers la jambe avant. / Ouvrez la poitrine, bras vertical.
+! Buste vers le sol / Genou verrouillé
+- triangle_brique
+triangle_brique | Triangle avec brique | Supported triangle pose | | isc,obl | add | brique_yoga | mobilite | 1 d u | |
+> Placez la brique près du pied avant. / Inclinez-vous et posez la main dessus. / Ouvrez la poitrine.
+! Brique trop basse / Buste qui tombe
+arbre | Arbre | Tree pose | vrksasana, équilibre | abdu,mol | abd | | mobilite | 1 d u | |
+> Debout, un pied contre le mollet ou la cuisse opposée. / Fixez un point devant vous. / Joignez les mains.
+! Pied contre le genou / Hanche qui sort
+equilibre_coussin | Équilibre sur coussin | Single-leg balance on cushion | proprioception | mol,abdu | tib | coussin_equilibre/bosu | mobilite | 1 d u | |
+> Un pied au centre du coussin, près d’un mur. / Genou légèrement fléchi. / Tenez, puis changez de pied.
+! Genou verrouillé / Aucun appui à proximité
+pont_yoga | Demi-pont tenu | Supported bridge pose | setu bandhasana | fes,flex | isc,lom | | mobilite | 1 d | |
+> Sur le dos, pieds à largeur de hanches. / Montez le bassin et ouvrez la poitrine. / Tenez en respirant.
+! Tête qui tourne / Genoux écartés
+torsion_couchee | Torsion couchée | Supine twist | | obl,lom | fes | | mobilite | 1 d u | |
+> Sur le dos, un genou vers le côté opposé. / Gardez les deux épaules au sol. / Relâchez en soufflant.
+! Épaule qui décolle / Forcer avec la main
+enroulement_debout | Enroulé debout | Standing roll-down | roll down | lom,isc | | | mobilite | 1 r | |
+> Debout, déroulez la tête puis la colonne vers le bas. / Laissez pendre les bras. / Remontez vertèbre après vertèbre.
+! Genoux verrouillés / Remontée rapide
+suspension_passive | Suspension relâchée | Passive hang | décompression | gd | ab | barre_traction | mobilite | 1 d | epaule |
+> Suspendez-vous, corps détendu. / Gardez les pieds au sol si besoin. / Respirez lentement.
+! Descendre en sautant / Épaule douloureuse
+jambes_au_mur | Jambes contre le mur | Legs up the wall | viparita karani | isc | mol | mur | mobilite | 1 d | |
+> Allongé, fesses près du mur, jambes en l’air. / Relâchez les épaules. / Respirez calmement.
+! Bassin en tension / Fourmillements ignorés
+respiration_ventrale | Respiration ventrale | Diaphragmatic breathing | respiration abdominale | abd | | | mobilite | 1 d | |
+> Allongé ou assis, une main sur le ventre. / Inspirez par le nez en gonflant le ventre. / Soufflez lentement par la bouche.
+! Épaules qui montent / Forcer l’inspiration
+~ Inspirez 4 secondes, soufflez 6 secondes.
+respiration_carree | Respiration carrée | Box breathing | box breathing | abd | | | mobilite | 1 d | |
+> Inspirez 4 secondes. / Retenez 4 secondes, soufflez 4 secondes. / Attendez 4 secondes et recommencez.
+! Retenir trop longtemps / Vertige ignoré
+? Reprenez une respiration normale en cas de vertige.
+~ Quatre temps égaux de 4 secondes.
+circulation_bras | Balancements de bras | Arm swings | | da,pec | dp | | mobilite | 1 r | |
+> Debout, ouvrez grand les bras. / Croisez-les devant vous. / Alternez le bras du dessus.
+! Mouvement violent / Dos cambré
+balancement_jambes | Balancements de jambes | Leg swings | | isc,flex | add | | mobilite | 1 r u | |
+> Une main en appui. / Balancez la jambe d’avant en arrière. / Augmentez l’amplitude progressivement.
+! Buste qui bouge / Élan excessif

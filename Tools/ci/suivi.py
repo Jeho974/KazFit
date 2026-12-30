@@ -25,9 +25,11 @@ while True:
             log = gh(f"{D}/jobs/{j['id']}/logs", brut=True).decode("utf-8", "replace")
             print(f"== {j['name']} : {j['conclusion']}", flush=True)
             if img and "Captures" in j["name"]:
-                d = os.path.join(img, j["name"].split()[-1]); os.makedirs(d, exist_ok=True)
                 for m in re.finditer(r"@@IMG (\S+) (\S+)", log):
-                    open(os.path.join(d, m[1].rsplit(".", 1)[0] + ".jpg"), "wb").write(base64.b64decode(m[2]))
+                    f = os.path.join(img, m[1].rsplit(".", 1)[0] + ".jpg"); os.makedirs(os.path.dirname(f), exist_ok=True)
+                    open(f, "wb").write(base64.b64decode(m[2]))
+            if j["conclusion"] == "cancelled":
+                for x in gh(f"repos/jeho974/kazfit/check-runs/{j['id']}/annotations") or []: print("  ", x.get("message", "")[:200])
             if j["conclusion"] == "failure":
                 l = [re.sub(r"^\S+Z ", "", x)[:330] for x in log.splitlines() if "@@IMG" not in x and re.search(r"error|failed|✘|ÉCHEC|Fatal|introuvable", x, re.I)]
                 print("\n".join(dict.fromkeys(l[:70])), flush=True)

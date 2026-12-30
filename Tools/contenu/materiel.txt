@@ -1,0 +1,146 @@
+# id | nom | icône | charge | poids à vide
+[sans]
+chaise | Chaise | chair.fill
+mur | Mur | square.split.bottomrightquarter
+marche | Marche | stairs
+table | Table solide | table.furniture.fill
+serviette | Serviette | rectangle.portrait
+sac_a_dos | Sac à dos lesté | backpack.fill | libre
+bidon | Bidon d’eau | waterbottle.fill | libre
+[charges]
+halteres | Haltères fixes | dumbbell.fill | haltere
+halteres_reglables | Haltères réglables | dumbbell.fill | haltereReglable
+barre_olympique | Barre olympique | figure.strengthtraining.traditional | barre | 20
+barre_droite | Barre droite courte | figure.strengthtraining.traditional | barre | 10
+barre_ez | Barre EZ | figure.strengthtraining.traditional | barre | 8
+trap_bar | Trap bar | hexagon | barre | 25
+safety_bar | Safety squat bar | figure.strengthtraining.traditional | barre | 30
+barre_suisse | Barre suisse | figure.strengthtraining.traditional | barre | 18
+disques | Disques | circle.circle.fill | libre
+kettlebells | Kettlebells | figure.strengthtraining.functional | kettlebell
+gilet_leste | Gilet lesté | tshirt.fill | libre
+lests_chevilles | Lests de chevilles | figure.walk | libre
+lests_poignets | Lests de poignets | hand.raised.fill | libre
+medecine_ball | Médecine-ball | basketball.fill | libre
+slam_ball | Slam ball | basketball.fill | libre
+wall_ball | Wall ball | basketball.fill | libre
+sandbag | Sandbag | bag.fill | libre
+bulgarian_bag | Bulgarian bag | bag.fill | libre
+landmine | Landmine | line.diagonal | disques | 20
+[bancs]
+banc_plat | Banc plat | bed.double.fill
+banc_inclinable | Banc inclinable | bed.double.fill
+banc_decline | Banc décliné | bed.double.fill
+rack | Rack | square.grid.3x3.topleft.filled
+demi_rack | Demi-rack | square.grid.3x3.topleft.filled
+cage | Cage | square.grid.3x3.fill
+smith | Smith machine | square.grid.3x3.fill | barre | 15
+barre_traction | Barre de traction | figure.play
+station_dips | Station de dips | figure.gymnastics
+chaise_romaine | Chaise romaine | chair.lounge.fill
+banc_lombaires | Banc à lombaires | figure.flexibility
+ghd | GHD | figure.flexibility
+pupitre | Pupitre Larry Scott | lectern
+box | Box de pliométrie | cube.fill
+[petit]
+elastiques | Élastiques longs | point.bottomleft.forward.to.point.topright.scurvepath
+mini_bandes | Mini-bandes | circle
+tubes | Tubes à poignées | point.bottomleft.forward.to.point.topright.scurvepath
+sangles | Sangles de suspension | figure.play
+anneaux | Anneaux | circle.circle
+parallettes | Parallettes | figure.gymnastics
+poignees_pompes | Poignées de pompes | hand.raised.fill
+roue_abdos | Roue abdominale | circle.circle
+corde_a_sauter | Corde à sauter | figure.jumprope
+corde_ondulatoire | Corde ondulatoire | water.waves
+sliders | Sliders | circle.fill
+swiss_ball | Swiss ball | circle.fill
+bosu | Bosu | circle.bottomhalf.filled
+coussin_equilibre | Coussin d’équilibre | oval.fill
+step | Step | figure.step.training
+echelle_rythme | Échelle de rythme | square.split.1x2
+cones | Cônes | cone.fill
+haies | Haies | figure.track.and.field
+tapis_sol | Tapis de sol | rectangle.fill
+rouleau | Rouleau de massage | cylinder.fill
+balle_massage | Balle de massage | tennisball.fill
+brique_yoga | Brique de yoga | cube
+sangle_yoga | Sangle de yoga | figure.yoga
+anneau_pilates | Anneau de Pilates | circle
+ballon_pilates | Ballon de Pilates | circle.fill
+hand_grip | Hand grip | hand.raised.fill
+ceinture_lest | Ceinture de lest | link | libre
+harnais_cou | Harnais de cou | link | libre
+[machinesHaut]
+presse_poitrine | Développé assis | figure.strengthtraining.traditional | pile
+presse_inclinee | Développé incliné | figure.strengthtraining.traditional | pile
+presse_declinee | Développé décliné | figure.strengthtraining.traditional | pile
+presse_epaules | Développé épaules | figure.arms.open | pile
+pec_deck | Pec deck | figure.arms.open | pile
+oiseau_machine | Oiseau | figure.arms.open | pile
+laterales_machine | Élévations latérales | figure.arms.open | pile
+tirage_vertical | Tirage vertical | arrow.down.to.line | pile
+tirage_horizontal | Tirage horizontal | figure.rower | pile
+rowing_appui | Rowing appui poitrine | figure.rower | pile
+t_bar | T-bar | figure.rower | disques | 10
+pull_over_machine | Pull-over | arrow.down.to.line | pile
+traction_assistee | Tractions et dips assistés | arrow.up.to.line | pile
+curl_machine | Curl biceps | figure.strengthtraining.traditional | pile
+triceps_machine | Extension triceps | figure.strengthtraining.traditional | pile
+poulie_simple | Poulie simple | arrow.up.and.down | pile
+vis_a_vis | Vis-à-vis réglable | arrow.left.and.right | pile
+acc_corde | Corde de poulie | link
+acc_barre | Barre droite de poulie | minus
+acc_v | Poignée en V | chevron.down
+acc_large | Barre large de poulie | minus
+acc_poignee | Poignée simple de poulie | hand.raised.fill
+acc_cheville | Sangle de cheville | link
+[machinesBas]
+presse_45 | Presse à cuisses inclinée | figure.strengthtraining.traditional | disques | 45
+presse_horizontale | Presse à cuisses horizontale | figure.strengthtraining.traditional | pile
+presse_verticale | Presse à cuisses verticale | arrow.up.to.line | disques | 25
+hack_squat | Hack squat | figure.strengthtraining.traditional | disques | 35
+pendulum | Pendulum squat | figure.strengthtraining.traditional | disques | 30
+belt_squat | Belt squat | figure.strengthtraining.traditional | disques | 10
+leg_extension | Leg extension | figure.seated.side | pile
+leg_curl_assis | Leg curl assis | figure.seated.side | pile
+leg_curl_allonge | Leg curl allongé | figure.strengthtraining.traditional | pile
+leg_curl_debout | Leg curl debout | figure.strengthtraining.traditional | pile
+adducteurs_machine | Adducteurs | arrow.right.and.line.vertical.and.arrow.left | pile
+abducteurs_machine | Abducteurs | arrow.left.and.line.vertical.and.arrow.right | pile
+hip_thrust_machine | Hip thrust | figure.strengthtraining.traditional | disques | 20
+kickback_machine | Kickback fessier | figure.strengthtraining.traditional | pile
+mollets_debout_machine | Mollets debout | arrow.up.to.line | pile
+mollets_assis_machine | Mollets assis | arrow.up.to.line | disques | 10
+mollets_presse | Mollets à la presse | arrow.up.to.line | disques | 45
+crunch_machine | Crunch machine | figure.core.training | pile
+rotation_tronc | Rotation du tronc | arrow.triangle.2.circlepath | pile
+extension_lombaire | Extension lombaire | figure.flexibility | pile
+reverse_hyper | Reverse hyper | figure.flexibility | disques | 0
+[cardio]
+tapis | Tapis motorisé | figure.run.treadmill
+tapis_incurve | Tapis incurvé | figure.run.treadmill
+tapis_marche | Tapis de marche | figure.walk.treadmill
+velo_droit | Vélo droit | figure.indoor.cycle
+velo_allonge | Vélo semi-allongé | figure.indoor.cycle
+spinning | Vélo de spinning | figure.indoor.cycle
+air_bike | Air bike | fan.fill
+home_trainer | Home trainer | figure.outdoor.cycle
+elliptique | Elliptique | figure.elliptical
+rameur | Rameur | figure.rower
+skierg | SkiErg | figure.skiing.crosscountry
+stepper | Stepper | figure.stair.stepper
+escalier | Escalier sans fin | figure.stairs
+escalade_verticale | Escalade verticale | figure.climbing
+ergometre_bras | Ergomètre à bras | figure.hand.cycling
+[fonctionnel]
+traineau | Traîneau | shippingbox.fill | libre
+pneu | Pneu | circle.circle.fill | libre
+masse | Masse | hammer.fill | libre
+yoke | Yoke | square.grid.3x3.topleft.filled | libre
+farmer | Poignées de farmer walk | dumbbell.fill | libre
+atlas | Atlas stone | circle.fill | libre
+corde_grimper | Corde à grimper | figure.climbing
+sac_frappe | Sac de frappe | figure.boxing
+pattes_ours | Pattes d’ours | hand.raised.fill
+tatami | Tatami | square.grid.2x2.fill

@@ -111,3 +111,33 @@ jobs:
             build/captures
             build/logs
           retention-days: 30
+
+  # Mêmes IPA que la Release, téléchargeables en artefact pour essai.
+  ipa:
+    name: ${{ matrix.ipa }}
+    runs-on: macos-26-intel # standard et gratuit ; les Mac arm64 manquaient (voir DECISIONS)
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        include:
+          - { schema: KazFit, ipa: KazFit.ipa }
+          - { schema: KazFitLite, ipa: KazFit-Lite.ipa }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - name: Compiler sans signature
+        env: { SCHEMA: "${{ matrix.schema }}" }
+        run: |
+          xcodebuild build -project KazFit.xcodeproj -scheme "$SCHEMA" -configuration Release -destination "generic/platform=iOS" \
+            -derivedDataPath build/DD CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -40; tail -5 build.log; exit 1; }
+      - name: Emballer et contrôler
+        env: { IPA: "${{ matrix.ipa }}", SCHEMA: "${{ matrix.schema }}" }
+        run: |
+          mkdir -p dist build/ipa/Payload
+          cp -R build/DD/Build/Products/Release-iphoneos/${{ matrix.schema }}.app build/ipa/Payload/KazFit.app
+          (cd build/ipa && zip -qry "../../dist/$IPA" Payload)
+          Tools/ci/controle_ipa.sh "dist/$IPA" "$SCHEMA"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with: { name: "ipa-${{ matrix.schema }}", path: dist, retention-days: 14 }

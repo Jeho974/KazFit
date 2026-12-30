@@ -2,31 +2,16 @@ import AVFoundation
 import UIKit
 
 /// Sons, voix et vibrations. La musique des autres apps n'est jamais coupée : elle baisse pendant une annonce, puis remonte.
-final class Sons: NSObject {
+final class Sons {
     static let commun = Sons()
-    enum Bip { case decompte, depart, fin, repos }
+    nonisolated enum Bip: Hashable, Sendable { case decompte, depart, fin, repos }
 
-    var sonsActifs = true
-    var voixActive = true
-    var vibrationsActives = true
+    private var sonsActifs = true
+    private var voixActive = true
+    private var vibrationsActives = true
+    private let sortie = SortieAudio()
 
-    private var joueurs: [Bip: AVAudioPlayer] = [:]
-    private var silence: AVAudioPlayer?
-    private let voix = AVSpeechSynthesizer()
-    private var tenu = false
-    private var relache: Task<Void, Never>?
-    private var voixFrancaise: AVSpeechSynthesisVoice?
-
-    private override init() {
-        super.init()
-        voix.delegate = self
-        voix.usesApplicationAudioSession = true
-        // Lister les voix peut prendre plusieurs secondes : jamais sur le fil de l'interface.
-        Task.detached(priority: .utility) {
-            let id = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "fr-FR" }.max { $0.quality.rawValue < $1.quality.rawValue }?.identifier
-            await MainActor.run { Sons.commun.voixFrancaise = id.flatMap { AVSpeechSynthesisVoice(identifier: $0) } }
-        }
-    }
+    private init() {}
 
     func regler(sons: Bool, voix v: Bool, vibrations: Bool) { sonsActifs = sons; voixActive = v; vibrationsActives = vibrations }
 
@@ -38,72 +23,108 @@ final class Sons: NSObject {
             case .repos: UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             }
         }
-        guard sonsActifs else { return }
-        if joueurs[b] == nil {
-            let notes: [(Double, Double)] = switch b {
-            case .decompte: [(880, 0.09)]
-            case .depart: [(1320, 0.35)]
-            case .fin: [(880, 0.14), (1175, 0.14), (1568, 0.32)]
-            case .repos: [(660, 0.28)]
-            }
-            joueurs[b] = try? AVAudioPlayer(data: Self.onde(notes))
-        }
-        baisserLesAutres()
-        joueurs[b]?.currentTime = 0
-        joueurs[b]?.play()
-        relacherApres(b == .fin ? 0.9 : 0.6)
+        if sonsActifs { sortie.bip(b) }
     }
-
-    func dire(_ texte: String, interrompre: Bool = false) {
-        guard voixActive else { return }
-        if interrompre { voix.stopSpeaking(at: .immediate) }
-        let u = AVSpeechUtterance(string: texte)
-        u.voice = voixFrancaise ?? AVSpeechSynthesisVoice(language: "fr-FR")
-        u.rate = 0.5
-        baisserLesAutres()
-        voix.speak(u)
-    }
-    func taire() { voix.stopSpeaking(at: .immediate) }
-
+    func dire(_ texte: String, interrompre: Bool = false) { if voixActive { sortie.dire(texte, interrompre: interrompre) } }
+    func taire() { sortie.taire() }
     func vibrer() { if vibrationsActives { UIImpactFeedbackGenerator(style: .medium).impactOccurred() } }
-
     /// Garde l'app active écran verrouillé pendant un minuteur ou une sortie, pour que les annonces partent à l'heure.
-    func tenir(_ actif: Bool) {
-        guard actif != tenu else { return }
-        tenu = actif
-        if actif {
-            relache?.cancel()
-            try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.mixWithOthers])
-            try? AVAudioSession.sharedInstance().setActive(true)
-            if silence == nil {
-                silence = try? AVAudioPlayer(data: Self.onde([(20, 2)], volume: 0))
-                silence?.numberOfLoops = -1
-            }
-            silence?.play()
-        } else {
-            silence?.stop()
-            relacherApres(0.1)
+    func tenir(_ actif: Bool) { sortie.tenir(actif) }
+}
+
+/// Activer ou libérer la session audio attend le système, parfois longtemps : tout se fait sur une file à part, dans l'ordre des appels.
+/// Les variables ne sont touchées que sur `file`, d'où `@unchecked Sendable`.
+nonisolated private final class SortieAudio: NSObject, @unchecked Sendable {
+    private let file = DispatchQueue(label: "fr.jeho974.kazfit.audio", qos: .userInitiated)
+    private var joueurs: [Sons.Bip: AVAudioPlayer] = [:]
+    private var silence: AVAudioPlayer?
+    private var tenu = false
+    /// Change à chaque nouveau son : une libération prévue avant devient sans effet.
+    private var tour = 0
+    private var voixFrancaise: AVSpeechSynthesisVoice?
+    private lazy var voix: AVSpeechSynthesizer = {
+        let v = AVSpeechSynthesizer()
+        v.delegate = self
+        v.usesApplicationAudioSession = true
+        return v
+    }()
+
+    override init() {
+        super.init()
+        // Lister les voix peut prendre plusieurs secondes : hors de la file, pour ne pas retarder un bip.
+        Task.detached(priority: .utility) { [self] in
+            let id = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "fr-FR" }.max { $0.quality.rawValue < $1.quality.rawValue }?.identifier
+            file.async { [self] in voixFrancaise = id.flatMap { AVSpeechSynthesisVoice(identifier: $0) } }
         }
     }
 
+    func bip(_ b: Sons.Bip) {
+        file.async { [self] in
+            if joueurs[b] == nil {
+                let notes: [(Double, Double)] = switch b {
+                case .decompte: [(880, 0.09)]
+                case .depart: [(1320, 0.35)]
+                case .fin: [(880, 0.14), (1175, 0.14), (1568, 0.32)]
+                case .repos: [(660, 0.28)]
+                }
+                joueurs[b] = try? AVAudioPlayer(data: Self.onde(notes))
+            }
+            baisserLesAutres()
+            joueurs[b]?.currentTime = 0
+            joueurs[b]?.play()
+            relacherApres(b == .fin ? 0.9 : 0.6)
+        }
+    }
+
+    func dire(_ texte: String, interrompre: Bool) {
+        file.async { [self] in
+            if interrompre { voix.stopSpeaking(at: .immediate) }
+            let u = AVSpeechUtterance(string: texte)
+            u.voice = voixFrancaise ?? AVSpeechSynthesisVoice(language: "fr-FR")
+            u.rate = 0.5
+            baisserLesAutres()
+            voix.speak(u)
+        }
+    }
+    func taire() { file.async { [self] in _ = voix.stopSpeaking(at: .immediate) } }
+
+    func tenir(_ actif: Bool) {
+        file.async { [self] in
+            guard actif != tenu else { return }
+            tenu = actif
+            if actif {
+                tour += 1
+                melanger()
+            } else {
+                silence?.stop()
+                relacherApres(0.1)
+            }
+        }
+    }
+
+    /// Un son muet tient la session ouverte sans toucher à la musique des autres apps.
+    private func melanger() {
+        let s = AVAudioSession.sharedInstance()
+        try? s.setCategory(.playback, options: [.mixWithOthers])
+        try? s.setActive(true)
+        if silence == nil {
+            silence = try? AVAudioPlayer(data: Self.onde([(20, 2)], volume: 0))
+            silence?.numberOfLoops = -1
+        }
+        silence?.play()
+    }
     private func baisserLesAutres() {
-        relache?.cancel()
+        tour += 1
         let s = AVAudioSession.sharedInstance()
         try? s.setCategory(.playback, options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
         try? s.setActive(true)
     }
-
     private func relacherApres(_ d: Double) {
-        relache?.cancel()
-        relache = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(d))
-            guard let self, !Task.isCancelled, !self.voix.isSpeaking else { return }
-            let s = AVAudioSession.sharedInstance()
-            if self.tenu {
-                try? s.setCategory(.playback, options: [.mixWithOthers])
-                try? s.setActive(true)
-                self.silence?.play()
-            } else { try? s.setActive(false, options: .notifyOthersOnDeactivation) }
+        tour += 1
+        let prevu = tour
+        file.asyncAfter(deadline: .now() + d) { [self] in
+            guard prevu == tour, !voix.isSpeaking else { return }
+            if tenu { melanger() } else { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
         }
     }
 
@@ -129,7 +150,7 @@ final class Sons: NSObject {
     }
 }
 
-extension Sons: AVSpeechSynthesizerDelegate {
-    nonisolated func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { Task { @MainActor in Sons.commun.relacherApres(0.2) } }
-    nonisolated func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { Task { @MainActor in Sons.commun.relacherApres(0.2) } }
+nonisolated extension SortieAudio: AVSpeechSynthesizerDelegate {
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { file.async { [self] in relacherApres(0.2) } }
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { file.async { [self] in relacherApres(0.2) } }
 }

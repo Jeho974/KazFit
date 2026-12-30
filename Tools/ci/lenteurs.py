@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mesure les lenteurs de KazFit pendant les tests d'interface.
-lenteurs.py surveiller        relève la pile du fil principal quand l'app occupe un processeur sans relâche
+lenteurs.py surveiller        relève la pile du fil principal quand il calcule ou attend sans rendre la main
 lenteurs.py etapes JOURNAL    liste les étapes de test de plus de 8 secondes"""
 import re, subprocess, sys, time
 
@@ -15,7 +15,10 @@ def analyser(texte):
         if actif: fil.append(l)
     if not fil: return 0, []
     total = int(re.search(r"\d+", fil[0])[0])
-    attente = sum(int(m[1]) for l in fil if (m := re.match(r"[\s+!:|]*(\d+) (?:mach_msg2_trap|mach_msg_trap|__psynch_cvwait|semaphore_wait_trap)\b", l)))
+    # Au repos, le fil attend dans la boucle d'événements. Toute autre attente bloque l'interface.
+    attente = 0
+    for l in fil:
+        if m := re.match(r"[\s+!:|]*(\d+) (?:__CFRunLoopServiceMachPort)\b", l): attente += int(m[1])
     vus = {}
     for l in fil[1:]:
         m = re.match(r"[\s+!:|]*(\d+) (.+?)\s+\(in ([^)]+)\)", l)
@@ -27,20 +30,21 @@ def analyser(texte):
     return 100 * max(0, total - attente) // max(1, total), app + [x for x in tri if not x[0].startswith("KazFit")][-10:]
 
 def surveiller():
-    suite, releves = 0, 0
+    releves, passages, bloques = 0, 0, 0
     while releves < 25:
-        time.sleep(3)
+        time.sleep(8)
         pid = subprocess.run(["pgrep", "-x", "KazFit"], capture_output=True, text=True).stdout.split()
-        cpu = subprocess.run(["ps", "-o", "%cpu=", "-p", pid[-1]], capture_output=True, text=True).stdout.strip().replace(",", ".") if pid else ""
-        suite = suite + 1 if cpu and float(cpu) > 70 else 0
-        if suite < 2: continue
-        r = subprocess.run(["sample", pid[-1], "2", "-mayDie"], capture_output=True, text=True, errors="replace").stdout
-        occupe, l = analyser(r)
-        if occupe < 60: continue
+        if not pid: continue
+        r = subprocess.run(["sample", pid[-1], "1", "20", "-mayDie"], capture_output=True, text=True, errors="replace")
+        occupe, l = analyser(r.stdout)
+        passages += 1
+        # La sonde dit qu'elle travaille : sans cela, son silence ne prouverait rien.
+        if passages in (1, 10) or passages % 50 == 0: print(f"SONDE relevé {passages}, fil principal occupé à {occupe} %{'' if l else ', pile illisible : ' + (r.stderr or r.stdout)[:200]}", flush=True)
+        bloques = bloques + 1 if occupe >= 80 else 0
+        if bloques < 2: continue
         releves += 1
-        print(f"LENTEUR {time.strftime('%H:%M:%S')} fil principal occupé à {occupe} %", flush=True)
+        print(f"LENTEUR {time.strftime('%H:%M:%S')} fil principal occupé à {occupe} %, {bloques} relevés de suite", flush=True)
         for k, n in l: print(f"   {n:5} {k}", flush=True)
-        time.sleep(20)
 
 def etapes(f):
     avant = None

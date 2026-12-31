@@ -39,4 +39,4 @@
 ## Phase 8 : audit et `v1.0.0`
 - [x] Toutes les captures relues en clair, en sombre et en grands textes
 - [x] Release `v1.0.0` publiée le 31 décembre 2026
-- [ ] Version `1.0.1` : app réservée à l'iPhone (la 1.0.0 se déclare aussi compatible iPad), à publier
+- [x] Version `1.0.1` publiée le 31 décembre 2026 : app réservée à l'iPhone (la 1.0.0 se déclarait aussi compatible iPad)

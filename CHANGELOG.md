@@ -1,5 +1,9 @@
 # Versions
 
+## 1.0.1
+
+- L’app est maintenant réservée à l’iPhone, comme prévu : la 1.0.0 se déclarait aussi compatible iPad. Rien ne change sur iPhone.
+
 ## 1.0.0
 
 Première version complète.

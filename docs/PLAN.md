@@ -1,11 +1,11 @@
 # Plan
 
-État réel du projet au 30 décembre 2026. Une case cochée signifie : fait et vérifié par la CI (moteur sous Linux, app sur simulateur). Ce qui dépend d'un vrai iPhone est listé dans [TEST_IPHONE.md](TEST_IPHONE.md).
+État réel du projet au 31 décembre 2026. Une case cochée signifie : fait et vérifié par la CI (moteur sous Linux, app sur simulateur). Ce qui dépend d'un vrai iPhone est listé dans [TEST_IPHONE.md](TEST_IPHONE.md).
 
 ## Phase 0 : chaîne de livraison
 - [x] CI : données, moteur, types, app, parcours, captures
 - [x] Deux IPA non signées construites à chaque envoi
-- [ ] Release `v1.0.0` avec les deux IPA (la version d'essai `v0.0.1` n'a pas été publiée)
+- [x] Release `v1.0.0` avec les deux IPA (la version d'essai `v0.0.1` n'a pas été publiée)
 - [ ] Signature FlareStore vérifiée sur iPhone (par l'utilisateur)
 
 ## Phase 1 : socle
@@ -38,4 +38,5 @@
 
 ## Phase 8 : audit et `v1.0.0`
 - [x] Toutes les captures relues en clair, en sombre et en grands textes
-- [ ] Release `v1.0.0`
+- [x] Release `v1.0.0` publiée le 31 décembre 2026
+- [ ] Version `1.0.1` : app réservée à l'iPhone (la 1.0.0 se déclare aussi compatible iPad), à publier

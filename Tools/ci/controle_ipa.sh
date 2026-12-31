@@ -12,6 +12,10 @@ B="$A/$(lire CFBundleExecutable)"
 [ -n "$(lire CFBundleShortVersionString)" ] || ko "version"
 [ "$(lire CFBundleVersion)" -ge 1 ] || ko "numéro de build"
 [ "$(lire MinimumOSVersion)" = 26.0 ] || ko "iOS minimum"
+# iPhone seul, extension comprise : une seule famille d'appareils, la 1.
+while IFS= read -r p; do
+  [ "$(/usr/libexec/PlistBuddy -c "Print :UIDeviceFamily" "$p" | grep -E '[0-9]' | tr -d ' \n')" = 1 ] || ko "pas réservé à l’iPhone : ${p#"$T"/}"
+done < <(find "$A" -name Info.plist \( -path "*.app/Info.plist" -o -path "*.appex/Info.plist" \))
 [ -n "$(lire CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName)" ] && [ -f "$A/Assets.car" ] || ko "icône"
 for c in NSLocationWhenInUseUsageDescription NSMotionUsageDescription NSBluetoothAlwaysUsageDescription NSCameraUsageDescription NSFaceIDUsageDescription; do
   [ -n "$(lire $c)" ] || ko "texte d’autorisation $c"
